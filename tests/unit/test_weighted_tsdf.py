@@ -38,3 +38,9 @@ def test_zero_weight_is_ignored():
     volume = WeightedTSDF()
     volume.integrate([TSDFObservation((0, 0, 0), 0.0, 0.0)])
     assert len(volume) == 0
+
+
+def test_voxel_coordinates_must_be_integers():
+    volume = WeightedTSDF()
+    with pytest.raises(ValueError, match="integers"):
+        volume.integrate([TSDFObservation((0, 1.5, 2), 0.0, 1.0)])
