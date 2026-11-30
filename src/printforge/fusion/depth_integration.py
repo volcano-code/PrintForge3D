@@ -5,8 +5,8 @@ kernel. Distances are stored in the same physical unit as depth and voxel size.
 """
 from __future__ import annotations
 
-from math import floor, isfinite
 from collections.abc import Sequence
+from math import floor, isfinite
 
 from printforge.foundation_models.contracts import CameraIntrinsics
 from printforge.fusion.weighted_tsdf import TSDFObservation, WeightedTSDF
