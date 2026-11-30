@@ -87,7 +87,7 @@ def integrate_depth_frame(
             ray_y = (v - intrinsics.cy) / intrinsics.fy
             start = max(1e-8, z_surface - truncation)
             end = z_surface + truncation
-            sample_count = ceil((end - start) / step)
+            sample_count = ceil((end - start) / step - 1e-9)
 
             for sample_index in range(sample_count + 1):
                 z = min(end, start + sample_index * step)
