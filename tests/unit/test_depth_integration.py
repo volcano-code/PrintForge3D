@@ -74,3 +74,17 @@ def test_depth_dimensions_must_match_intrinsics():
             voxel_size=0.05,
             truncation=0.1,
         )
+
+
+def test_ray_sampling_does_not_duplicate_truncation_endpoint():
+    volume = WeightedTSDF(truncation=0.1)
+    intrinsics = CameraIntrinsics(100.0, 100.0, 0.0, 0.0, 1, 1)
+    count = integrate_depth_frame(
+        volume,
+        [[1.0]],
+        intrinsics,
+        ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
+        voxel_size=0.05,
+        truncation=0.1,
+    )
+    assert count == 5
