@@ -7,7 +7,7 @@ kernel. Distances are stored in the same physical unit as depth and voxel size.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from math import floor, isfinite
+from math import ceil, floor, isfinite
 
 from printforge.foundation_models.contracts import CameraIntrinsics
 from printforge.fusion.weighted_tsdf import TSDFObservation, WeightedTSDF
@@ -87,7 +87,7 @@ def integrate_depth_frame(
             ray_y = (v - intrinsics.cy) / intrinsics.fy
             start = max(1e-8, z_surface - truncation)
             end = z_surface + truncation
-            sample_count = int((end - start) / step) + 1
+            sample_count = ceil((end - start) / step)
 
             for sample_index in range(sample_count + 1):
                 z = min(end, start + sample_index * step)
