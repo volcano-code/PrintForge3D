@@ -40,3 +40,20 @@ def test_non_manifold_edge_is_reported():
 def test_out_of_range_index_is_rejected():
     with pytest.raises(ValueError, match="outside"):
         analyze_triangle_mesh([(0, 0, 0)], [(0, 1, 2)])
+
+
+def test_collinear_triangle_is_degenerate():
+    report = analyze_triangle_mesh(
+        [(0, 0, 0), (1, 0, 0), (2, 0, 0)],
+        [(0, 1, 2)],
+    )
+    assert report.degenerate_face_count == 1
+    assert not report.watertight
+
+
+def test_non_finite_vertex_is_rejected():
+    with pytest.raises(ValueError, match="finite"):
+        analyze_triangle_mesh(
+            [(0, 0, 0), (1, 0, 0), (float("nan"), 1, 0)],
+            [(0, 1, 2)],
+        )
