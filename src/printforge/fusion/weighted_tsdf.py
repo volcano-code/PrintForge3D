@@ -13,7 +13,7 @@ from math import isfinite
 
 @dataclass(frozen=True)
 class TSDFObservation:
-    """One normalized signed-distance observation for a voxel."""
+    """One signed-distance observation for a voxel, in configured physical units."""
 
     voxel: tuple[int, int, int]
     signed_distance: float
@@ -49,7 +49,10 @@ class WeightedTSDF:
                 raise ValueError("signed distance must be finite")
             if not isfinite(weight) or weight < 0:
                 raise ValueError("observation weight must be finite and non-negative")
-            if len(observation.voxel) != 3:
+            if len(observation.voxel) != 3 or any(
+                not isinstance(index, int) or isinstance(index, bool)
+                for index in observation.voxel
+            ):
                 raise ValueError("voxel coordinate must contain exactly three integers")
             if weight == 0:
                 continue
