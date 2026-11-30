@@ -3,6 +3,7 @@
 This is a deterministic CPU reference, not a high-performance voxel hashing
 kernel. Distances are stored in the same physical unit as depth and voxel size.
 """
+# ruff: noqa: I001
 from __future__ import annotations
 
 from collections.abc import Sequence
