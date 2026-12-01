@@ -19,15 +19,33 @@ from printforge.foundation_models.contracts import (
 )
 
 
-def _without_batch(value: Any, *, channels_last: bool = False) -> Any:
-    """Remove the single-scene batch dimension and optional singleton channel."""
-    if not hasattr(value, "ndim") or value.ndim == 0:
-        raise ValueError("model output must be a tensor with spatial dimensions")
-    if value.ndim >= 3 and value.shape[0] == 1:
+def _pointmap_without_batch(value: Any) -> Any:
+    """Accept XYZ maps shaped HxWx3 or 1xHxWx3 without guessing spatial axes."""
+    shape = tuple(getattr(value, "shape", ()))
+    if len(shape) == 4 and shape[0] == 1:
         value = value[0]
-    if channels_last and value.ndim == 3 and value.shape[-1] == 1:
-        value = value[..., 0]
+        shape = shape[1:]
+    if len(shape) != 3 or shape[-1] != 3 or any(dim <= 0 for dim in shape[:2]):
+        raise ValueError("pts3d must have shape HxWx3 or 1xHxWx3")
     return value
+
+
+def _scalar_map_without_batch(value: Any, spatial_shape: tuple[int, int]) -> Any:
+    """Normalize a scalar map using the already known point-map dimensions.
+
+    Scalar maps may be HxW, 1xHxW, HxWx1, or 1xHxWx1. Checking the complete
+    expected shape preserves height-one images and rejects multi-scene batches.
+    """
+    shape = tuple(getattr(value, "shape", ()))
+    if shape == spatial_shape:
+        return value
+    if shape == (1, *spatial_shape):
+        return value[0]
+    if shape == (*spatial_shape, 1):
+        return value[..., 0]
+    if shape == (1, *spatial_shape, 1):
+        return value[0][..., 0]
+    raise ValueError(f"scalar model output must match spatial shape {spatial_shape}")
 
 
 def _scalar(value: Any) -> float:
@@ -134,7 +152,7 @@ class MapAnythingAdapter:
                 raise RuntimeError(
                     "MapAnything output is missing pts3d in the world coordinate frame"
                 )
-            pointmap = _without_batch(pointmap)
+            pointmap = _pointmap_without_batch(pointmap)
             height, width = int(pointmap.shape[0]), int(pointmap.shape[1])
 
             depth = prediction.get("depth_z")
@@ -144,15 +162,15 @@ class MapAnythingAdapter:
                 depth_convention = DepthConvention.ALONG_RAY
             if depth is None:
                 raise RuntimeError("MapAnything output is missing depth_z/depth_along_ray")
-            depth = _without_batch(depth, channels_last=True)
+            depth = _scalar_map_without_batch(depth, (height, width))
 
             confidence = prediction.get("conf")
             if confidence is not None:
-                confidence = _without_batch(confidence, channels_last=True)
+                confidence = _scalar_map_without_batch(confidence, (height, width))
 
             mask = prediction.get("mask")
             if mask is not None:
-                mask = _without_batch(mask, channels_last=True)
+                mask = _scalar_map_without_batch(mask, (height, width))
 
             normalized.append(
                 ViewPrediction(

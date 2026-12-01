@@ -1,20 +1,41 @@
-# CI architecture
+# Cloud validation architecture — Phase 1.8
 
-## Jobs
+GitHub Actions provides eight independent jobs. Source writes are completed in a
+cloud checkout; the user's GPU environment is reserved for later target-hardware
+validation. CI permissions are read-only, each job has a timeout, and newer runs
+cancel obsolete runs for the same pull request.
 
-- **Python:** editable install, full pytest suite, Ruff.
-- **Geometry:** focused geometry metrics, weighted TSDF, depth integration, and mesh topology tests.
-- **Model contracts:** shared geometry contracts and optional adapter import/mocking tests. No large checkpoints are downloaded.
-- **C++:** CMake configure/build and CTest.
-- **CPU container:** build the dependency-light development image.
+| Job | Evidence |
+|---|---|
+| Python | All dependency-free unit tests and Ruff; JUnit artifact |
+| Geometry | Camera/TSDF invariants, extraction, topology, triangle distances and analytic fixtures; JUnit |
+| Model contracts | Strict shapes, finite intrinsics, rigid poses, units and shape-only optional-adapter mocks; JUnit |
+| C++ | Release CMake/CTest; checks remain active with NDEBUG |
+| Native Python | Explicitly builds and imports pybind11 extension; nine parity/error cases against Python; JUnit |
+| CPU container | Builds development image and runs CPU validation inside that image |
+| Synthetic benchmark | Analytic multi-view depth → TSDF → mesh → distance/topology report; JSON and three OBJ files |
+| CVRN CPU | Pinned CPU PyTorch, feature/loss/train/checkpoint tests, 120-step scene-disjoint training, held-out uniform/learned fusion; JSON, checkpoint and eight OBJ files |
 
-## GPU tests
+Core installation has no required third-party runtime libraries. Optional PyTorch
+and native tests can skip in a generic developer suite. Their dedicated jobs
+explicitly import the dependency before pytest, so an unavailable dependency
+cannot silently satisfy the required job. Foundation model weights are never
+required by the contract job.
 
-GPU checks are opt-in and must run only on a self-hosted or explicitly provisioned GPU runner. Standard GitHub-hosted runners do not establish CUDA correctness. GPU reports must include GPU model, driver, CUDA runtime, PyTorch version, peak VRAM, input resolution, view count, and warm/cold latency.
+Test-only JUnit artifacts are retained 14 days; benchmark/training artifacts are
+retained 30 days. Source commit, checkout commit, run links and/or source hashes
+are recorded in experiment manifests. Actual status is obtained from the exact
+workflow run, not a static pass badge or a previous commit's result.
 
-## Current limitations
+## Evidence limits
 
-- CPU geometry tests validate reference semantics, not production performance.
-- Docker CI validates image construction, not GPU runtime.
-- Model contract CI does not download weights or run inference.
-- Dedicated GPU CI is not configured.
+A successful CPU run proves only the configured cases and checks. The narrow-band
+sphere diagnostic intentionally preserves incomplete support. CVRN has no gate
+requiring better held-out geometry: all scene deltas, including regressions, are
+reported. Full details are in [SYNTHETIC_BENCHMARK.md](SYNTHETIC_BENCHMARK.md) and
+[CVRN_CPU_BASELINE.md](CVRN_CPU_BASELINE.md).
+
+No GPU runner is configured. No foundation-model checkpoint inference, real DTU
+reconstruction, CUDA performance or physical print is validated here. Later GPU
+reports must record hardware, driver, runtime versions, input resolution/view
+count, peak VRAM and warm/cold latency separately from CPU evidence.

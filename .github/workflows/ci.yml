@@ -8,48 +8,162 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PRINTFORGE_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PRINTFORGE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
 jobs:
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install -e ".[dev]"
-      - run: pytest -v
+      - run: pytest -v tests/unit --junitxml=artifacts/python.xml
       - run: ruff check src tests
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: python-tests
+          path: artifacts/python.xml
+          retention-days: 14
 
   geometry:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install -e ".[dev]"
-      - run: pytest -v tests/unit/test_geometry.py tests/unit/test_weighted_tsdf.py tests/unit/test_depth_integration.py tests/unit/test_mesh_topology.py
+      - name: Geometric invariants and regressions
+        run: >-
+          pytest -v tests/unit/test_geometry.py tests/unit/test_weighted_tsdf.py
+          tests/unit/test_depth_integration.py tests/unit/test_mesh_topology.py
+          tests/unit/test_surface_extraction.py tests/unit/test_surface_metrics.py
+          tests/unit/test_synthetic_fixtures.py --junitxml=artifacts/geometry.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry-tests
+          path: artifacts/geometry.xml
+          retention-days: 14
 
   model-contracts:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: python -m pip install -e ".[dev]"
-      - run: pytest -v tests/unit/test_foundation_contracts.py tests/unit/test_mapanything_adapter.py
+      - run: >-
+          pytest -v tests/unit/test_foundation_contracts.py tests/unit/test_mapanything_adapter.py
+          --junitxml=artifacts/contracts.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-contract-tests
+          path: artifacts/contracts.xml
+          retention-days: 14
 
   cpp:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure
 
+  native-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]" pybind11==3.0.1
+      - name: Build Python bindings
+        run: >-
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DPRINTFORGE_BUILD_PYTHON=ON -DPYBIND11_FINDPYTHON=ON
+          -DPython_EXECUTABLE="$(command -v python)"
+          -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
+      - name: Require native extension and verify Python parity
+        env:
+          PYTHONPATH: build
+        run: |
+          python -c "import _printforge; print(_printforge.__doc__)"
+          pytest -v tests/native --junitxml=artifacts/native.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-python-tests
+          path: artifacts/native.xml
+          retention-days: 14
+
   cpu-container:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: docker build -f docker/cpu-dev.Dockerfile -t printforge3d:ci .
+      - name: Validate installed container runtime
+        run: docker run --rm printforge3d:ci bash scripts/run_cpu_validation.sh
+
+  synthetic-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e .
+      - name: Multi-view depth to mesh acceptance benchmark
+        run: printforge synthetic-benchmark --output artifacts/geometry
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-geometry-${{ github.sha }}
+          path: artifacts/geometry
+          retention-days: 30
+
+  cvrn-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+      - run: python -c "import torch; assert torch.__version__ == '2.9.1+cpu'"
+      - run: pytest -v tests/reliability --junitxml=artifacts/reliability.xml
+      - run: python -m printforge.reliability.train --output artifacts/cvrn --steps 120 --seed 17
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cvrn-cpu-${{ github.sha }}
+          path: artifacts/
+          retention-days: 30

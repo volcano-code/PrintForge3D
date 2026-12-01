@@ -44,3 +44,59 @@ def test_voxel_coordinates_must_be_integers():
     volume = WeightedTSDF()
     with pytest.raises(ValueError, match="integers"):
         volume.integrate([TSDFObservation((0, 1.5, 2), 0.0, 1.0)])
+
+
+def test_saturated_voxel_continues_accepting_evidence():
+    volume = WeightedTSDF(truncation=1.0, max_weight=2.0)
+    volume.integrate([TSDFObservation((0, 0, 0), 1.0, 2.0)])
+    volume.integrate([TSDFObservation((0, 0, 0), -1.0, 2.0)])
+    assert volume.get((0, 0, 0)).signed_distance == pytest.approx(0.0)
+    assert volume.get((0, 0, 0)).weight == 2.0
+
+
+def test_invalid_later_observation_does_not_partially_write():
+    volume = WeightedTSDF()
+    with pytest.raises(ValueError):
+        volume.integrate([
+            TSDFObservation((0, 0, 0), 0.5, 1.0),
+            TSDFObservation((1, 0, 0), float("nan"), 1.0),
+        ])
+    assert len(volume) == 0
+
+
+def test_voxel_grid_centers_include_origin_and_half_cell_offset():
+    from printforge.fusion import VoxelGrid
+
+    grid = VoxelGrid(0.1, (1.0, -1.0, 0.0))
+    assert grid.center((0, 0, 0)) == pytest.approx((1.05, -0.95, 0.05))
+    assert grid.index(grid.center((-3, 2, -1))) == (-3, 2, -1)
+
+
+def test_large_finite_weights_do_not_overflow_weighted_mean():
+    volume = WeightedTSDF(truncation=1.0, max_weight=1e308)
+    volume.integrate([
+        TSDFObservation((0, 0, 0), 1.0, 1e308),
+        TSDFObservation((0, 0, 0), -1.0, 1e308),
+    ])
+    assert volume.get((0, 0, 0)).signed_distance == 0.0
+    assert volume.get((0, 0, 0)).weight == 1e308
+
+
+def test_grid_cannot_be_rebound_or_assumed_for_unbound_values():
+    from printforge.fusion import VoxelGrid
+
+    volume = WeightedTSDF(grid=VoxelGrid(0.1))
+    with pytest.raises(ValueError, match="grid"):
+        volume.bind_grid(VoxelGrid(0.2))
+    unbound = WeightedTSDF()
+    unbound.integrate([TSDFObservation((0, 0, 0), 0.1, 1.0)])
+    with pytest.raises(ValueError, match="unbound"):
+        unbound.bind_grid(VoxelGrid(0.1))
+
+
+def test_unrepresentable_grid_spacing_is_rejected():
+    from printforge.fusion import VoxelGrid
+
+    grid = VoxelGrid(0.01, (1e16, 0, 0))
+    with pytest.raises(ValueError, match="precision"):
+        grid.center((1, 0, 0))
