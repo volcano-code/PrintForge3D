@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status:** W1 foundation plus Phase 1.5 audit in progress. The COLMAP sparse-SfM runner, shared geometry prediction contract, model/license registry, and optional MapAnything Apache adapter are implemented. MapAnything weights have not been downloaded and no foundation-model inference has yet been run on the RTX 5090 D. Custom fusion, mesh repair, printability analysis, and the web application remain planned.
+> **Project status — Phase 1.8:** The cloud CPU pipeline now integrates multi-view camera-Z depth at fixed voxel centres, extracts indexed surfaces, exports OBJ meshes, and evaluates analytic geometry and topology. A small optional CVRN reliability baseline trains on scene-disjoint synthetic data and feeds its predictions into held-out fusion. Eight GitHub Actions jobs provide the acceptance workflow and artifacts. Real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated; synthetic learning scores do not establish real reconstruction quality.
 
 ## Goals
 
@@ -15,7 +15,7 @@ PrintForge3D is an eight-week engineering and research project targeting reliabl
 5. Validate mesh topology and printability without silently changing user geometry.
 6. Deliver a usable application with reproducible evaluation and real-print evidence.
 
-## Planned pipeline
+## Pipeline direction
 
 ```text
 Multi-view RGB + camera metadata
@@ -77,6 +77,21 @@ printforge colmap-run --help
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, [docs/BASELINE_PROTOCOL.md](docs/BASELINE_PROTOCOL.md) for the first benchmark protocol, [docs/PHASE_1_5_TECH_AUDIT.md](docs/PHASE_1_5_TECH_AUDIT.md) for model/license decisions, and [docs/MAPANYTHING_ADAPTER.md](docs/MAPANYTHING_ADAPTER.md) for isolated model setup.
 
+## Cloud CPU acceptance
+
+```bash
+printforge synthetic-benchmark --output artifacts/geometry
+# Optional CPU reliability training after installing the PyTorch dependency:
+python -m printforge.reliability.train --output artifacts/cvrn --steps 120 --seed 17
+```
+
+GitHub Actions runs both and retains meshes, metrics and a small training checkpoint.
+The sphere fixture explicitly reports the tradeoff between truncation support,
+closure and error; the reliability report retains every held-out scene regression.
+See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
+[CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
+[cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
+
 ## Research principles
 
 - Keep train/validation/test splits at the object/scene level to prevent leakage.
@@ -93,9 +108,9 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, [docs/BASELINE_PROTOCO
 |---|---|---|
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
 | W2 | Learned reconstruction adapter and fair comparison | MapAnything adapter code added; runtime validation pending |
-| W3 | Cross-view reliability features and dataset | Planned |
-| W4 | Reliability network and weighted fusion | Planned |
-| W5 | Mesh validation, repair proposals, printability checks | Planned |
+| W3 | Cross-view reliability features and dataset | Synthetic reprojection features and scene split implemented |
+| W4 | Reliability network and weighted fusion | CPU baseline and held-out fusion implemented; benefit not established |
+| W5 | Mesh validation, repair proposals, printability checks | Extraction/topology implemented; repair and printability pending |
 | W6 | C++/CUDA profiling and acceleration | Planned |
 | W7 | API, worker, and interactive web viewer | Planned |
 | W8 | Ablations, real-print validation, release | Planned |

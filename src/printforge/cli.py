@@ -43,6 +43,10 @@ def build_parser() -> argparse.ArgumentParser:
     colmap.add_argument(
         "--quality", choices=("low", "medium", "high", "extreme"), default="high"
     )
+    benchmark = sub.add_parser("synthetic-benchmark", help="evaluate analytic CPU geometry")
+    benchmark.add_argument("--output", type=Path, required=True)
+    benchmark.add_argument("--voxel-size", type=float, default=0.08)
+    benchmark.add_argument("--image-size", type=int, default=48)
     return parser
 
 
@@ -51,6 +55,17 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "synthetic-benchmark":
+        from printforge.evaluation.synthetic import run_benchmark
+
+        try:
+            report = run_benchmark(
+                args.output, voxel_size=args.voxel_size, image_size=args.image_size,
+            )
+        except (ValueError, OSError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps(report, indent=2))
+        return 0 if report["passed"] else 1
     if args.command == "colmap-run":
         try:
             result = run_colmap(
