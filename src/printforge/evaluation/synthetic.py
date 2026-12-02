@@ -18,6 +18,7 @@ from itertools import product
 from pathlib import Path
 from time import perf_counter
 
+from printforge.evaluation.curved import run_ellipsoid_benchmark
 from printforge.foundation_models.contracts import CameraIntrinsics, validate_world_from_camera
 from printforge.fusion import VoxelGrid, WeightedTSDF, integrate_depth_frame
 from printforge.mesh import analyze_triangle_mesh, extract_surface, write_obj
@@ -195,7 +196,7 @@ def _sphere_case(output, voxel_size, image_size, *, truncation_voxels=3):
 
 
 def run_benchmark(output: Path, *, voxel_size=0.08, image_size=48):
-    """Run two analytic geometry cases and write reviewable mesh/JSON artifacts."""
+    """Run plane, sphere, and ellipsoid cases and write reviewable artifacts."""
     if not math.isfinite(voxel_size) or not 0.02 <= voxel_size <= 0.15:
         raise ValueError("benchmark voxel_size must lie in [0.02, 0.15] metres")
     if (isinstance(image_size, bool) or not isinstance(image_size, int)
@@ -205,6 +206,7 @@ def run_benchmark(output: Path, *, voxel_size=0.08, image_size=48):
     output.mkdir(parents=True, exist_ok=True)
     started = perf_counter()
     cases = [_plane_case(output), _sphere_case(output, voxel_size, image_size)]
+    cases.append(run_ellipsoid_benchmark(output, voxel_size=voxel_size, image_size=image_size))
     # Retain the narrow-band failure: more support can close holes while also
     # increasing error. Do not replace unknown samples or silently seal gaps.
     narrow_band = _sphere_case(output, voxel_size, image_size, truncation_voxels=2)
@@ -231,17 +233,25 @@ def run_benchmark(output: Path, *, voxel_size=0.08, image_size=48):
         "conventions": {"length_unit": "meter", "depth": "camera_z",
                         "pose": "world_from_camera", "grid_samples": "voxel_centers",
                         "unknown_space": "unmeshed", "free_space_carving": False},
-        "acceptance": {"plane_max_error_m": 1e-10,
-                       "sphere_max_vertex_error": "less than one voxel",
-                       "sphere_sampled_fscore_min": 0.95, "sphere_watertight": True},
+        "acceptance": {
+            "plane_max_error_m": 1e-10,
+            "sphere_max_vertex_error": "less than one voxel",
+            "sphere_sampled_fscore_min": 0.95,
+            "sphere_watertight": True,
+            "ellipsoid_accuracy_and_completeness_rmse_max_voxels": 2.0,
+            "ellipsoid_surface_fscore_min": 0.80,
+        },
         "cases": cases, "passed": all(case["passed"] for case in cases),
         "diagnostics": {"narrow_band": narrow_band,
                         "purpose": "Non-gating support ablation; closure is not assumed",
-                        "interpretation": "Compare both topology and error, not F-score alone"},
+                        "interpretation": "Compare accuracy, completeness, topology and coverage"},
         "runtime_seconds": perf_counter() - started,
-        "limitations": ["Analytic geometry and known cameras; no RGB model or dataset",
-                        "Small CPU reference; no GPU performance evidence",
-                        "Topology does not establish printability or detect self intersections"],
+        "limitations": [
+            "Analytic geometry and known cameras; no RGB model or real dataset",
+            "Small CPU reference; no GPU performance evidence",
+            "Topology does not establish printability or detect self intersections",
+            "Ellipsoid surface samples are finite and do not form an exact Hausdorff bound",
+        ],
     }
     (output / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return report
