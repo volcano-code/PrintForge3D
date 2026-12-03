@@ -1,6 +1,34 @@
-# Cloud-first status — Phase 2.1
+# Cloud-first status — Phase 2.2
 
 ## Implemented in this milestone
+
+Phase 2.2 connects real captured inputs to the geometry pipeline. Four fixed TUM
+Freiburg3 cabinet RGB-D frames have pinned archive/member hashes, registered
+camera-Z depth in metres, published undistorted intrinsics and motion-capture
+camera-to-world poses interpolated to depth timestamps. Captured sensor fusion
+runs uniform and consensus methods with the same inputs and retains topology
+and observation-support audits. It does not claim a ground-truth surface mesh.
+
+The shared reconstruction-to-fusion bridge checks units, poses, intrinsics,
+confidence and masks, explicitly converts along-ray depth, and performs atomic
+multi-view updates. Integer pixel sampling updates intrinsics consistently.
+
+A separate bounded MapAnything CPU job uses the first two RGB images only,
+checks exact source/encoder/checkpoint revisions and full weight hashes, and
+loads the actual Apache weights with strict key matching. Its report records
+execution status, true model outputs, unaligned sensor-depth diagnostics,
+backprojection residuals, fusion/topology, resource usage and limitations.
+The model's predicted metric scale and confidence remain unverified claims;
+unit conversion and a successful smoke gate do not certify them.
+
+Thirteen jobs retain all previous analytic, C++, native, container and CVRN gates
+and add real sensor and real model integration. Consult the exact run/PR for
+observed success or failure, rather than treating this protocol description as
+an execution result. See [PUBLIC_RGBD.md](PUBLIC_RGBD.md),
+[REAL_MODEL_CPU_PROTOCOL.md](REAL_MODEL_CPU_PROTOCOL.md) and
+[CI_ARCHITECTURE.md](CI_ARCHITECTURE.md).
+
+## Retained from Phase 2.1
 
 Phase 2.1 adds an opt-in positive-support consensus rule with a positive weight
 floor. It treats the two-view near/far disagreement symmetrically while retaining
@@ -79,20 +107,20 @@ reconstruction. Topology is reported separately and is not inferred from F-score
 
 ## Not established
 
-No real RGB reconstruction, foundation-model checkpoint inference, DTU result,
-camera pose estimation improvement, GPU/CUDA acceleration, self-intersection
-certification, automatic mesh repair, wall-thickness analysis, or physical print
-is established by this milestone. CPU results do not establish target-device
+Broad real-scene reconstruction quality, DTU results, camera pose estimation
+improvement, GPU/CUDA acceleration, self-intersection certification, automatic
+mesh repair, wall-thickness analysis and physical printing remain unestablished. CPU results do not establish target-device
 performance. The learned CVRN architecture remains unchanged pending a stronger
 geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Pin a real reconstruction backend and verify its camera/depth conventions,
-   metric-scale claims, preprocessing and output contract before inference.
-2. Add a reproducible public-data path and compare with the analytic evidence.
-3. Extend beyond the current sphere family and correlated-error assumptions;
-   retain per-scene completeness, topology and confidence-policy ablations.
-4. Profile the CPU reference, then port the validated semantics to native C++.
-5. Provision GPU validation only for target-device work that cannot be measured
-   credibly on GitHub-hosted CPU runners.
+1. Use retained real model diagnostics to identify calibration, depth-scale,
+   masking and pinhole-approximation failures before increasing scene coverage.
+2. Extend to multiple captured scenes and a documented evaluation split; establish
+   surface/reference alignment and full-object completeness where truth exists.
+3. Compare native-resolution model outputs and reliability policies with fixed
+   parameters, per-scene regressions and identical observations.
+4. Profile the CPU reference, then port validated geometry semantics to C++.
+5. Use a GPU only for work that cannot be credibly evaluated on cloud CPU runners;
+   the user's local target hardware remains the final fallback.
