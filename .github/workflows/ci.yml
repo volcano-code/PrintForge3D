@@ -54,7 +54,8 @@ jobs:
           tests/unit/test_depth_integration.py tests/unit/test_mesh_topology.py
           tests/unit/test_surface_extraction.py tests/unit/test_surface_metrics.py
           tests/unit/test_synthetic_fixtures.py tests/unit/test_curved_synthetic.py
-          tests/unit/test_visibility.py --junitxml=artifacts/geometry.xml
+          tests/unit/test_visibility.py tests/unit/test_stress_scenes.py
+          tests/unit/test_visibility_benchmark.py --junitxml=artifacts/geometry.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,7 +73,9 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -e ".[dev]"
       - name: Visibility and occlusion semantics
-        run: pytest -v tests/unit/test_visibility.py --junitxml=artifacts/visibility.xml
+        run: >-
+          pytest -v tests/unit/test_visibility.py tests/unit/test_stress_scenes.py
+          tests/unit/test_visibility_benchmark.py --junitxml=artifacts/visibility.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -163,6 +166,24 @@ jobs:
         with:
           name: synthetic-geometry-${{ github.sha }}
           path: artifacts/geometry
+          retention-days: 30
+
+  visibility-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e .
+      - name: Paired occlusion, missing-depth and pose stress evaluation
+        run: printforge visibility-benchmark --output artifacts/visibility-stress
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visibility-stress-${{ github.sha }}
+          path: artifacts/visibility-stress
           retention-days: 30
 
   cvrn-cpu:

@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 1.8:** The cloud CPU pipeline now integrates multi-view camera-Z depth at fixed voxel centres, extracts indexed surfaces, exports OBJ meshes, and evaluates analytic geometry and topology. A small optional CVRN reliability baseline trains on scene-disjoint synthetic data and feeds its predictions into held-out fusion. Eight GitHub Actions jobs provide the acceptance workflow and artifacts. Real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated; synthetic learning scores do not establish real reconstruction quality.
+> **Project status — Phase 2.0:** The cloud CPU pipeline integrates camera-Z depth, extracts indexed meshes, and evaluates geometry and topology. Visibility-aware fusion is compared with uniform fusion in 14 paired occlusion, missing-depth, outlier, camera-pose and tolerance experiments. Whole multi-view calls roll back on failure. Ten GitHub Actions jobs cover the core, native bindings, container, analytic geometry, visibility stress and optional CVRN training paths. The stress report retains regressions; a passing workflow does not establish that visibility weighting is consistently better. Real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated.
 
 ## Goals
 
@@ -81,14 +81,16 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, [docs/BASELINE_PROTOCO
 
 ```bash
 printforge synthetic-benchmark --output artifacts/geometry
+printforge visibility-benchmark --output artifacts/visibility-stress
 # Optional CPU reliability training after installing the PyTorch dependency:
 python -m printforge.reliability.train --output artifacts/cvrn --steps 120 --seed 17
 ```
 
-GitHub Actions runs both and retains meshes, metrics and a small training checkpoint.
+GitHub Actions runs these and retains meshes, metrics and a small training checkpoint.
 The sphere fixture explicitly reports the tradeoff between truncation support,
 closure and error; the reliability report retains every held-out scene regression.
 See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
+[visibility stress evaluation](docs/VISIBILITY_STRESS_BENCHMARK.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -108,8 +110,8 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 |---|---|---|
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
 | W2 | Learned reconstruction adapter and fair comparison | MapAnything adapter code added; runtime validation pending |
-| W3 | Cross-view reliability features and dataset | Synthetic reprojection features and scene split implemented |
-| W4 | Reliability network and weighted fusion | CPU baseline and held-out fusion implemented; benefit not established |
+| W3 | Cross-view reliability features and dataset | Synthetic reprojection/visibility features, scene split and multi-object stress fixtures implemented |
+| W4 | Reliability network and weighted fusion | CPU baseline, atomic visibility fusion and paired stress evaluation implemented; consistent benefit not established |
 | W5 | Mesh validation, repair proposals, printability checks | Extraction/topology implemented; repair and printability pending |
 | W6 | C++/CUDA profiling and acceleration | Planned |
 | W7 | API, worker, and interactive web viewer | Planned |

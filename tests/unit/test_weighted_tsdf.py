@@ -100,3 +100,47 @@ def test_unrepresentable_grid_spacing_is_rejected():
     grid = VoxelGrid(0.01, (1e16, 0, 0))
     with pytest.raises(ValueError, match="precision"):
         grid.center((1, 0, 0))
+
+
+def test_transaction_commits_only_on_success_and_keeps_staging_independent():
+    volume = WeightedTSDF(truncation=1.0, max_weight=2.0)
+    volume.integrate([TSDFObservation((0, 0, 0), 1.0, 2.0)])
+    before = volume.items()
+    with volume.transaction() as staged:
+        staged.integrate([TSDFObservation((0, 0, 0), -1.0, 2.0)])
+        staged.integrate([TSDFObservation((0, 0, 0), 0.5, 2.0)])
+        assert volume.items() == before
+    assert volume.get((0, 0, 0)).signed_distance == pytest.approx(0.25)
+    assert volume.get((0, 0, 0)).weight == 2.0
+    assert (volume.truncation, volume.max_weight) == (1.0, 2.0)
+    staged.integrate([TSDFObservation((1, 0, 0), 0.5, 1.0)])
+    assert volume.get((1, 0, 0)) is None
+
+
+def test_transaction_rolls_back_preexisting_values_after_multiple_valid_updates():
+    volume = WeightedTSDF()
+    volume.integrate([TSDFObservation((0, 0, 0), 0.2, 3.0)])
+    before = volume.items()
+    with pytest.raises(RuntimeError, match="later frame failed"):
+        with volume.transaction() as staged:
+            staged.integrate([TSDFObservation((0, 0, 0), 0.7, 1.0)])
+            staged.integrate([TSDFObservation((1, 0, 0), 0.3, 1.0)])
+            raise RuntimeError("later frame failed")
+    assert volume.items() == before
+
+
+def test_transaction_rolls_back_grid_binding_on_failure():
+    from printforge.fusion import VoxelGrid
+
+    volume = WeightedTSDF()
+    grid = VoxelGrid(0.1)
+    with pytest.raises(RuntimeError):
+        with volume.transaction() as staged:
+            staged.bind_grid(grid)
+            staged.integrate([TSDFObservation((0, 0, 0), 0.1, 1.0)])
+            raise RuntimeError("failure")
+    assert volume.grid is None
+    assert len(volume) == 0
+    with volume.transaction() as staged:
+        staged.bind_grid(grid)
+    assert volume.grid is grid

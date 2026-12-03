@@ -47,6 +47,10 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--output", type=Path, required=True)
     benchmark.add_argument("--voxel-size", type=float, default=0.08)
     benchmark.add_argument("--image-size", type=int, default=48)
+    visibility = sub.add_parser(
+        "visibility-benchmark", help="compare visibility fusion under fixed analytic stress cases",
+    )
+    visibility.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -55,6 +59,15 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "visibility-benchmark":
+        from printforge.evaluation.visibility_benchmark import run_visibility_benchmark
+
+        try:
+            report = run_visibility_benchmark(args.output)
+        except (ValueError, OSError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
     if args.command == "synthetic-benchmark":
         from printforge.evaluation.synthetic import run_benchmark
 
