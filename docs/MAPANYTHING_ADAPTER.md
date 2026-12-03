@@ -2,7 +2,7 @@
 
 ## Scope and reproducible inputs
 
-`MapAnythingAdapter` converts image-only MapAnything predictions into the shared
+`MapAnythingAdapter` converts RGB-only or RGB-with-intrinsics predictions into the shared
 `ReconstructionBatch` contract, including camera-to-world poses, processed-image
 intrinsics, camera-Z depth, and bounded fusion confidence. It remains optional:
 importing PrintForge3D does not import PyTorch, NumPy, or MapAnything.
@@ -75,6 +75,56 @@ Pass `cache_dir` explicitly when preparing a dedicated cache. Hugging Face captu
 environment defaults on import, so changing `HF_HOME` later in the same process
 does not reliably redirect an already-imported client. `local_files_only=True`
 applies to this checkpoint load; it is not a process-wide network sandbox.
+
+## Optional known camera calibration
+
+Supply `camera_intrinsics` in the same order as `image_paths` to condition the
+model on known original-image pinhole calibration. Every image must have a
+calibration; partial lists and changed dimensions fail before inference.
+
+```python
+from printforge.foundation_models import CameraIntrinsics
+
+camera = CameraIntrinsics(
+    fx=535.4, fy=539.2, cx=320.1, cy=247.6, width=640, height=480,
+)
+batch = adapter.predict(
+    [Path("frame0.png"), Path("frame1.png")],
+    camera_intrinsics=[camera, camera],
+)
+```
+
+These numerical values are the published
+[TUM Freiburg3 calibration](https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats)
+for its already-undistorted 640 × 480 images; they are not general camera defaults.
+The adapter accepts only `PINHOLE` with zero distortion. Images must already be
+oriented in that calibration frame: an EXIF orientation other than 1 is rejected,
+because rotating or mirroring pixels without transforming calibration changes
+the camera geometry. RGB-only behavior retains upstream's existing EXIF handling.
+
+The calibrated path decodes RGB and calls the pinned upstream
+[`preprocess_inputs`](https://github.com/facebookresearch/map-anything/blob/3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9/mapanything/utils/image.py)
+with each original 3 × 3 calibration matrix, converted to float32. This jointly
+resizes/crops pixels and calibration using upstream's half-pixel convention.
+It preserves the input order through explicit ordinal metadata. It supplies no
+depth, camera pose, or scale reference. Known focal lengths do not independently
+establish the scale of the reconstructed scene; `metric_scale_verified` remains
+`False`.
+
+The input calibration is a **conditioning prior**. The model still predicts a ray
+field and recovers output intrinsics from that field. The adapter keeps those
+predictions; it does not replace them with the supplied camera. Metadata records
+`input_modalities`, `preprocessing_function`, `input_intrinsics`,
+`input_calibration_shapes_hw`, and `processed_input_intrinsics`. The per-view
+`predicted_vs_input_intrinsics` records predicted/processed focal-length ratios
+and principal-point differences in processed-image pixels.
+
+The RGB-only path still calls upstream `load_images`. Calibrated and RGB-only
+cropping can differ by one pixel for some odd resize margins, because the pinned
+upstream implementations use rounding and integer flooring respectively. Reference
+depth alignment must follow the selected path. The fixed Phase 2.3 TUM inputs
+have matching crops between the two paths at 224 × 168 and 518 × 392; this is a
+fixture-specific property rather than a general guarantee.
 
 ## Geometry and confidence contract
 

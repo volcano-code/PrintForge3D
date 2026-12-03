@@ -1,6 +1,8 @@
-# Cloud validation architecture — Phase 2.2
+# Cloud validation architecture — Phase 2.3
 
-GitHub Actions provides thirteen jobs. Source writes are completed in a
+GitHub Actions provides twenty-two jobs after matrix expansion: the thirteen
+existing jobs, eight fixed MapAnything ablation cases and one summary job.
+Source writes are completed in a
 cloud checkout; the user's GPU environment is reserved for later target-hardware
 validation. CI permissions are read-only, each job has a timeout, and newer runs
 cancel obsolete runs for the same pull request.
@@ -20,6 +22,8 @@ cancel obsolete runs for the same pull request.
 | CVRN CPU | Pinned CPU PyTorch, feature/loss/train/checkpoint tests, 120-step scene-disjoint training, held-out uniform/learned fusion; JSON, checkpoint and eight OBJ files |
 | Public RGB-D | Four fixed real TUM sensor frames, two fusion policies, source/hash checks, pose interpolation, support and topology audit; JSON and meshes |
 | MapAnything CPU | Actual pinned Apache weights on two fixed RGB frames, audited source/encoder/runtime, strict output contract, sensor depth diagnostics and fused mesh; depends on Public RGB-D |
+| MapAnything ablation × 8 | Fixed 2 × 2 × 2 resolution/calibration/view-count matrix; actual pinned preprocessing tests, pretrained inference, raw error and coverage diagnostics, predictions, meshes and environment capture; depends on MapAnything CPU |
+| Ablation summary | Requires all eight cases and preserves every comparison, including failures and regressions; protocol/summary tests and downloadable combined reports |
 
 Core installation has no required third-party runtime libraries. Optional PyTorch
 and native tests can skip in a generic developer suite. Their dedicated jobs
@@ -48,7 +52,7 @@ triangle-preserving vertex splits, with quality deltas remaining diagnostic.
 Byte-level historical input matching is enforced on its pinned runtime;
 cross-runtime hashes can differ. See [CONSENSUS_BENCHMARK.md](CONSENSUS_BENCHMARK.md).
 
-The two real-data jobs use Python 3.12 on ubuntu-24.04. Public input decoding
+The real-data jobs use Python 3.12 on ubuntu-24.04. Public input decoding
 installs pinned Pillow explicitly. The model job installs pinned CPU Torch,
 checks both source checkouts and the full model file hashes, and uses a verified
 cache with strict checkpoint loading. Its 40-minute job limit and 25-minute
@@ -57,8 +61,44 @@ assets; reports/meshes/arrays are separate artifacts. The actual status and
 partial failure stage are recorded in the report, including when model execution
 did not complete. See [REAL_MODEL_CPU_PROTOCOL.md](REAL_MODEL_CPU_PROTOCOL.md).
 
-No GPU runner is configured. Two reduced-resolution RGB views and one captured
-sensor sequence do not validate broad reconstruction quality, DTU evaluation,
-CUDA performance or a physical print. Later GPU
+## Fixed real-model ablation matrix
+
+The existing two-view, reduced-resolution model smoke runs before the new matrix.
+This preserves its independent integration evidence and prewarms the verified
+public-image and model-weight caches. Every matrix job repeats the same immutable
+source/encoder checkout and pinned CPU dependency bootstrap. Its preprocessing
+tests exercise the actual upstream image utilities before model inference.
+
+| Case | Resolution configuration | Input calibration | Views |
+|---|---|---|---:|
+| `rgb_224_2v` | Fixed 224 × 168 | RGB only | 2 |
+| `rgb_224_4v` | Fixed 224 × 168 | RGB only | 4 |
+| `known_k_224_2v` | Fixed 224 × 168 | RGB and supplied intrinsics | 2 |
+| `known_k_224_4v` | Fixed 224 × 168 | RGB and supplied intrinsics | 4 |
+| `rgb_518_2v` | Upstream 518 mapping | RGB only | 2 |
+| `rgb_518_4v` | Upstream 518 mapping | RGB only | 4 |
+| `known_k_518_2v` | Upstream 518 mapping | RGB and supplied intrinsics | 2 |
+| `known_k_518_4v` | Upstream 518 mapping | RGB and supplied intrinsics | 4 |
+
+At most two ablation jobs run concurrently. `fail-fast: false` lets the remaining
+predeclared cases finish when one fails; each case retains its own 40-minute job
+limit, 25-minute inference command limit and 30-day artifact. Input depth and
+reference poses are used for evaluation, while the calibrated conditions supply
+camera intrinsics only. Original prediction scale and missing-data coverage remain
+visible. A lower error in one condition is a diagnostic observation, not a
+required success gate.
+
+The summary runs after the matrix even when a case fails, unless the workflow is
+cancelled. Artifact download errors do not prevent the summary command from
+recording missing evidence. A successful summary requires all eight case reports;
+partial results cannot be presented as a complete experiment. Case artifacts
+contain predictions, per-case reports, mesh outputs, preprocessing JUnit results
+and `pip freeze`. The separate summary artifact contains combined reports and
+protocol/summary JUnit results. Its artifact name is outside the download pattern
+so a rerun cannot accidentally ingest an earlier summary as a new case.
+
+No GPU runner is configured. Two/four views and one captured sensor sequence do
+not validate broad reconstruction quality, DTU evaluation, CUDA performance or a
+physical print. Later GPU
 reports must record hardware, driver, runtime versions, input resolution/view
 count, peak VRAM and warm/cold latency separately from CPU evidence.

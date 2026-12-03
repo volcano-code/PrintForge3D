@@ -123,6 +123,49 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _intrinsics_matrix(camera: CameraIntrinsics) -> tuple[tuple[float, ...], ...]:
+    return (
+        (camera.fx, 0.0, camera.cx),
+        (0.0, camera.fy, camera.cy),
+        (0.0, 0.0, 1.0),
+    )
+
+
+def _calibrated_inputs(paths, cameras):
+    """Decode already-oriented RGB and attach original-image calibration only.
+
+    The RGB-only upstream loader applies EXIF transforms, but rotating pixels
+    without rotating their calibration would invalidate a camera prior. Require
+    callers of the calibrated path to supply that transformation explicitly in
+    their input files/calibration instead of guessing one here.
+    """
+    import numpy as np
+    from PIL import Image
+
+    inputs = []
+    try:
+        for index, (path, camera) in enumerate(zip(paths, cameras, strict=True)):
+            with Image.open(path) as original:
+                if original.getexif().get(274, 1) != 1:
+                    raise ValueError(
+                        "calibrated images must have identity EXIF orientation; "
+                        "orient pixels and calibration together before prediction"
+                    )
+                if original.size != (camera.width, camera.height):
+                    raise ValueError("input calibration dimensions must match the original image")
+                inputs.append({
+                    "img": original.convert("RGB"),
+                    "intrinsics": np.asarray(_intrinsics_matrix(camera), dtype=np.float32),
+                    "idx": index,
+                    "instance": str(index),
+                })
+    except BaseException:
+        for view in inputs:
+            view["img"].close()
+        raise
+    return inputs
+
+
 class MapAnythingAdapter:
     """Run the Apache-licensed MapAnything checkpoint and normalize its outputs."""
 
@@ -203,6 +246,7 @@ class MapAnythingAdapter:
         image_paths: Sequence[Path],
         *,
         config: Mapping[str, Any] | None = None,
+        camera_intrinsics: Sequence[CameraIntrinsics] | None = None,
     ) -> ReconstructionBatch:
         if not image_paths:
             raise ValueError("at least one image path is required")
@@ -211,6 +255,20 @@ class MapAnythingAdapter:
             raise ValueError("image paths must be unique")
         if any(not path.is_file() for path in paths):
             raise ValueError("image paths must name regular files")
+        cameras = None
+        if camera_intrinsics is not None:
+            try:
+                cameras = tuple(camera_intrinsics)
+            except TypeError as exc:
+                raise ValueError(
+                    "camera_intrinsics must be a sequence of CameraIntrinsics"
+                ) from exc
+            if len(cameras) != len(paths):
+                raise ValueError("camera_intrinsics count must match image paths")
+            if any(not isinstance(camera, CameraIntrinsics) for camera in cameras):
+                raise ValueError("camera_intrinsics must contain CameraIntrinsics objects")
+            if any(camera.model != "PINHOLE" or any(camera.distortion) for camera in cameras):
+                raise ValueError("input calibration must describe undistorted PINHOLE images")
         try:
             from mapanything.utils.image import load_images
         except ImportError as exc:
@@ -251,19 +309,27 @@ class MapAnythingAdapter:
         if not isinstance(mask_edges, bool):
             raise ValueError("mask_edges must be boolean")
         input_hashes = tuple(_file_sha256(path) for path in paths)
-        views = load_images(
-            folder_or_list=[str(path) for path in paths],
-            resolution_set=resolution,
-            norm_type=norm_type,
-            patch_size=self.patch_size,
-            resize_mode=resize_mode,
-            size=size,
-        )
+        preprocessing = {
+            "resolution_set": resolution, "norm_type": norm_type,
+            "patch_size": self.patch_size, "resize_mode": resize_mode, "size": size,
+        }
+        if cameras is None:
+            views = load_images(folder_or_list=[str(path) for path in paths], **preprocessing)
+        else:
+            from mapanything.utils.image import preprocess_inputs
+
+            inputs = _calibrated_inputs(paths, cameras)
+            try:
+                views = preprocess_inputs(inputs, **preprocessing)
+            finally:
+                for view in inputs:
+                    view["img"].close()
         # The pinned loader preserves list order but silently skips unreadable
         # images. Reject that before inference so no prediction gets a wrong ID.
         if len(views) != len(paths):
             raise RuntimeError("MapAnything image preprocessing skipped an input view")
         input_shapes = []
+        processed_intrinsics = []
         for index, view in enumerate(views):
             if view.get("idx") != index or view.get("instance") != str(index):
                 raise RuntimeError("MapAnything image preprocessing changed input ordering")
@@ -271,6 +337,9 @@ class MapAnythingAdapter:
             if len(shape) != 4 or shape[:2] != (1, 3) or min(shape[2:]) <= 0:
                 raise ValueError("preprocessed image must have shape 1x3xHxW")
             input_shapes.append(shape[2:])
+            if cameras is not None:
+                camera = self._intrinsics(view, width=shape[3], height=shape[2])
+                processed_intrinsics.append(_intrinsics_matrix(camera))
         use_amp = self.device.split(":", 1)[0] == "cuda"
 
         with self._torch.no_grad():
@@ -365,6 +434,24 @@ class MapAnythingAdapter:
                 "processed_shapes_hw": tuple(input_shapes),
                 "input_sha256": input_hashes,
                 "input_order": tuple(str(path) for path in paths),
+                "input_modalities": ("rgb",) if cameras is None else ("rgb", "intrinsics"),
+                "preprocessing_function": (
+                    "load_images" if cameras is None else "preprocess_inputs"
+                ),
+                "input_intrinsics": (
+                    () if cameras is None else tuple(_intrinsics_matrix(k) for k in cameras)
+                ),
+                "input_calibration_shapes_hw": (
+                    () if cameras is None else tuple((k.height, k.width) for k in cameras)
+                ),
+                "processed_input_intrinsics": tuple(processed_intrinsics),
+                "predicted_vs_input_intrinsics": tuple({
+                    "fx_ratio": view.intrinsics.fx / given[0][0],
+                    "fy_ratio": view.intrinsics.fy / given[1][1],
+                    "cx_delta_px": view.intrinsics.cx - given[0][2],
+                    "cy_delta_px": view.intrinsics.cy - given[1][2],
+                } for view, given in zip(normalized, processed_intrinsics)),
+                "input_intrinsics_are_conditioning_priors": cameras is not None,
                 "confidence_mapping": "1 - 1 / raw_confidence; raw = 1 + exp(logit)",
                 "confidence_is_calibrated_probability": False,
                 "inference_use_amp": use_amp,
