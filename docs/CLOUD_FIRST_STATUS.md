@@ -1,6 +1,26 @@
-# Cloud-first status — Phase 2.0
+# Cloud-first status — Phase 2.1
 
 ## Implemented in this milestone
+
+Phase 2.1 adds an opt-in positive-support consensus rule with a positive weight
+floor. It treats the two-view near/far disagreement symmetrically while retaining
+the existing visibility classifications and both previous fusion baselines.
+Keeping voxel support does not imply unchanged surface geometry or completeness.
+
+An explicit vertex-fan split operation separates disconnected triangle fans by
+duplicating coincident indexed vertices. It preserves every ordered triangle
+coordinate, face count and boundary edge, and records an auditable source-index
+mapping. Raw meshes and derived OBJ files are retained separately. Geometric
+self-contact and holes remain outside this operation's guarantees.
+
+A new eleventh GitHub job evaluates all three methods on the 14 frozen cases
+and three predeclared mixed-corruption seeds. Strict historical observation
+hash matching is enabled on the pinned Python 3.11.18 CI runtime. Raw geometry
+metrics, per-case regressions, voxel-support checks and topology audits are
+saved with the exact source/run provenance. See
+[CONSENSUS_BENCHMARK.md](CONSENSUS_BENCHMARK.md) for the fixed protocol.
+
+## Retained from Phase 2.0
 
 Phase 2.0 connects the Phase 1.9 visibility rule to actual paired depth-to-mesh
 experiments. Fourteen deterministic cases cover mutually occluding objects,
@@ -68,11 +88,11 @@ geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Address false-far ambiguity and accuracy/completeness tradeoffs using the
-   retained stress cases, without tuning solely to one global average.
-2. Pin a real reconstruction backend and verify its camera/depth conventions,
+1. Pin a real reconstruction backend and verify its camera/depth conventions,
    metric-scale claims, preprocessing and output contract before inference.
-3. Add a reproducible public-data path and compare with the analytic evidence.
+2. Add a reproducible public-data path and compare with the analytic evidence.
+3. Extend beyond the current sphere family and correlated-error assumptions;
+   retain per-scene completeness, topology and confidence-policy ablations.
 4. Profile the CPU reference, then port the validated semantics to native C++.
 5. Provision GPU validation only for target-device work that cannot be measured
    credibly on GitHub-hosted CPU runners.

@@ -51,6 +51,14 @@ def build_parser() -> argparse.ArgumentParser:
         "visibility-benchmark", help="compare visibility fusion under fixed analytic stress cases",
     )
     visibility.add_argument("--output", type=Path, required=True)
+    consensus = sub.add_parser(
+        "consensus-benchmark", help="compare three fusion policies and audit vertex-fan splitting",
+    )
+    consensus.add_argument("--output", type=Path, required=True)
+    consensus.add_argument(
+        "--require-baseline-hashes", action="store_true",
+        help="require exact Phase 2.0 observation replay on its pinned CI runtime",
+    )
     return parser
 
 
@@ -59,6 +67,17 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "consensus-benchmark":
+        from printforge.evaluation.consensus_benchmark import run_consensus_benchmark
+
+        try:
+            report = run_consensus_benchmark(
+                args.output, require_baseline_hashes=args.require_baseline_hashes,
+            )
+        except (ValueError, OSError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
     if args.command == "visibility-benchmark":
         from printforge.evaluation.visibility_benchmark import run_visibility_benchmark
 
