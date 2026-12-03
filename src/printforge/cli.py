@@ -59,6 +59,20 @@ def build_parser() -> argparse.ArgumentParser:
         "--require-baseline-hashes", action="store_true",
         help="require exact Phase 2.0 observation replay on its pinned CI runtime",
     )
+    public = sub.add_parser(
+        "public-rgbd-benchmark", help="fuse a fixed real TUM RGB-D sensor selection",
+    )
+    public.add_argument("--output", type=Path, required=True)
+    public.add_argument("--cache", type=Path, required=True)
+    public.add_argument("--offline", action="store_true", help="require verified cached data")
+    model = sub.add_parser(
+        "mapanything-smoke", help="run pinned real RGB-only MapAnything CPU integration",
+    )
+    model.add_argument("--output", type=Path, required=True)
+    model.add_argument("--cache", type=Path, required=True, help="public RGB-D fixture cache")
+    model.add_argument("--source-dir", type=Path, required=True)
+    model.add_argument("--torch-home", type=Path, required=True)
+    model.add_argument("--hf-home", type=Path, required=True)
     return parser
 
 
@@ -67,6 +81,29 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "public-rgbd-benchmark":
+        from printforge.evaluation.public_rgbd import run_public_rgbd_benchmark
+
+        try:
+            report = run_public_rgbd_benchmark(
+                args.output, cache_dir=args.cache, download=not args.offline,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
+    if args.command == "mapanything-smoke":
+        from printforge.evaluation.model_smoke import run_mapanything_smoke
+
+        try:
+            report = run_mapanything_smoke(
+                args.output, args.cache, source_dir=args.source_dir,
+                torch_home=args.torch_home, hf_home=args.hf_home,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
     if args.command == "consensus-benchmark":
         from printforge.evaluation.consensus_benchmark import run_consensus_benchmark
 

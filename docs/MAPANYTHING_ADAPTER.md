@@ -1,45 +1,43 @@
-# MapAnything adapter (first foundation-model integration)
+# MapAnything adapter
 
-## Status
+## Scope and reproducible inputs
 
-The optional adapter is implemented at `src/printforge/foundation_models/mapanything_adapter.py` and normalizes MapAnything's documented per-view outputs into `ReconstructionBatch`.
+`MapAnythingAdapter` converts image-only MapAnything predictions into the shared
+`ReconstructionBatch` contract, including camera-to-world poses, processed-image
+intrinsics, camera-Z depth, and bounded fusion confidence. It remains optional:
+importing PrintForge3D does not import PyTorch, NumPy, or MapAnything.
 
-**Important:** this is an adapter implementation, not yet a successful local model run. The checkpoint has not been downloaded and inference has not been executed on the RTX 5090 D.
+The audited source and default checkpoint are pinned independently:
 
-## License
+| Component | Immutable identifier |
+| --- | --- |
+| MapAnything code, version 1.1.4 | `3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9` |
+| Hugging Face model | `facebook/map-anything-apache` |
+| Model repository revision | `00f9c245bbcb60522d1ed7f9e9d88462c6e3f38a` |
+| `model.safetensors` SHA-256 | `fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201` |
+| `model.safetensors` bytes | `4,914,062,480` |
+| Confidence implementation | UniCeption `0.1.7` |
 
-Use only the Apache checkpoint:
+The [pinned code](https://github.com/facebookresearch/map-anything/tree/3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9)
+and [pinned model card](https://huggingface.co/facebook/map-anything-apache/blob/00f9c245bbcb60522d1ed7f9e9d88462c6e3f38a/README.md)
+identify Apache-2.0 licensing. Model assets and third-party code retain their own
+licenses; PrintForge3D's MIT license does not replace them.
 
-- Model: `facebook/map-anything-apache`
-- Code: Apache-2.0
-- Do not use the default `facebook/map-anything` checkpoint for commercial-facing work; it is CC-BY-NC 4.0.
+The adapter sends the exact checkpoint revision and `strict=True` to
+`from_pretrained`, so missing or unexpected learned-weight keys fail loading. Custom
+checkpoint IDs require an explicit full 40-character commit SHA, and the loaded
+model's confidence-head configuration must match the documented parameterization.
+The `adapter_source_contract_revision` metadata records the source audited for this
+adapter. It does **not** certify the version installed at runtime. The cloud runner
+must separately verify installed sources, transitive source dependencies, downloaded
+weight checksums, and dependency versions. UniCeption's DINOv2 encoder uses Torch Hub,
+so pinning MapAnything alone is insufficient to pin the full runtime.
 
-The adapter defaults to the Apache checkpoint. Record the checkpoint revision and license metadata for every experiment.
+## Cloud-first usage
 
-## Environment isolation
-
-The upstream README currently recommends Python 3.12 and does not pin PyTorch/CUDA. Keep the existing `printforge311` environment unchanged.
-
-Suggested isolated environment:
-
-```bash
-conda create -n printforge-mapanything python=3.12 -y
-conda activate printforge-mapanything
-
-python -m pip install --upgrade pip
-python -m pip install torch==2.9.1 torchvision==0.24.1 \
-  --index-url https://download.pytorch.org/whl/cu128
-
-git clone https://github.com/facebookresearch/map-anything.git ~/third_party/map-anything
-python -m pip install -e ~/third_party/map-anything
-
-# Install this project into the isolated environment.
-python -m pip install -e ~/PrintForge3D
-```
-
-Do not install MapAnything's `.[all]` extra initially. Add only optional dependencies required by the selected model and benchmark.
-
-## Adapter usage
+Use an isolated cloud environment and GitHub Actions first. Installing model
+dependencies and downloading weights are explicit setup steps; normal core CI does
+not download the model. A verified pre-download can be used offline:
 
 ```python
 from pathlib import Path
@@ -47,50 +45,99 @@ from pathlib import Path
 from printforge.foundation_models import MapAnythingAdapter
 
 adapter = MapAnythingAdapter(
-    checkpoint="facebook/map-anything-apache",
-    device="cuda",
-    resolution=518,
+    device="cpu",
+    local_files_only=True,  # Requires the pinned weights in the Hugging Face cache.
+    cache_dir=Path("model-cache/hub"),  # Pass the same cache used by verified pre-downloads.
     memory_efficient=True,
     minibatch_size=1,
 )
-
 batch = adapter.predict(
-    [
-        Path("/data/PrintForge3D_Data/DTU/scene/images/00000000.png"),
-        Path("/data/PrintForge3D_Data/DTU/scene/images/00000001.png"),
-    ],
-    config={"norm_type": "dinov2"},
+    [Path("data/color/00000.jpg"), Path("data/color/00001.jpg")],
+    config={"resize_mode": "fixed_size", "size": (224, 168)},
 )
-
-print(batch.backend, batch.length_unit, len(batch.views))
+assert batch.metadata["metric_scale_verified"] is False
 ```
 
-## Output contract
+This small resolution is for bounded integration testing. It is not the standard
+518-resolution quality benchmark. CPU inference disables automatic mixed precision
+and requests float32. CUDA inference requests upstream's bfloat16 AMP behavior.
+These settings do not establish any RTX 5090 D memory or speed measurements.
 
-The adapter consumes the documented MapAnything per-view keys:
+The default preprocessing uses upstream's fixed 518-resolution mapping with a
+14-pixel patch size. For explicit smaller inputs, `resize_mode` accepts `fixed_size`
+with `(width, height)`, or `square`/`longest_side` with an integer `size`. Sizes must
+be positive patch-size multiples. Upstream applies EXIF orientation, converts to
+RGB, resizes/crops all views to a shared target, and applies the encoder's `dinov2`
+normalization. `mask_edges` defaults to `True`; `norm_type` must match the encoder.
+Unknown configuration keys fail rather than being silently ignored.
 
-- `pts3d`: world-coordinate point map (required by this adapter).
-- `depth_z` or `depth_along_ray`: camera-frame depth.
-- `conf`: per-pixel confidence.
-- `mask`: validity mask.
-- `intrinsics`: recovered pinhole intrinsics.
+Pass `cache_dir` explicitly when preparing a dedicated cache. Hugging Face captures
+environment defaults on import, so changing `HF_HOME` later in the same process
+does not reliably redirect an already-imported client. `local_files_only=True`
+applies to this checkpoint load; it is not a process-wide network sandbox.
 
-The contract records point-map and depth coordinate frames separately. Metric output is marked as model-predicted but not independently ground-truth verified.
+## Geometry and confidence contract
 
-## RTX 5090 D validation protocol
+| Upstream field | PrintForge3D representation | Requirement |
+| --- | --- | --- |
+| `pts3d` | World-frame point map | H×W×3 or 1×H×W×3 |
+| `depth_z` | Camera-frame Z depth in meters | Scalar map matching H×W |
+| `intrinsics` | Zero-skew pinhole calibration for the processed image | 3×3 or 1×3×3 |
+| `camera_poses` | `world_from_camera`, OpenCV camera axes | Rigid 4×4 or 1×4×4 |
+| `conf` | Relative fusion weight `1 - 1 / conf` | Finite learned confidence ≥ 1 |
+| `mask` | Validity mask, kept separate from confidence | Scalar map matching H×W |
 
-Before declaring the adapter integrated, run a staged profile:
+All six fields are required for this adapter. It refuses missing camera-Z depth
+even when `depth_along_ray` exists: ray length must not be silently passed as Z
+depth. The pinned upstream constructs `depth_z` from camera-frame point Z and
+constructs `camera_poses` from camera rotation and translation. OpenCV camera axes
+are +X right, +Y down, +Z forward; the returned matrix maps camera to world and is
+not inverted by this adapter. Non-rigid, reflected, non-finite, or malformed poses
+are rejected by the shared rigid-pose validator, with absolute tolerance `1e-6`.
+No rotation repair or scale adjustment is performed.
 
-1. 2 views at 518 resolution.
-2. 4 views at 518 resolution.
-3. 8 views at 518 resolution.
-4. 16 views at 518 resolution.
-5. Repeat with memory-efficient inference and minibatch size 1.
+Predicted calibration belongs to the resized/cropped output, not the original
+image resolution. The adapter checks that point-map dimensions match the actual
+preprocessed image and binds intrinsics to those same dimensions. It rejects
+skewed or noncanonical pinhole calibration matrices. The model recovers pinhole
+intrinsics from its learned ray field, so this is not a guarantee that every ray
+exactly agrees with a single ideal pinhole camera.
 
-Record checkpoint revision, cold-start time, warm latency, peak allocated/reserved VRAM, host RAM, image count, and output tensor shapes. Do not increase to 32+ views until 16-view stability is demonstrated.
+The pinned model config sets the UniCeption confidence head to
+`conf = 1 + exp(logit)`, with no finite maximum. The adapter's monotone transformation
+`weight = 1 - 1 / conf` maps it into `[0, 1]` (equivalently, a sigmoid of the head
+logit in exact arithmetic). This preserves confidence ordering but is **not a
+calibrated correctness probability**. A rounded raw value of 1 yields zero weight;
+large finite values can round to weight 1. NaN, infinity, and values below 1 are
+rejected even when their pixels are masked. The mapping and its uncalibrated status
+are recorded in batch metadata.
 
-## Known limitations
+Dense tensors are detached and moved to CPU once before Python scalar access;
+geometry uses NumPy views of CPU tensors, with a float32 conversion only when
+bfloat16 cannot be represented by NumPy. The pose is immutable, and normalized
+confidence uses immutable rows. This avoids repeated GPU synchronization inside
+the fusion loops. The returned NumPy geometry should be treated as read-only data.
 
-- The current adapter requires MapAnything's world-coordinate `pts3d` output; it deliberately refuses to silently reinterpret camera-frame points as world points.
-- Camera pose matrices are not yet normalized into the common contract. This is a follow-up adapter task after the first inference run confirms the exact output schema in the pinned upstream revision.
-- The current unit tests validate the shared contract and import isolation, not numerical MapAnything inference.
+## Identity, provenance, and validation
+
+The pinned upstream image loader preserves list order but silently skips images
+it cannot decode. The adapter rejects a changed loaded count **before inference**,
+checks ordinal `idx`/`instance` metadata, and verifies output count and dimensions.
+Duplicate resolved paths are rejected. The result records resolved input order,
+SHA-256 of every original image, processed shapes, crop/resize options, model
+revision, AMP choice, and masking settings. Upstream predictions are associated
+with inputs using the audited source's positional output contract; they do not
+include independent image hashes.
+
+Unit tests use a dependency-free fake runtime to exercise the complete adapter
+boundary, including skipped inputs, incorrect output shapes, absent required
+fields, invalid pose direction handling, invalid confidence, calibration failures,
+CPU AMP settings, revision pinning, and import isolation. These tests verify adapter
+behavior, not learned reconstruction quality. A successful actual checkpoint
+inference must be reported separately with the cloud run, resource usage, data
+provenance, and resulting geometry artifacts.
+
+Model-predicted meter units remain `metric_scale_verified=False`. A real image,
+finite output, or successful mesh export does not establish physical-scale
+accuracy or printability. Public RGB-D sensor fusion and RGB-only learned-model
+inference are separate experiments and must remain separately labeled.

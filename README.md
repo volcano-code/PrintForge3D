@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.1:** The cloud CPU pipeline now compares uniform, legacy visibility and positive-support consensus fusion on the 14 frozen stress cases and three additional corruption seeds. Consensus retains positive observation support. An explicit vertex-fan splitting operation produces separate derived meshes while preserving every ordered triangle coordinate; raw failures remain available. Eleven GitHub Actions jobs include historical input replay, geometry/topology audits, native bindings, container validation and optional CVRN training. These are synthetic engineering results; real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated.
+> **Project status — Phase 2.2:** The cloud pipeline adds a hash-verified selection of real TUM RGB-D frames, an explicit reconstruction-to-fusion boundary, and a pinned MapAnything Apache CPU inference experiment. Thirteen GitHub Actions jobs retain the synthetic regressions and separately exercise captured sensor fusion and actual RGB-only model inference. Model weights, upstream source, encoder source, inputs, preprocessing, units and camera poses are audited. Read each exact run's report for execution status and diagnostics; two low-resolution views from one sequence do not establish general reconstruction quality, GPU performance or printability.
 
 ## Goals
 
@@ -83,6 +83,9 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, [docs/BASELINE_PROTOCO
 printforge synthetic-benchmark --output artifacts/geometry
 printforge visibility-benchmark --output artifacts/visibility-stress
 printforge consensus-benchmark --output artifacts/consensus
+# Real captured sensor inputs (downloads a pinned 507 MB archive once):
+python -m pip install -e ".[public-data]"
+printforge public-rgbd-benchmark --cache artifacts/public-rgbd-cache --output artifacts/public-rgbd
 # Optional CPU reliability training after installing the PyTorch dependency:
 python -m printforge.reliability.train --output artifacts/cvrn --steps 120 --seed 17
 ```
@@ -93,6 +96,8 @@ closure and error; the reliability report retains every held-out scene regressio
 See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [visibility stress evaluation](docs/VISIBILITY_STRESS_BENCHMARK.md),
 [consensus and topology evaluation](docs/CONSENSUS_BENCHMARK.md),
+[public RGB-D integration](docs/PUBLIC_RGBD.md),
+[pinned real model experiment](docs/REAL_MODEL_CPU_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -111,7 +116,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 | Milestone | Scope | Status |
 |---|---|---|
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
-| W2 | Learned reconstruction adapter and fair comparison | MapAnything adapter code added; runtime validation pending |
+| W2 | Learned reconstruction adapter and fair comparison | Pinned RGB-only CPU integration and real sensor diagnostics; broad fair model comparison pending |
 | W3 | Cross-view reliability features and dataset | Synthetic reprojection/visibility features, scene split and multi-object stress fixtures implemented |
 | W4 | Reliability network and weighted fusion | CPU learned baseline, atomic visibility/consensus fusion and three-method stress evaluation; general benefit unvalidated |
 | W5 | Mesh validation, repair proposals, printability checks | Extraction/topology and explicit triangle-preserving vertex-fan splitting; general repair and printability pending |

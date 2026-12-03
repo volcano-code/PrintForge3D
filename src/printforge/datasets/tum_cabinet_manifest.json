@@ -1,0 +1,120 @@
+{
+  "protocol_version": "tum-cabinet-fixture-v1",
+  "dataset": "TUM RGB-D benchmark",
+  "sequence": "freiburg3_cabinet",
+  "source_kind": "captured_rgbd",
+  "sensor": "Asus Xtion",
+  "license": "CC-BY-4.0",
+  "license_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset#license",
+  "dataset_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download#freiburg3_cabinet",
+  "format_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+  "attribution": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, and D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems. IROS, 2012.",
+  "archive": {
+    "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_cabinet.tgz",
+    "root": "rgbd_dataset_freiburg3_cabinet",
+    "size_bytes": 507027217,
+    "sha256": "2689527652c3443b373c2c016125210baba32192566cce76a1d5f04f7c0ba1d4"
+  },
+  "selection_policy": "Zero-based RGB metadata rows 60,120,180,240; nearest depth timestamp within 0.02 seconds. Selection fixed before model inference or fusion.",
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fx": 535.4,
+    "fy": 539.2,
+    "cx": 320.1,
+    "cy": 247.6,
+    "distortion": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "convention": "OpenCV +X right +Y down +Z forward; Freiburg3 already undistorted; depth registered to RGB"
+  },
+  "depth_divisor_per_meter": 5000.0,
+  "pose_convention": "groundtruth.txt is camera-to-world optical-center pose in motion-capture world; translations in meters, quaternions xyzw",
+  "pose_association": "linear translation + shortest-path quaternion SLERP at depth timestamp; no extrapolation; enclosing pose interval <=0.05 seconds",
+  "max_rgb_depth_delta_seconds": 0.02,
+  "max_pose_bracket_seconds": 0.05,
+  "frames": [
+    {
+      "rgb_index": 60,
+      "rgb_timestamp": "1341841280.850748",
+      "rgb_path": "rgb/1341841280.850748.png",
+      "depth_timestamp": "1341841280.850776",
+      "depth_path": "depth/1341841280.850776.png",
+      "absolute_rgb_depth_delta_seconds": 2.7894973754882812e-05
+    },
+    {
+      "rgb_index": 120,
+      "rgb_timestamp": "1341841282.898653",
+      "rgb_path": "rgb/1341841282.898653.png",
+      "depth_timestamp": "1341841282.898667",
+      "depth_path": "depth/1341841282.898667.png",
+      "absolute_rgb_depth_delta_seconds": 1.4066696166992188e-05
+    },
+    {
+      "rgb_index": 180,
+      "rgb_timestamp": "1341841284.906718",
+      "rgb_path": "rgb/1341841284.906718.png",
+      "depth_timestamp": "1341841284.906794",
+      "depth_path": "depth/1341841284.906794.png",
+      "absolute_rgb_depth_delta_seconds": 7.605552673339844e-05
+    },
+    {
+      "rgb_index": 240,
+      "rgb_timestamp": "1341841286.950557",
+      "rgb_path": "rgb/1341841286.950557.png",
+      "depth_timestamp": "1341841286.950570",
+      "depth_path": "depth/1341841286.950570.png",
+      "absolute_rgb_depth_delta_seconds": 1.3113021850585938e-05
+    }
+  ],
+  "members": {
+    "rgb/1341841282.898653.png": {
+      "size_bytes": 379373,
+      "sha256": "1e6277b343128dcb73152035ac78f015cd1d09771671c9ef75a438ec1c42cc05"
+    },
+    "rgb/1341841284.906718.png": {
+      "size_bytes": 370832,
+      "sha256": "a8d7c91c22f26df725b4378b81264d5db0e52acd09b63fe8e0c3473a1998b646"
+    },
+    "rgb/1341841280.850748.png": {
+      "size_bytes": 389863,
+      "sha256": "9d22abf11a6821df02d996033ee089e0f3fdb227cb89012694a385b55ef7900e"
+    },
+    "rgb/1341841286.950557.png": {
+      "size_bytes": 388767,
+      "sha256": "1719aeb47fb629b9e1fd33db469fbb3cf7995ae5ee95742c6ba6af4644beab19"
+    },
+    "depth.txt": {
+      "size_bytes": 51645,
+      "sha256": "04eb33705503b71d71b223f361e12afb2a645b23e0233383605181211395686d"
+    },
+    "rgb.txt": {
+      "size_bytes": 50549,
+      "sha256": "8ea5dd273758eee94334fc1d3d288b013ccf64e06d1d8835e781d482d4d7d9b2"
+    },
+    "groundtruth.txt": {
+      "size_bytes": 264321,
+      "sha256": "9e226144820ebd28d34652ef4920e9a559511ac679ba2977b25bc3b709c222b3"
+    },
+    "depth/1341841282.898667.png": {
+      "size_bytes": 112791,
+      "sha256": "32afa809de3a9874e655ed693ae43e3d45662d7e1898b24a984839becd9292aa"
+    },
+    "depth/1341841286.950570.png": {
+      "size_bytes": 125699,
+      "sha256": "413a3bc2b5129ef7d563c38fdc1fc3875f2a78d9c07a93b5697bd1375edc5187"
+    },
+    "depth/1341841284.906794.png": {
+      "size_bytes": 107047,
+      "sha256": "cff421599d39ce264b42ce937d4c49941099e8641c0a0d01bbc385533445b73a"
+    },
+    "depth/1341841280.850776.png": {
+      "size_bytes": 130511,
+      "sha256": "8c2e550944820f40d6cc2a63ef044026a7b8467c1f5e99aa88355fbc51c68f2c"
+    }
+  }
+}
