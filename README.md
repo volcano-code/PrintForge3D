@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.2:** The cloud pipeline adds a hash-verified selection of real TUM RGB-D frames, an explicit reconstruction-to-fusion boundary, and a pinned MapAnything Apache CPU inference experiment. Thirteen GitHub Actions jobs retain the synthetic regressions and separately exercise captured sensor fusion and actual RGB-only model inference. Model weights, upstream source, encoder source, inputs, preprocessing, units and camera poses are audited. Read each exact run's report for execution status and diagnostics; two low-resolution views from one sequence do not establish general reconstruction quality, GPU performance or printability.
+> **Project status — Phase 2.3:** A fixed eight-condition MapAnything experiment compares reduced/recommended resolution, RGB/known-intrinsics input and two/four views on GitHub CPU runners. Cross-resolution errors use identical original sensor pixel IDs in the same two anchor frames, retaining both individual and common prediction-mask coverage. Raw depth, calibration, relative pose, internal representation, topology and resources are reported without fitting scale. The original 13 jobs remain; the expanded workflow has 22 jobs. Read the exact run's results: one public sequence and engineering gates do not establish general reconstruction quality or printability.
 
 ## Goals
 
@@ -98,6 +98,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [consensus and topology evaluation](docs/CONSENSUS_BENCHMARK.md),
 [public RGB-D integration](docs/PUBLIC_RGBD.md),
 [pinned real model experiment](docs/REAL_MODEL_CPU_PROTOCOL.md),
+[fixed model ablation](docs/MODEL_ABLATION_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -116,7 +117,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 | Milestone | Scope | Status |
 |---|---|---|
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
-| W2 | Learned reconstruction adapter and fair comparison | Pinned RGB-only CPU integration and real sensor diagnostics; broad fair model comparison pending |
+| W2 | Learned reconstruction adapter and fair comparison | Pinned RGB/calibration adapter and fixed eight-condition cloud CPU diagnostic; multi-scene held-out comparison pending |
 | W3 | Cross-view reliability features and dataset | Synthetic reprojection/visibility features, scene split and multi-object stress fixtures implemented |
 | W4 | Reliability network and weighted fusion | CPU learned baseline, atomic visibility/consensus fusion and three-method stress evaluation; general benefit unvalidated |
 | W5 | Mesh validation, repair proposals, printability checks | Extraction/topology and explicit triangle-preserving vertex-fan splitting; general repair and printability pending |

@@ -317,3 +317,112 @@ jobs:
             artifacts/mapanything/
             artifacts/model-environment.txt
           retention-days: 30
+
+  mapanything-ablation:
+    needs: mapanything-cpu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case:
+          - rgb_224_2v
+          - rgb_224_4v
+          - known_k_224_2v
+          - known_k_224_4v
+          - rgb_518_2v
+          - rgb_518_4v
+          - known_k_518_2v
+          - known_k_518_4v
+    env:
+      XFORMERS_DISABLED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "180"
+      HF_HUB_ETAG_TIMEOUT: "30"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/map-anything
+          ref: 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+          path: artifacts/dependencies/map-anything
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/dinov2
+          ref: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+          path: artifacts/torch/hub/facebookresearch_dinov2_main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-cabinet-v1
+          key: tum-cabinet-v1-2689527652c3443b373c2c016125210baba32192566cce76a1d5f04f7c0ba1d4
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/printforge-hf/hub
+          key: mapanything-apache-fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201
+      - name: Install isolated CPU runtime
+        run: |
+          python -m pip install torch==2.9.1+cpu torchvision==0.24.1+cpu torchaudio==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,public-data]" -e artifacts/dependencies/map-anything -c requirements/mapanything-cpu.txt
+          python -m pip freeze > artifacts/model-environment.txt
+          python -m pip check
+      - name: Verify actual pinned preprocessing
+        run: |
+          python -c "import torch; from mapanything.utils.image import load_images, preprocess_inputs"
+          pytest -v tests/integration/test_ablation_preprocessing.py --junitxml=artifacts/ablation-preprocessing-tests.xml
+      - name: Fixed resolution, calibration and view-count case
+        run: >-
+          timeout 1500 printforge mapanything-ablation --case '${{ matrix.case }}'
+          --output artifacts/mapanything-ablation/${{ matrix.case }}
+          --cache artifacts/public-rgbd-cache
+          --source-dir artifacts/dependencies/map-anything --torch-home artifacts/torch
+          --hf-home "${{ runner.temp }}/printforge-hf"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mapanything-ablation-${{ matrix.case }}-${{ github.sha }}
+          path: |
+            artifacts/mapanything-ablation/${{ matrix.case }}/
+            artifacts/model-environment.txt
+            artifacts/ablation-preprocessing-tests.xml
+          retention-days: 30
+
+  ablation-summary:
+    needs: mapanything-ablation
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: mapanything-ablation-*
+          path: artifacts/ablation-input
+      - name: Verify protocol and summary boundaries
+        run: >-
+          pytest -v tests/unit/test_ablation_summary.py tests/unit/test_ablation_protocol.py
+          --junitxml=artifacts/ablation-summary-tests.xml
+      - name: Require all eight cases and retain diagnostic comparisons
+        run: >-
+          printforge mapanything-ablation-summary --inputs artifacts/ablation-input
+          --output artifacts/ablation-summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ablation-summary-${{ github.sha }}
+          path: |
+            artifacts/ablation-summary/
+            artifacts/ablation-summary-tests.xml
+          retention-days: 30

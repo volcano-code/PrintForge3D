@@ -1,6 +1,28 @@
-# Cloud-first status — Phase 2.2
+# Cloud-first status — Phase 2.3
 
 ## Implemented in this milestone
+
+Phase 2.3 diagnoses the large real-model depth errors observed in Phase 2.2.
+It adds optional known-intrinsics conditioning without supplying reference
+depth or poses, while preserving the historical RGB-only path. The output K
+remains the model's prediction; a supplied calibration is not silently used
+to replace it or to certify predicted metre scale.
+
+A predeclared 2x2x2 factorial compares 224/518 preprocessing, RGB/known K and
+two/four views. All twelve one-factor contrasts use anchor frames 0/1. Exact
+original pixel-ID traces align sensor samples across resolutions; both
+individual coverage and the all-case shared prediction mask are reported.
+Depth bias/range, calibration, relative pose, internal pinhole residuals and
+raw mesh topology remain distinct diagnostics. No offset or scale is fitted.
+
+The expanded GitHub workflow has 22 jobs, retaining the original 13 and adding
+eight isolated real-model cases plus a completeness/provenance-checked summary.
+There is no quality-improvement gate. Partial cases, runtime failures and
+missing artifacts remain visible instead of changing the protocol after the
+fact. See [MODEL_ABLATION_PROTOCOL.md](MODEL_ABLATION_PROTOCOL.md) and the exact
+PR/run for observed outcomes. Local user hardware remains the last fallback.
+
+## Retained from Phase 2.2
 
 Phase 2.2 connects real captured inputs to the geometry pipeline. Four fixed TUM
 Freiburg3 cabinet RGB-D frames have pinned archive/member hashes, registered
@@ -115,12 +137,12 @@ geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Use retained real model diagnostics to identify calibration, depth-scale,
-   masking and pinhole-approximation failures before increasing scene coverage.
+1. Use the fixed factorial results to select a documented input configuration,
+   preserving per-condition regressions and uncertainty before broad adoption.
 2. Extend to multiple captured scenes and a documented evaluation split; establish
    surface/reference alignment and full-object completeness where truth exists.
-3. Compare native-resolution model outputs and reliability policies with fixed
-   parameters, per-scene regressions and identical observations.
+3. Compare reliability policies on identical model observations, with fixed
+   parameters and per-scene regressions after input effects are understood.
 4. Profile the CPU reference, then port validated geometry semantics to C++.
 5. Use a GPU only for work that cannot be credibly evaluated on cloud CPU runners;
    the user's local target hardware remains the final fallback.

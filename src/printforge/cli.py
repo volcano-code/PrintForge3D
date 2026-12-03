@@ -73,6 +73,22 @@ def build_parser() -> argparse.ArgumentParser:
     model.add_argument("--source-dir", type=Path, required=True)
     model.add_argument("--torch-home", type=Path, required=True)
     model.add_argument("--hf-home", type=Path, required=True)
+    from printforge.evaluation.ablation_protocol import ablation_protocol
+
+    ablation = sub.add_parser(
+        "mapanything-ablation", help="run one fixed calibration/resolution/view CPU condition",
+    )
+    ablation.add_argument(
+        "--case", required=True,
+        choices=[case["case_id"] for case in ablation_protocol()["cases"]],
+    )
+    for name in ("output", "cache", "source-dir", "torch-home", "hf-home"):
+        ablation.add_argument(f"--{name}", type=Path, required=True)
+    summary = sub.add_parser(
+        "mapanything-ablation-summary", help="compare the complete fixed eight-case experiment",
+    )
+    summary.add_argument("--inputs", type=Path, required=True)
+    summary.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -81,6 +97,30 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "mapanything-ablation":
+        from printforge.evaluation.model_ablation import run_mapanything_ablation
+
+        try:
+            report = run_mapanything_ablation(
+                args.output, args.cache, case_id=args.case, source_dir=args.source_dir,
+                torch_home=args.torch_home, hf_home=args.hf_home,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps({key: report.get(key) for key in (
+            "protocol_version", "case", "status", "passed", "gates", "inference_seconds",
+            "process_peak_rss_bytes",
+        )}, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
+    if args.command == "mapanything-ablation-summary":
+        from printforge.evaluation.ablation_summary import summarize_ablation
+
+        try:
+            report = summarize_ablation(args.inputs, args.output)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
     if args.command == "public-rgbd-benchmark":
         from printforge.evaluation.public_rgbd import run_public_rgbd_benchmark
 
