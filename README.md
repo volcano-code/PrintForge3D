@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.0:** The cloud CPU pipeline integrates camera-Z depth, extracts indexed meshes, and evaluates geometry and topology. Visibility-aware fusion is compared with uniform fusion in 14 paired occlusion, missing-depth, outlier, camera-pose and tolerance experiments. Whole multi-view calls roll back on failure. Ten GitHub Actions jobs cover the core, native bindings, container, analytic geometry, visibility stress and optional CVRN training paths. The stress report retains regressions; a passing workflow does not establish that visibility weighting is consistently better. Real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated.
+> **Project status — Phase 2.1:** The cloud CPU pipeline now compares uniform, legacy visibility and positive-support consensus fusion on the 14 frozen stress cases and three additional corruption seeds. Consensus retains positive observation support. An explicit vertex-fan splitting operation produces separate derived meshes while preserving every ordered triangle coordinate; raw failures remain available. Eleven GitHub Actions jobs include historical input replay, geometry/topology audits, native bindings, container validation and optional CVRN training. These are synthetic engineering results; real foundation-model inference, DTU reconstruction, production acceleration and physical printing remain unvalidated.
 
 ## Goals
 
@@ -82,6 +82,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for setup, [docs/BASELINE_PROTOCO
 ```bash
 printforge synthetic-benchmark --output artifacts/geometry
 printforge visibility-benchmark --output artifacts/visibility-stress
+printforge consensus-benchmark --output artifacts/consensus
 # Optional CPU reliability training after installing the PyTorch dependency:
 python -m printforge.reliability.train --output artifacts/cvrn --steps 120 --seed 17
 ```
@@ -91,6 +92,7 @@ The sphere fixture explicitly reports the tradeoff between truncation support,
 closure and error; the reliability report retains every held-out scene regression.
 See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [visibility stress evaluation](docs/VISIBILITY_STRESS_BENCHMARK.md),
+[consensus and topology evaluation](docs/CONSENSUS_BENCHMARK.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -111,8 +113,8 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
 | W2 | Learned reconstruction adapter and fair comparison | MapAnything adapter code added; runtime validation pending |
 | W3 | Cross-view reliability features and dataset | Synthetic reprojection/visibility features, scene split and multi-object stress fixtures implemented |
-| W4 | Reliability network and weighted fusion | CPU baseline, atomic visibility fusion and paired stress evaluation implemented; consistent benefit not established |
-| W5 | Mesh validation, repair proposals, printability checks | Extraction/topology implemented; repair and printability pending |
+| W4 | Reliability network and weighted fusion | CPU learned baseline, atomic visibility/consensus fusion and three-method stress evaluation; general benefit unvalidated |
+| W5 | Mesh validation, repair proposals, printability checks | Extraction/topology and explicit triangle-preserving vertex-fan splitting; general repair and printability pending |
 | W6 | C++/CUDA profiling and acceleration | Planned |
 | W7 | API, worker, and interactive web viewer | Planned |
 | W8 | Ablations, real-print validation, release | Planned |
