@@ -86,8 +86,14 @@ offline_batch = load_tum_batch(cache, stride=8, download=False)
 The returned fixture's `root` contains `rgb/`, `depth/` and the three metadata
 files. Every selected member is hash-checked on cache reuse. Downloaded
 archives must match both size and SHA-256 before extraction. The downloader
-limits received bytes to the pinned size and limits the transfer to 300 seconds,
-with 45-second per-read network timeouts.
+limits received bytes to the pinned size. Transient transport failures receive
+at most three attempts, with one- and two-second retry delays and a shared
+300-second budget checked between network reads. Each connection/read timeout
+is at most 45 seconds, reduced when opening a connection near the deadline.
+Every failed attempt removes its partial file and restarts the same URL and
+hash calculation. HTTP permission/not-found errors, certificate-verification
+failures, size mismatches and checksum mismatches are not retried. TLS identity
+verification remains enabled.
 
 Extraction uses a streaming tar reader and an allowlist, never `extractall`.
 All members, including unselected ones, are checked for path traversal,

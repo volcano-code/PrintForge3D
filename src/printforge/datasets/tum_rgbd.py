@@ -8,10 +8,14 @@ depth images are decoded; core geometry and metadata utilities remain stdlib.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
+import socket
+import ssl
 import tarfile
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from bisect import bisect_left
 from collections.abc import Mapping, Sequence
@@ -133,20 +137,42 @@ def _extract_selected(
         raise ValueError("archive is missing a selected fixture member")
 
 
-def _download_archive(destination: Path, specification: Mapping[str, Any]) -> None:
-    started = time.monotonic()
+def _transient_download_error(error: BaseException) -> bool:
+    if isinstance(error, ssl.SSLCertVerificationError):
+        return False
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in (408, 425, 429, 500, 502, 503, 504)
+    if isinstance(error, urllib.error.URLError):
+        return isinstance(error.reason, BaseException) and _transient_download_error(error.reason)
+    if isinstance(error, socket.gaierror):
+        return error.errno == socket.EAI_AGAIN
+    return isinstance(error, (TimeoutError, ConnectionError, http.client.IncompleteRead))
+
+
+def _download_attempt(
+    destination: Path, specification: Mapping[str, Any], *, deadline: float
+) -> None:
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("archive download exceeded its shared 300-second budget")
     digest = hashlib.sha256()
     total = 0
     with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
         temporary = Path(stream.name)
         try:
-            with urllib.request.urlopen(specification["url"], timeout=45) as response:
-                while chunk := response.read(1024 * 1024):
+            connection = urllib.request.urlopen(specification["url"], timeout=min(45, remaining))
+            with connection as response:
+                while True:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("archive download exceeded its shared 300-second budget")
+                    chunk = response.read(1024 * 1024)
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError("archive download exceeded its shared 300-second budget")
+                    if not chunk:
+                        break
                     total += len(chunk)
                     if total > min(_MAX_ARCHIVE_BYTES, specification["size_bytes"]):
                         raise ValueError("archive download exceeds its pinned size")
-                    if time.monotonic() - started > 300:
-                        raise TimeoutError("archive download exceeded 300 seconds")
                     digest.update(chunk)
                     stream.write(chunk)
             if total != specification["size_bytes"]:
@@ -157,6 +183,29 @@ def _download_archive(destination: Path, specification: Mapping[str, Any]) -> No
             temporary.replace(destination)
         finally:
             temporary.unlink(missing_ok=True)
+
+
+def _download_archive(destination: Path, specification: Mapping[str, Any]) -> None:
+    """Retry transient transport failures, never integrity or TLS identity failures.
+
+    All three attempts share one 300-second budget, checked between bounded
+    reads. Each failed attempt deletes its partial file and restarts its digest.
+    The two possible retries wait one and two seconds respectively.
+    """
+    deadline = time.monotonic() + 300
+    for attempt in range(3):
+        try:
+            _download_attempt(destination, specification, deadline=deadline)
+            return
+        except (OSError, http.client.IncompleteRead) as error:
+            if not _transient_download_error(error) or attempt == 2:
+                raise
+            delay = 1 + attempt
+            if time.monotonic() + delay >= deadline:
+                raise TimeoutError(
+                    "archive download exceeded its shared 300-second budget"
+                ) from error
+            time.sleep(delay)
 
 
 def prepare_tum_fixture(cache_dir: Path, *, download: bool = True) -> PublicRGBDFixture:

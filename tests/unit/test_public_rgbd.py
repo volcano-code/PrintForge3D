@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import io
 import math
+import ssl
 import tarfile
+import urllib.error
 
 import pytest
 
@@ -213,9 +215,130 @@ def test_wrong_download_length_never_installs_an_archive(tmp_path, monkeypatch, 
 
 
 def test_wrong_download_hash_never_installs_an_archive(tmp_path, monkeypatch):
-    monkeypatch.setattr(data.urllib.request, "urlopen", lambda *_args, **_kwargs:
-                        io.BytesIO(b"bad"))
+    calls = []
+
+    def fetch(*args, **kwargs):
+        calls.append((args, kwargs))
+        return io.BytesIO(b"bad")
+
+    monkeypatch.setattr(data.urllib.request, "urlopen", fetch)
     specification = {**_spec(b"new"), "url": "https://example.invalid/fixture"}
     with pytest.raises(ValueError, match="SHA-256"):
         data._download_archive(tmp_path / "archive.tgz", specification)
+    assert list(tmp_path.iterdir()) == []
+    assert len(calls) == 1
+
+
+def test_handshake_timeout_retries_same_download_and_cleans_partial_file(tmp_path, monkeypatch):
+    calls, partials, delays = [], [], []
+
+    def fetch(url, **kwargs):
+        calls.append((url, kwargs))
+        active = list(tmp_path.iterdir())
+        assert len(active) == 1
+        assert all(not path.exists() for path in partials)
+        partials.extend(active)
+        if len(calls) == 1:
+            raise urllib.error.URLError(TimeoutError("TLS handshake timed out"))
+        return io.BytesIO(b"expected")
+
+    monkeypatch.setattr(data.urllib.request, "urlopen", fetch)
+    monkeypatch.setattr(data.time, "sleep", delays.append)
+    specification = {**_spec(b"expected"), "url": "https://example.invalid/fixture"}
+    destination = tmp_path / "archive.tgz"
+    data._download_archive(destination, specification)
+    assert destination.read_bytes() == b"expected"
+    assert list(tmp_path.iterdir()) == [destination]
+    assert calls == [(specification["url"], {"timeout": 45})] * 2
+    assert delays == [1]
+
+
+def test_read_disconnect_restarts_hash_and_bytes_from_zero(tmp_path, monkeypatch):
+    class InterruptedResponse(io.BytesIO):
+        def read(self, size=-1):
+            if self.tell():
+                raise ConnectionResetError("peer closed the transfer")
+            return super().read(3)
+
+    responses = iter((InterruptedResponse(b"old"), io.BytesIO(b"new")))
+    monkeypatch.setattr(data.urllib.request, "urlopen", lambda *_a, **_k: next(responses))
+    monkeypatch.setattr(data.time, "sleep", lambda _delay: None)
+    specification = {**_spec(b"new"), "url": "https://example.invalid/fixture"}
+    destination = tmp_path / "archive.tgz"
+    data._download_archive(destination, specification)
+    assert destination.read_bytes() == b"new"
+    assert list(tmp_path.iterdir()) == [destination]
+
+
+def test_exhausted_timeouts_stop_at_three_attempts_and_leave_no_partial_file(tmp_path, monkeypatch):
+    calls, delays = [], []
+
+    def fail(*_args, **_kwargs):
+        calls.append(True)
+        raise TimeoutError("connect timed out")
+
+    monkeypatch.setattr(data.urllib.request, "urlopen", fail)
+    monkeypatch.setattr(data.time, "sleep", delays.append)
+    with pytest.raises(TimeoutError, match="connect timed out"):
+        data._download_archive(tmp_path / "archive.tgz", {
+            **_spec(b"new"), "url": "https://example.invalid/fixture",
+        })
+    assert len(calls) == 3
+    assert delays == [1, 2]
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("code,expected_calls", [(503, 3), (429, 3), (403, 1), (404, 1)])
+def test_only_transient_http_errors_retry(tmp_path, monkeypatch, code, expected_calls):
+    calls = []
+
+    def fail(url, **_kwargs):
+        calls.append(True)
+        raise urllib.error.HTTPError(url, code, "HTTP failure", {}, None)
+
+    monkeypatch.setattr(data.urllib.request, "urlopen", fail)
+    monkeypatch.setattr(data.time, "sleep", lambda _delay: None)
+    with pytest.raises(urllib.error.HTTPError):
+        data._download_archive(tmp_path / "archive.tgz", {
+            **_spec(b"new"), "url": "https://example.invalid/fixture",
+        })
+    assert len(calls) == expected_calls
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_certificate_identity_failure_is_not_retried(tmp_path, monkeypatch):
+    calls = []
+
+    def fail(*_args, **_kwargs):
+        calls.append(True)
+        raise urllib.error.URLError(ssl.SSLCertVerificationError("certificate mismatch"))
+
+    monkeypatch.setattr(data.urllib.request, "urlopen", fail)
+    with pytest.raises(urllib.error.URLError):
+        data._download_archive(tmp_path / "archive.tgz", {
+            **_spec(b"new"), "url": "https://example.invalid/fixture",
+        })
+    assert len(calls) == 1
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_retries_share_the_deadline_and_shrink_connection_timeout(tmp_path, monkeypatch):
+    clock, timeouts = [0.0], []
+
+    def fail(_url, *, timeout):
+        timeouts.append(timeout)
+        clock[0] = 290.0 if len(timeouts) == 1 else 301.0
+        raise TimeoutError("network timeout")
+
+    def advance(delay):
+        clock[0] += delay
+
+    monkeypatch.setattr(data.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(data.time, "sleep", advance)
+    monkeypatch.setattr(data.urllib.request, "urlopen", fail)
+    with pytest.raises(TimeoutError, match="shared 300-second budget"):
+        data._download_archive(tmp_path / "archive.tgz", {
+            **_spec(b"new"), "url": "https://example.invalid/fixture",
+        })
+    assert timeouts == [45, 9]
     assert list(tmp_path.iterdir()) == []

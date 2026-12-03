@@ -18,7 +18,6 @@ cancel obsolete runs for the same pull request.
 | Visibility benchmark | Fourteen paired stress cases; JSON, CSV, one reference mesh and 28 method meshes (OBJ or diagnostic JSON) |
 | Consensus benchmark | Python 3.11.18 historical-input replay, 17 three-method cases, raw and derived meshes, triangle-geometry hashes and vertex-source audit mapping |
 | CVRN CPU | Pinned CPU PyTorch, feature/loss/train/checkpoint tests, 120-step scene-disjoint training, held-out uniform/learned fusion; JSON, checkpoint and eight OBJ files |
-
 | Public RGB-D | Four fixed real TUM sensor frames, two fusion policies, source/hash checks, pose interpolation, support and topology audit; JSON and meshes |
 | MapAnything CPU | Actual pinned Apache weights on two fixed RGB frames, audited source/encoder/runtime, strict output contract, sensor depth diagnostics and fused mesh; depends on Public RGB-D |
 
