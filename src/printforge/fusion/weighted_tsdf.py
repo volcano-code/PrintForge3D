@@ -6,7 +6,8 @@ an explicit grid. This is a CPU numerical reference, not a production kernel.
 """
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from math import floor, isfinite, ulp
 from numbers import Integral
@@ -148,6 +149,28 @@ class WeightedTSDF:
             fused = (1.0 - alpha) * old.signed_distance + alpha * clipped
             pending[index] = TSDFValue(fused, min(self.max_weight, old.weight + weight))
         self._values.update(pending)
+
+    @contextmanager
+    def transaction(self) -> Iterator[WeightedTSDF]:
+        """Stage several operations and commit them only after successful exit.
+
+        The staged volume has an independent sparse dictionary; immutable grid
+        and TSDF values can be shared safely. The dictionary is copied on entry
+        and commit so a retained staging handle cannot mutate the original.
+        Staging requires O(number of observed voxels) additional memory.
+        Integrating into the staged volume preserves ordinary sequential weight
+        saturation exactly. An exception discards every staged change.
+
+        Use the yielded volume for all operations in the context. This is a
+        single-writer API: concurrent writes to the original volume during a
+        transaction are unsupported. The original volume object and its
+        truncation/max_weight configuration retain their identities and values.
+        """
+        staged = WeightedTSDF(self.truncation, self.max_weight, grid=self.grid)
+        staged._values = self._values.copy()
+        yield staged
+        self._values = staged._values.copy()
+        self._grid = staged._grid
 
     def get(self, voxel: VoxelIndex) -> TSDFValue | None:
         """Return an observed value; unknown voxels remain unknown, not zero."""

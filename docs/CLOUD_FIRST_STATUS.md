@@ -1,6 +1,28 @@
-# Cloud-first status — Phase 1.9
+# Cloud-first status — Phase 2.0
 
 ## Implemented in this milestone
+
+Phase 2.0 connects the Phase 1.9 visibility rule to actual paired depth-to-mesh
+experiments. Fourteen deterministic cases cover mutually occluding objects,
+view count, missing/invalid depth, near/far outliers, partial coverage,
+translation/rotation error, tolerance and reverse input order. Uniform and
+visibility fusion receive the same observations and configuration.
+
+Evaluation reports analytic accuracy, full-scene completeness, per-object
+recall, fixed-threshold precision/recall/F-score, components and topology.
+All regressions remain in JSON/CSV and mesh artifacts. The clean-case gate is
+a predeclared coarse check; stress improvement is not required for CI success.
+
+Multi-view visibility fusion is atomic. A bad later frame or work-limit error
+does not leave earlier updates in the caller's volume. Rollback, saturation
+parity, invalid depths, masks, rotated projections, numerical edge cases and
+the false-far ambiguity have focused regression tests. The workflow now has
+ten jobs, including the full paired visibility stress benchmark.
+
+See [VISIBILITY_STRESS_BENCHMARK.md](VISIBILITY_STRESS_BENCHMARK.md) for the fixed
+protocol and [CI_ARCHITECTURE.md](CI_ARCHITECTURE.md) for evidence boundaries.
+
+## Retained from Phase 1.9
 
 - All Phase 1.8 camera-aware TSDF, surface extraction, OBJ export, topology,
   analytic sphere/plane benchmark and CPU CVRN baseline are retained.
@@ -46,11 +68,11 @@ geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Connect the visibility-aware baseline to real model outputs after pinning and
-   validating their camera/pose conventions and physical scale.
-2. Add more difficult curved and partially observed scenes, including explicit
-   missing-surface and spurious-component ablations.
-3. Evaluate tolerance sensitivity and view-order sensitivity.
+1. Address false-far ambiguity and accuracy/completeness tradeoffs using the
+   retained stress cases, without tuning solely to one global average.
+2. Pin a real reconstruction backend and verify its camera/depth conventions,
+   metric-scale claims, preprocessing and output contract before inference.
+3. Add a reproducible public-data path and compare with the analytic evidence.
 4. Profile the CPU reference, then port the validated semantics to native C++.
 5. Provision GPU validation only for target-device work that cannot be measured
    credibly on GitHub-hosted CPU runners.

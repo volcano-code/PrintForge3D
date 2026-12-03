@@ -98,7 +98,8 @@ def classify_visibility(
     - delta > tol: contradicted; the point lies in observed free space.
     - Missing source depth: unobserved.
 
-    Tolerances and depths use the same physical length unit.
+    absolute_tolerance uses the same physical length unit as depth;
+    relative_tolerance is dimensionless.
     """
     projected = _positive_depth(projected_depth, "projected_depth")
     absolute = _finite_nonnegative(absolute_tolerance, "absolute_tolerance")
@@ -113,6 +114,18 @@ def classify_visibility(
     if delta < 0:
         return VisibilityClass.OCCLUDED
     return VisibilityClass.CONTRADICTED
+
+
+def _normalized_residual(projected: float, observed: float, absolute: float, relative: float):
+    """Return a bounded residual even when a finite relative tolerance overflows."""
+    scale = max(projected, observed)
+    difference = abs(observed - projected)
+    tolerance = max(absolute, relative * scale, 1e-12)
+    if isfinite(tolerance):
+        return min(1.0, difference / tolerance)
+    # Positive finite depths imply difference <= scale. Dividing in this order
+    # avoids overflowing the product while retaining the finite normalized value.
+    return min(1.0, (difference / scale) / relative)
 
 
 def _camera(view: ViewPrediction) -> tuple[tuple[float, ...], ...]:
@@ -151,6 +164,10 @@ def build_visibility_evidence(
 
     Only observed depth, calibration, masks, and optional base confidence are
     inputs. Synthetic ground-truth labels remain outside this inference path.
+    Source confidence does not gate comparisons; mask unreliable source pixels
+    explicitly. Every supplied reference confidence must be finite in [0, 1],
+    including at masked or invalid-depth pixels. Zero, negative, and nonfinite
+    numeric depths are invalid observations rather than free-space evidence.
     """
     absolute = _finite_nonnegative(absolute_tolerance, "absolute_tolerance")
     relative = _finite_nonnegative(relative_tolerance, "relative_tolerance")
@@ -176,6 +193,11 @@ def build_visibility_evidence(
         confidence_row: list[float] = []
         mask_row: list[bool] = []
         for u in range(reference.width):
+            base_confidence = (
+                1.0 if reference.confidence is None else float(reference.confidence[v][u])
+            )
+            if not isfinite(base_confidence) or not 0 <= base_confidence <= 1:
+                raise ValueError("base confidence must be finite and in [0, 1]")
             depth = _valid_depth(reference, u, v)
             if depth is None:
                 count_row.append((0, 0, 0, total_sources))
@@ -184,15 +206,9 @@ def build_visibility_evidence(
                 mask_row.append(False)
                 continue
 
-            base_confidence = (
-                1.0 if reference.confidence is None else float(reference.confidence[v][u])
-            )
-            if not isfinite(base_confidence) or not 0 <= base_confidence <= 1:
-                raise ValueError("base confidence must be finite and in [0, 1]")
-
             camera_point = (
-                (u - intrinsics.cx) * depth / intrinsics.fx,
-                (v - intrinsics.cy) * depth / intrinsics.fy,
+                ((u - intrinsics.cx) / intrinsics.fx) * depth,
+                ((v - intrinsics.cy) / intrinsics.fy) * depth,
                 depth,
             )
             world_point = tuple(
@@ -217,8 +233,8 @@ def build_visibility_evidence(
 
                 source_intrinsics = source.intrinsics
                 assert source_intrinsics is not None
-                projected_u = source_intrinsics.fx * point[0] / point[2] + source_intrinsics.cx
-                projected_v = source_intrinsics.fy * point[1] / point[2] + source_intrinsics.cy
+                projected_u = source_intrinsics.fx * (point[0] / point[2]) + source_intrinsics.cx
+                projected_v = source_intrinsics.fy * (point[1] / point[2]) + source_intrinsics.cy
                 if (
                     not isfinite(projected_u)
                     or not isfinite(projected_v)
@@ -250,10 +266,7 @@ def build_visibility_evidence(
                     VisibilityClass.CONTRADICTED,
                 ):
                     assert observed is not None
-                    tolerance = max(absolute, relative * max(point[2], observed))
-                    residuals.append(
-                        min(1.0, abs(observed - point[2]) / max(tolerance, 1e-12))
-                    )
+                    residuals.append(_normalized_residual(point[2], observed, absolute, relative))
 
             visible = consistent + contradicted
             observed_count = consistent + occluded + contradicted

@@ -34,7 +34,10 @@ def integrate_visibility_aware_views(
     the reference point as occluded and does not suppress it; a farther observed
     surface is a visible contradiction and reduces its weight. Unobserved source
     pixels remain neutral. Views are integrated in caller order, matching the
-    bounded TSDF's documented frame-order semantics.
+    bounded TSDF's documented frame-order semantics. The entire call is atomic:
+    malformed input or a work-limit failure in any frame leaves the original
+    volume unchanged. Staging costs O(number of observed voxels) extra memory;
+    concurrent writes to the same volume are unsupported.
     """
     if not isinstance(volume, WeightedTSDF) or volume.grid is None:
         raise ValueError("visibility-aware fusion requires a grid-bound WeightedTSDF")
@@ -47,27 +50,30 @@ def integrate_visibility_aware_views(
 
     counts = []
     evidences = []
-    for reference in ordered_views:
-        sources = tuple(view for view in ordered_views if view.image_id != reference.image_id)
-        evidence = build_visibility_evidence(
-            reference,
-            sources,
-            absolute_tolerance=absolute_tolerance,
-            relative_tolerance=relative_tolerance,
-        )
-        if reference.intrinsics is None or reference.world_from_camera is None:
-            raise ValueError("visibility-aware fusion requires intrinsics and world_from_camera")
-        count = integrate_depth_frame(
-            volume,
-            reference.depth,
-            reference.intrinsics,
-            reference.world_from_camera,
-            valid_mask=reference.valid_mask,
-            confidence=evidence.confidence,
-            voxel_bounds=voxel_bounds,
-            max_voxels=max_voxels,
-        )
-        counts.append(count)
-        evidences.append(evidence)
+    with volume.transaction() as staged:
+        for reference in ordered_views:
+            sources = tuple(view for view in ordered_views if view.image_id != reference.image_id)
+            evidence = build_visibility_evidence(
+                reference,
+                sources,
+                absolute_tolerance=absolute_tolerance,
+                relative_tolerance=relative_tolerance,
+            )
+            if reference.intrinsics is None or reference.world_from_camera is None:
+                raise ValueError(
+                    "visibility-aware fusion requires intrinsics and world_from_camera"
+                )
+            count = integrate_depth_frame(
+                staged,
+                reference.depth,
+                reference.intrinsics,
+                reference.world_from_camera,
+                valid_mask=reference.valid_mask,
+                confidence=evidence.confidence,
+                voxel_bounds=voxel_bounds,
+                max_voxels=max_voxels,
+            )
+            counts.append(count)
+            evidences.append(evidence)
 
     return VisibilityFusionReport(image_ids, tuple(counts), tuple(evidences))
