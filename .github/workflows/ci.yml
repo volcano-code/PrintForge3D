@@ -171,6 +171,67 @@ jobs:
           path: artifacts/geometry
           retention-days: 30
 
+  geometric-refinement:
+    needs: [mapanything-captured, mapanything-metric]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned CPU image geometry runtime
+        run: |
+          python -m pip install -e ".[dev]" numpy==2.2.6 Pillow==12.2.0 opencv-python-headless==4.10.0.84
+          python -m pip check
+          mkdir -p artifacts
+          python -m pip freeze > artifacts/geometric-environment.txt
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-cabinet-v1
+          key: tum-cabinet-v1-2689527652c3443b373c2c016125210baba32192566cce76a1d5f04f7c0ba1d4
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-structure-texture-far-v1
+          key: tum-structure-texture-far-v1-3f58c707f54c93b68fecd77293630e96a76d7b0f2703eb8ad9cff45ba4bbb81a
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-nostructure-texture-far-v1
+          key: tum-nostructure-texture-far-v1-e4a921052d342fd52fac74509bb75f65149acbda3d31b25f36402041625fdba9
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: captured-cases-*
+          path: artifacts/geometric-input/raw
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: metric-cases-*
+          path: artifacts/geometric-input/native
+      - name: Verify real OpenCV geometry and strict refinement boundaries
+        run: |
+          python -c "import cv2, numpy; assert cv2.__version__ == '4.10.0'; assert hasattr(cv2, 'SIFT_create')"
+          pytest -v tests/unit/test_sparse_geometry.py tests/unit/test_geometry_refinement.py \
+            tests/unit/test_geometric_protocol.py tests/unit/test_geometric_comparison.py \
+            tests/unit/test_geometric_summary.py --junitxml=artifacts/geometric-tests.xml
+      - name: Evaluate every fixed RGB geometry stage and retain failures
+        run: >-
+          printforge mapanything-geometric-summary --inputs artifacts/geometric-input
+          --cache artifacts/public-rgbd-cache --output artifacts/geometric-summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometric-summary-${{ github.sha }}
+          path: |
+            artifacts/geometric-summary/
+            artifacts/geometric-environment.txt
+            artifacts/geometric-tests.xml
+          retention-days: 30
+
   visibility-benchmark:
     runs-on: ubuntu-latest
     timeout-minutes: 10

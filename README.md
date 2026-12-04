@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.5:** Explicit baseline calibration and partial camera-pose conditioning investigate the metric-scale failures measured in Phase 2.4. Three scenes and two/four views compare raw output, one supplied baseline length, and native pose inputs with scale encoding disabled/enabled. Benchmark constraints are reference-derived simulated measurements; only frames 0/1 provide poses, while frames 2/3 supply additional geometry/motion checks. All raw evidence and all 26 earlier jobs remain, with three native scene jobs and one strict summary added. Consult the exact run for outcomes; these experiments do not certify RGB-only physical scale, complete surfaces or printability.
+> **Project status — Phase 2.6:** A fixed four-view geometry study adds explicit pinhole reconstruction, hard first-pair poses, RGB landmark triangulation, additional-view PnP and per-view image-geometric depth calibration. A six-stage ladder on both baseline-calibrated and native metric predictions separates the effects of ray, pose and depth changes. The first pair uses reference-derived simulated measurements; sensor depth and later reference poses remain evaluation-only. All 30 previous CI jobs remain, plus one CPU geometry job retaining every stage, fallback, error decomposition and paired mesh. Consult the exact run for outcomes; physical scale, full surfaces and printability remain unverified.
 
 ## Goals
 
@@ -101,8 +101,27 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [fixed model ablation](docs/MODEL_ABLATION_PROTOCOL.md),
 [captured-scene geometry protocol](docs/CAPTURED_GEOMETRY_PROTOCOL.md),
 [metric constraints and pose-input protocol](docs/METRIC_CONSTRAINT_PROTOCOL.md),
+[RGB geometric refinement protocol](docs/GEOMETRIC_REFINEMENT_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
+
+### Optional CPU image geometry
+
+```bash
+python -m pip install -e ".[dev,image-geometry]"
+printforge mapanything-geometric-summary \
+  --inputs artifacts/geometric-input \
+  --cache artifacts/public-rgbd-cache \
+  --output artifacts/geometric-summary
+```
+
+This command requires the complete captured/native artifact inventory from the
+same source checkout and GitHub run. It validates all 24 source conditions before
+using the six four-view sources. RGB triangulation uses only the first two
+supplied poses; later poses are estimated from image correspondences. Sparse
+support failures retain the source prediction and record an explicit reason.
+The production APIs are in `reconstruction/sparse_geometry.py` and
+`foundation_models/geometry_refinement.py`; they do not accept sensor references.
 
 ## Research principles
 

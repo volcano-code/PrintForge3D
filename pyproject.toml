@@ -17,6 +17,7 @@ dev = ["pytest>=8.0", "ruff>=0.6"]
 vision = ["numpy>=1.26", "open3d>=0.18", "opencv-python>=4.9", "pycolmap>=3.10"]
 ml = ["torch>=2.2", "torchvision>=0.17"]
 public-data = ["Pillow==12.2.0"]
+image-geometry = ["numpy==2.2.6", "Pillow==12.2.0", "opencv-python-headless==4.10.0.84"]
 
 [project.scripts]
 printforge = "printforge.cli:main"

@@ -117,12 +117,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     metric_summary.add_argument("--inputs", type=Path, required=True)
     metric_summary.add_argument("--output", type=Path, required=True)
+    geometric = sub.add_parser(
+        "mapanything-geometric-summary",
+        help="evaluate fixed hard camera constraints and RGB geometric refinement",
+    )
+    geometric.add_argument("--inputs", type=Path, required=True)
+    geometric.add_argument("--output", type=Path, required=True)
+    geometric.add_argument("--cache", type=Path, required=True)
     return parser
 
 
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command == "mapanything-geometric-summary":
+        from printforge.evaluation.geometric_summary import summarize_geometric
+
+        try:
+            report = summarize_geometric(args.inputs, args.output, args.cache)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
     if args.command == "doctor":
         return _doctor()
     if args.command == "mapanything-metric":
