@@ -1,7 +1,8 @@
-# Cloud validation architecture — Phase 2.3
+# Cloud validation architecture — Phase 2.4
 
-GitHub Actions provides twenty-two jobs after matrix expansion: the thirteen
-existing jobs, eight fixed MapAnything ablation cases and one summary job.
+GitHub Actions provides twenty-six jobs after matrix expansion: the thirteen
+original jobs, eight Phase 2.3 ablation cases and their summary, three captured
+scene jobs (four isolated conditions each) and a twelve-condition summary.
 Source writes are completed in a
 cloud checkout; the user's GPU environment is reserved for later target-hardware
 validation. CI permissions are read-only, each job has a timeout, and newer runs
@@ -24,6 +25,8 @@ cancel obsolete runs for the same pull request.
 | MapAnything CPU | Actual pinned Apache weights on two fixed RGB frames, audited source/encoder/runtime, strict output contract, sensor depth diagnostics and fused mesh; depends on Public RGB-D |
 | MapAnything ablation × 8 | Fixed 2 × 2 × 2 resolution/calibration/view-count matrix; actual pinned preprocessing tests, pretrained inference, raw error and coverage diagnostics, predictions, meshes and environment capture; depends on MapAnything CPU |
 | Ablation summary | Requires all eight cases and preserves every comparison, including failures and regressions; protocol/summary tests and downloadable combined reports |
+| Captured scenes × 3 | Four isolated 518-resolution configurations per scene; actual model inference, source-ray camera XYZ, depth/pose diagnostics, retained reference/prediction arrays and uniform meshes |
+| Captured summary | Requires all twelve cases; source/runtime/data/bundle integrity checks, common-pixel 3D and observed-point metrics, per-scene and equal-scene macro reports |
 
 Core installation has no required third-party runtime libraries. Optional PyTorch
 and native tests can skip in a generic developer suite. Their dedicated jobs
@@ -97,8 +100,27 @@ and `pip freeze`. The separate summary artifact contains combined reports and
 protocol/summary JUnit results. Its artifact name is outside the download pattern
 so a rerun cannot accidentally ingest an earlier summary as a new case.
 
-No GPU runner is configured. Two/four views and one captured sensor sequence do
-not validate broad reconstruction quality, DTU evaluation, CUDA performance or a
-physical print. Later GPU
+No GPU runner is configured. Two/four views and three captured sensor sequences
+do not validate broad reconstruction quality, DTU evaluation, CUDA performance
+or a physical print. Later GPU
 reports must record hardware, driver, runtime versions, input resolution/view
 count, peak VRAM and warm/cold latency separately from CPU evidence.
+
+
+## Captured-scene geometry extension
+
+The three scene jobs depend on the unchanged real-model smoke, share pinned
+installation and public caches across four fresh processes, and run at most two
+scenes concurrently. Each process has a 10-minute command limit; the scene job
+has a 50-minute bound. A failed condition does not prevent the other three from
+running. All reports, bundles and failure stages are uploaded with 30-day
+retention, together with preprocessing and geometry JUnit and the environment.
+The complete summary is separate from the case artifact pattern and has a
+15-minute limit.
+
+Original sensor-ray camera points and actual model pointmaps are compared at
+identical source pixels. Observed-point recall uses every valid reference sample
+on the fixed lattice, retaining missing-prediction penalties. Neither shared
+masks nor an incomplete scene inventory may silently improve the aggregate.
+The detailed fixed selection, geometry definitions, quality limitations and
+replay commands are in [CAPTURED_GEOMETRY_PROTOCOL.md](CAPTURED_GEOMETRY_PROTOCOL.md).

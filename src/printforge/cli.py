@@ -89,6 +89,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     summary.add_argument("--inputs", type=Path, required=True)
     summary.add_argument("--output", type=Path, required=True)
+    from printforge.evaluation.captured_protocol import CASE_IDS, SCENE_IDS
+
+    captured = sub.add_parser(
+        "mapanything-captured", help="run a fixed captured-scene 3D model condition",
+    )
+    captured.add_argument("--scene", choices=SCENE_IDS, required=True)
+    captured.add_argument("--case", choices=CASE_IDS, required=True)
+    for name in ("output", "cache", "source-dir", "torch-home", "hf-home"):
+        captured.add_argument(f"--{name}", type=Path, required=True)
+    captured_summary = sub.add_parser(
+        "mapanything-captured-summary", help="compare all twelve captured-scene conditions",
+    )
+    captured_summary.add_argument("--inputs", type=Path, required=True)
+    captured_summary.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -97,6 +111,30 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "mapanything-captured":
+        from printforge.evaluation.model_captured import run_captured_case
+
+        try:
+            report = run_captured_case(
+                args.output, args.cache, scene_id=args.scene, case_id=args.case,
+                source_dir=args.source_dir, torch_home=args.torch_home, hf_home=args.hf_home,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps({key: report.get(key) for key in (
+            "protocol_version", "scene_id", "case", "status", "passed", "gates",
+            "inference_seconds", "process_peak_rss_bytes",
+        )}, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
+    if args.command == "mapanything-captured-summary":
+        from printforge.evaluation.captured_summary import summarize_captured
+
+        try:
+            report = summarize_captured(args.inputs, args.output)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
     if args.command == "mapanything-ablation":
         from printforge.evaluation.model_ablation import run_mapanything_ablation
 
