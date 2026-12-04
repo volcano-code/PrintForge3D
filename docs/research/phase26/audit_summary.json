@@ -1,0 +1,1297 @@
+{
+  "record_kind": "phase26-independent-audit-summary",
+  "production_source_commit": "68814bcfd7dd9e951da153e20bf6a43c26d983f6",
+  "checkout_commit": "7cf75f9c51e236a69363e1349c9afec4af9732f6",
+  "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47287096506",
+  "python_package_sha256": "0a8d9ee56150dbf64226c4d621cfb6ce52a288fcda46a1db0aeebdfd7c888ee0",
+  "protocol_sha256": "792f5c0a455c31ce48aa10578a93817b42bd5314fa9c538591cd576b5dc677ad",
+  "report_sha256": "1b7005faf697ca67f4ddb4541af3f585026418c0747b96005acb95862f628afd",
+  "original_archive": {
+    "artifact_id": 15819403188,
+    "bytes": 1024071349,
+    "sha256": "9219598f6f5dc8576bd7ef15e051f59955b83983bdc19108e46e654a05d39668"
+  },
+  "transport_reassembly": {
+    "verified": true,
+    "expected_source": {
+      "repository": "volcano-code/PrintForge3D",
+      "workflow_run_id": 47287096506,
+      "source_commit": "68814bcfd7dd9e951da153e20bf6a43c26d983f6",
+      "artifact_id": 15819403188,
+      "artifact_name": "geometric-summary-7cf75f9c51e236a69363e1349c9afec4af9732f6",
+      "size_bytes": 1024071349,
+      "sha256": "9219598f6f5dc8576bd7ef15e051f59955b83983bdc19108e46e654a05d39668"
+    },
+    "manifest_sha256": "2ecb9a187860ab400cd0ec314aadf0bae538a47d6a339df246cf3ea0e8cbc73c",
+    "identical_manifest_copies": 4,
+    "export": {
+      "workflow_run_id": "47291608355",
+      "source_commit": "c1e3b817f7852daa38e0fa27c1ca53991ee5fb0c"
+    }
+  },
+  "audits": {
+    "derived": {
+      "passed": true,
+      "original_report_file": "derived_geometry_verification.json",
+      "original_report_bytes": 122334,
+      "original_report_sha256": "4e1de10b43fc1f453ea929bdb7d9fcb063d39a1593a2a83b89d0d0065ba63b77",
+      "scope": "6 original prediction archives and 36 derived four-view batches",
+      "check_count": 72015,
+      "check_counts_by_category": {
+        "baseline_calibration": 162,
+        "byte_hash": 270,
+        "calibration_pose": 48,
+        "calibration_support": 41586,
+        "camera_binding": 18,
+        "case_output_binding": 432,
+        "derived_confidence": 432,
+        "derived_depth": 432,
+        "derived_intrinsics": 432,
+        "derived_pointmap": 432,
+        "derived_valid_mask": 432,
+        "derived_world_from_camera": 432,
+        "input_pose_binding": 9,
+        "integrity": 20669,
+        "json_binding": 1383,
+        "metadata_geometry": 1080,
+        "pose_rigidity": 342,
+        "source_binding": 144,
+        "sparse_observation_binding": 24,
+        "sparse_pose_binding": 51,
+        "supplied_baseline": 9,
+        "support_decision": 1622,
+        "support_schema": 1574
+      },
+      "maximum_absolute_errors": {
+        "baseline_calibration": 0.0,
+        "calibration_pose": 0.0,
+        "calibration_support": 1.1368683772161603e-13,
+        "camera_binding": 0.0,
+        "case_output_binding": 0.0,
+        "derived_confidence": 0.0,
+        "derived_depth": 3.552713678800501e-15,
+        "derived_intrinsics": 0.0,
+        "derived_pointmap": 5.329070518200751e-15,
+        "derived_valid_mask": 0.0,
+        "derived_world_from_camera": 0.0,
+        "input_pose_binding": 0.0,
+        "metadata_geometry": 2.220446049250313e-16,
+        "pose_rigidity": 2.393917648557675e-07,
+        "source_binding": 0.0,
+        "sparse_observation_binding": 0.0,
+        "sparse_pose_binding": 0.0,
+        "supplied_baseline": 0.0
+      },
+      "complete_source_families": 6,
+      "complete_derived_batches": 36,
+      "complete_derived_views": 144,
+      "unique_files_hashed": 78,
+      "script_sha256": "4e34d616e6a1a6a9ae73de35117355e5648039b042dbb4892050da438760dce7",
+      "numpy_version": "2.2.6",
+      "independent_formulations": [
+        "supplied first-pair centre distance divided by raw predicted centre distance",
+        "inverse-K homogeneous pinhole rays with retained camera-Z",
+        "retained rotation transpose and camera-centre difference for relative poses",
+        "full K_processed @ inverse(K_original) pixel mapping",
+        "all sparse candidates, bilinear outer-product weights, all-four-corner validity",
+        "12-support and 0.1-per-axis coverage gates; exp(median(log(target_z/predicted_z)))"
+      ],
+      "tolerances": {
+        "atol": 5e-11,
+        "rtol": 2e-12,
+        "mask_confidence_intrinsics_and_native_learned": "exact values",
+        "retained_original_npz": "exact SHA-256 and byte count"
+      }
+    },
+    "sparse": {
+      "passed": true,
+      "original_report_file": "independent_sparse_verification.json",
+      "original_report_bytes": 48245,
+      "original_report_sha256": "357c64e86f58291c267bf27db9691e0ea48c86c07f768091c77a832dc65bb009",
+      "scope_counts": {
+        "scenes": 3,
+        "rgb_images": 12,
+        "first_pair_input_poses": 6,
+        "feature_sets_recomputed": 12,
+        "triangulated_landmarks": 289,
+        "additional_view_pose_estimates_checked": 6,
+        "additional_views_available": 2,
+        "additional_views_unavailable": 4,
+        "first_pair_reciprocal_matches": 396,
+        "first_pair_epipolar_eligible_matches": 289,
+        "additional_view_candidate_correspondences": 240,
+        "additional_view_final_observations": 183
+      },
+      "checks": {
+        "pinned_auditor_runtime": {
+          "comparisons": 1,
+          "maximum_absolute_difference": 0.0
+        },
+        "complete_successful_fixed_inventory": {
+          "comparisons": 1,
+          "maximum_absolute_difference": 0.0
+        },
+        "expected_frozen_source_and_run": {
+          "comparisons": 1,
+          "maximum_absolute_difference": 0.0
+        },
+        "protocol_self_hash": {
+          "comparisons": 1,
+          "maximum_absolute_difference": 0.0
+        },
+        "scene_report_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "sparse_json_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "frozen_sparse_settings": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "actual_sparse_runtime_pinned": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "sparse_noncertification": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "file_bytes_and_sha256": {
+          "comparisons": 45,
+          "maximum_absolute_difference": 0.0
+        },
+        "pinned_scene_manifest": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "source_provenance_equal": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "source_manifest_equal": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "source_fixed_four_views": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "source_family_identity_order": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "sparse_source_identity_order": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "sparse_original_calibration_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "sparse_actual_rgb_hash": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "source_rgb_hash_and_order": {
+          "comparisons": 24,
+          "maximum_absolute_difference": 0.0
+        },
+        "rgb_dimensions_and_orientation": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "finite_ordered_source_trajectory": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "metric_input_record_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "input_reference_derived_disclosure": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "input_source_trajectory_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "input_rgb_timestamp_binding": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "pose_time_inside_trajectory": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "pose_bracket_limit": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_rgb_time_pose": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "independent_pose_bracket": {
+          "comparisons": 24,
+          "maximum_absolute_difference": 0.0
+        },
+        "rgb_depth_timestamp_difference": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "actual_sparse_supplied_pose": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "no_additional_view_pose_inputs": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_rgb_baseline": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 2.7755575615628914e-16
+        },
+        "sparse_declared_baseline": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 3.3306690738754696e-16
+        },
+        "independent_anchor_normalization": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 1.1796119636642288e-15
+        },
+        "finite_sparse_point_array": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "landmark_count_binding": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "pose_availability_scalar": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "unavailable_pose_array_absent": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "rigid_pose": {
+          "comparisons": 8,
+          "maximum_absolute_difference": 0.0
+        },
+        "rigid_pose_homogeneous": {
+          "comparisons": 8,
+          "maximum_absolute_difference": 0.0
+        },
+        "rigid_pose_rotation": {
+          "comparisons": 8,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "rigid_pose_determinant": {
+          "comparisons": 8,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "sparse_pose_json_npz_binding": {
+          "comparisons": 8,
+          "maximum_absolute_difference": 0.0
+        },
+        "finite_unique_sparse_observation_arrays": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "all_observation_count_bindings": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "unavailable_pose_json_null": {
+          "comparisons": 4,
+          "maximum_absolute_difference": 0.0
+        },
+        "saved_first_pose_is_identity": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "saved_first_pair_is_measured_camera0_gauge": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 1.1796119636642288e-15
+        },
+        "actual_rgb_sift_feature_count": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "integer_histogram_sift_descriptor_arithmetic": {
+          "comparisons": 12,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_anchor_match_counts": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_anchor_matched_count": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_epipolar_pass_count": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_triangulation_gate_counts": {
+          "comparisons": 15,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_accepted_feature_ids": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_numpy_dlt_world_points": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 8.615330671091215e-14
+        },
+        "independent_triangulation_angles": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 4.405364961712621e-13
+        },
+        "independent_pair_reprojection_errors": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 3.54605234065275e-13
+        },
+        "anchor_landmark_row_ids": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "anchor_saved_pixels_match_actual_rgb_features": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "pair_failure_semantics": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "retained_landmarks_positive_camera_z": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "retained_pair_epipolar_gate": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "retained_pair_angle_gate": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "retained_pair_reprojection_gate": {
+          "comparisons": 3,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_extra_view_match_counts": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_pnp_candidate_count": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_status": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_reason": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_ransac_inlier_count": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_validated_inlier_count": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_refinement_performed": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "saved_observation_count": {
+          "comparisons": 6,
+          "maximum_absolute_difference": 0.0
+        },
+        "unavailable_pose_has_no_depth_fit_observations": {
+          "comparisons": 4,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_pnp_object_singular_values": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "additional_sparse_pose": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "additional_sparse_pose_homogeneous": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "additional_sparse_pose_rotation": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "additional_sparse_pose_determinant": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "successful_pose_minimum_final_support": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_pose": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "opencv_pnp_replay_final_point_ids": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "opencv_pnp_replay_final_feature_ids": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "saved_final_point_ids": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "saved_final_pixels_match_actual_rgb_features": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "final_inlier_positive_depth": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "final_inlier_reprojection_gate": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "final_inlier_reprojection_error_audit": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 2.1999069232947477e-13
+        },
+        "final_inlier_count_is_actual_observation_count": {
+          "comparisons": 2,
+          "maximum_absolute_difference": 0.0
+        },
+        "no_project_modules_imported": {
+          "comparisons": 1,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "maximum_numeric_discrepancies": {
+        "independent_rgb_time_pose": 4.440892098500626e-16,
+        "independent_anchor_normalization": 1.1796119636642288e-15,
+        "independent_numpy_dlt_world_points": 8.615330671091215e-14,
+        "independent_triangulation_angles": 4.405364961712621e-13,
+        "independent_pair_reprojection_errors": 3.54605234065275e-13,
+        "opencv_pnp_replay_pose": 4.440892098500626e-16,
+        "final_inlier_reprojection_error_audit": 2.1999069232947477e-13,
+        "anchor_saved_pixels_match_actual_rgb_features": 0.0,
+        "saved_final_pixels_match_actual_rgb_features": 0.0
+      },
+      "versions": {
+        "numpy": "2.2.6",
+        "opencv-python-headless": "4.10.0.84",
+        "Pillow": "12.2.0"
+      },
+      "auditor_sha256": "a51b6857f82f1ced52a4d7a2a4341ef3a05f3f5ad0e0232dc22cb49a5f5d76d8",
+      "method_differences": {
+        "feature_extraction": "Original retained RGB decoded anew and canonical SIFT regenerated with the pinned OpenCV implementation.",
+        "descriptor_matching": "Independent NumPy float64 squared L2 sums; square roots rounded to DMatch float32 precision; no OpenCV matcher used for the real artifact.",
+        "triangulation": "Independent NumPy batched SVD DLT versus producer cv2.triangulatePoints, across every epipolar-eligible first-pair correspondence.",
+        "camera_transform": "Independent full homogeneous inverse versus producer rigid-transpose inverse.",
+        "triangulation_angle": "Independent acos of normalized ray dot product versus producer atan2(cross magnitude, dot product).",
+        "pose_input_interpolation": "Independent NumPy quaternion normalization/matrix algebra, preserving the declared near-parallel normalized-linear branch and separately reporting exact-SLERP difference.",
+        "additional_pose": "Independent rigidity/positive-Z/reprojection/observation-ID checks plus separately labelled same-OpenCV seeded EPNP RANSAC and LM corroboration; not a second independent PnP solver."
+      },
+      "limitations": [
+        "First-pair poses are reference-derived simulated measurements, not independent physical measurements.",
+        "SIFT extraction and PnP/LM replay use the same pinned OpenCV implementation; independent checks use NumPy geometry and descriptor distances.",
+        "Sparse reprojection, matching and fitting support are not independent dense geometry acceptance.",
+        "Collinearity and planarity singular values are reported diagnostically, without post-result threshold tuning."
+      ]
+    },
+    "metrics": {
+      "passed": true,
+      "original_report_file": "independent_metric_verification.json",
+      "original_report_bytes": 2845000,
+      "original_report_sha256": "1863588db4363b304fc28a46f6107ea9c91cd28ea01d95b0479d7d24963ff5a9",
+      "scope": {
+        "scene_count": 3,
+        "derived_case_count": 36,
+        "comparison_count": 72,
+        "surface_threshold_groups": 216,
+        "point_threshold_groups_including_depth_bins": 1728,
+        "residual_per_view_groups": 144,
+        "residual_pooled_groups": 72,
+        "scene_contrasts": 96,
+        "macro_contrasts": 32
+      },
+      "checks": {
+        "summary.status": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "summary.scenes": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "protocol.sha256": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "protocol.reported_sha256": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "protocol.scenarios": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "summary.source": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "summary.run": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "summary.package": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "summary.clean_checkout": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "scene.report_identity": {
+          "comparisons": 3,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sensor.image_shape": {
+          "comparisons": 3,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "trajectory.bytes": {
+          "comparisons": 3,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "trajectory.sha256": {
+          "comparisons": 3,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "bundle.bytes": {
+          "comparisons": 48,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "bundle.sha256": {
+          "comparisons": 48,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "source.completed": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "source.frames": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "source.provenance": {
+          "comparisons": 30,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "source.manifest": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "source.reference_original_sha256": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "reference.depth_time_rotation": {
+          "comparisons": 24,
+          "scalar_elements": 216,
+          "unit": "dimensionless",
+          "tolerance": 1e-12,
+          "maximum_absolute_difference": 2.220446049250313e-16,
+          "maximum_at": "cabinet/baseline/0"
+        },
+        "reference.depth_time_translation": {
+          "comparisons": 24,
+          "scalar_elements": 72,
+          "unit": "metre",
+          "tolerance": 1e-12,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "case.report_identity": {
+          "comparisons": 36,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "pose.rigidity": {
+          "comparisons": 144,
+          "scalar_elements": 1296,
+          "unit": "dimensionless",
+          "tolerance": 1e-06,
+          "maximum_absolute_difference": 2.43352235251848e-07,
+          "maximum_at": "cabinet/baseline_hard_pair_518_4v/3"
+        },
+        "pose.determinant": {
+          "comparisons": 144,
+          "scalar_elements": 144,
+          "unit": "dimensionless",
+          "tolerance": 1e-06,
+          "maximum_absolute_difference": 3.0340519208138517e-07,
+          "maximum_at": "cabinet/baseline_hard_pair_518_4v/3"
+        },
+        "pose.homogeneous": {
+          "comparisons": 144,
+          "scalar_elements": 576,
+          "unit": "dimensionless",
+          "tolerance": 0.0,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "comparison.inventory": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "comparison.frames": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "comparison.origin": {
+          "comparisons": 6,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "comparison.domain": {
+          "comparisons": 12,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "dense_metrics.discrete": {
+          "comparisons": 7584,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "dense_metrics.exact fraction": {
+          "comparisons": 4512,
+          "scalar_elements": 4512,
+          "unit": "exact fraction",
+          "tolerance": 0.0,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "dense_metrics.metre": {
+          "comparisons": 11616,
+          "scalar_elements": 11616,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 5.273559366969494e-16,
+          "maximum_at": "structure_texture_far/anchors/baseline_learned_518_4v/common_camera_points/depth_bins/2/p90_m"
+        },
+        "dense_metrics.dimensionless": {
+          "comparisons": 960,
+          "scalar_elements": 960,
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_at": "structure_texture_far/unconditioned_views/native_metric_learned_518_4v/individual_mask/depth_bins/2/abs_rel"
+        },
+        "pose_metrics.discrete": {
+          "comparisons": 468,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "pose_metrics.rotation_matrix": {
+          "comparisons": 216,
+          "scalar_elements": 1944,
+          "unit": "dimensionless",
+          "tolerance": 1e-12,
+          "maximum_absolute_difference": 1.249000902703301e-16,
+          "maximum_at": "nostructure_texture_far/anchors/baseline_learned_518_4v/pose/views/0/reference_relative_pose"
+        },
+        "pose_metrics.translation_matrix": {
+          "comparisons": 216,
+          "scalar_elements": 648,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.220446049250313e-16,
+          "maximum_at": "cabinet/unconditioned_views/baseline_learned_518_4v/pose/views/1/reference_relative_pose"
+        },
+        "pose_metrics.homogeneous_matrix": {
+          "comparisons": 216,
+          "scalar_elements": 864,
+          "unit": "dimensionless",
+          "tolerance": 0.0,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "pose_metrics.degree": {
+          "comparisons": 432,
+          "scalar_elements": 432,
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 6.4169775396139e-11,
+          "maximum_at": "nostructure_texture_far/anchors/baseline_hard_pair_518_4v/pose/views/0/translation_direction_error_deg"
+        },
+        "pose_metrics.metre": {
+          "comparisons": 468,
+          "scalar_elements": 468,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 4.440892098500626e-16,
+          "maximum_at": "nostructure_texture_far/unconditioned_views/native_metric_learned_518_4v/pose/views/1/predicted_baseline_m"
+        },
+        "pose_metrics.dimensionless": {
+          "comparisons": 180,
+          "scalar_elements": 180,
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 3.3306690738754696e-16,
+          "maximum_at": "structure_texture_far/unconditioned_views/baseline_learned_518_4v/pose/views/1/predicted_over_reference_baseline"
+        },
+        "residual_metrics.discrete": {
+          "comparisons": 360,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "residual_metrics.square metre": {
+          "comparisons": 6048,
+          "scalar_elements": 6048,
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 1.386113446244508e-13,
+          "maximum_at": "cabinet/unconditioned_views/baseline_pinhole_output_k_518_4v/residual/per_view/0/anchor/reconstructed_mse_m2"
+        },
+        "residual_metrics.metre": {
+          "comparisons": 3240,
+          "scalar_elements": 3240,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 3.549660565482782e-13,
+          "maximum_at": "cabinet/unconditioned_views/baseline_learned_518_4v/residual/per_view/0/anchor/component_rmse_m/translation"
+        },
+        "independent_nearest_neighbours.discrete": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "independent_nearest_neighbours.metre": {
+          "comparisons": 576,
+          "scalar_elements": 576,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 1.1379786002407855e-15,
+          "maximum_at": "nostructure_texture_far/unconditioned_views/baseline_pinhole_output_k_518_4v/surface/completeness/median_m"
+        },
+        "surface.thresholds": {
+          "comparisons": 864,
+          "scalar_elements": 864,
+          "unit": "exact threshold/fraction",
+          "tolerance": 0.0,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "surface.threshold_counts": {
+          "comparisons": 432,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.origin": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.frames": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.placeholder": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.view_count": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.audit_view_count": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.configuration": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.total_points": {
+          "comparisons": 144,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.count": {
+          "comparisons": 288,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.available_pixels": {
+          "comparisons": 288,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.lattice_pixels": {
+          "comparisons": 288,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.eligible_pixels": {
+          "comparisons": 288,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "sampling.hash": {
+          "comparisons": 288,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "contrast.count": {
+          "comparisons": 8,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "contrast.identity": {
+          "comparisons": 128,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "contrast.fields": {
+          "comparisons": 128,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "contrast.values.metre": {
+          "comparisons": 1920,
+          "scalar_elements": 1920,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.27678986775004e-13,
+          "maximum_at": "nostructure_texture_far/unconditioned_views/baseline_learned_518_4v->native_metric_learned_518_4v/anchor_translation_rmse_m"
+        },
+        "contrast.values.dimensionless": {
+          "comparisons": 1408,
+          "scalar_elements": 1408,
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "contrast.values.degree": {
+          "comparisons": 128,
+          "scalar_elements": 128,
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 5.091527199851953e-11,
+          "maximum_at": "nostructure_texture_far/anchors/native_metric_pinhole_input_k_518_4v->native_metric_hard_pair_518_4v/relative_rotation_error_deg"
+        },
+        "contrast.values.square metre": {
+          "comparisons": 1536,
+          "scalar_elements": 1536,
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 7.147819662545185e-14,
+          "maximum_at": "nostructure_texture_far/unconditioned_views/baseline_pinhole_input_k_518_4v->native_metric_pinhole_input_k_518_4v/anchor_energy_closure_error_m2"
+        },
+        "macro.scenes": {
+          "comparisons": 2,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "macro.weights": {
+          "comparisons": 2,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "macro.inventory": {
+          "comparisons": 2,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "macro.fields": {
+          "comparisons": 24,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "macro.values.metre": {
+          "comparisons": 360,
+          "scalar_elements": 360,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 1.574296248918472e-13,
+          "maximum_at": "unconditioned_views/baseline_learned_518_4v/anchor_translation_rmse_m"
+        },
+        "macro.ranges.metre": {
+          "comparisons": 1800,
+          "scalar_elements": 1800,
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.6700863742235015e-13,
+          "maximum_at": "unconditioned_views/baseline_learned_518_4v/cabinet/anchor_translation_rmse_m"
+        },
+        "macro.values.dimensionless": {
+          "comparisons": 264,
+          "scalar_elements": 264,
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "macro.ranges.dimensionless": {
+          "comparisons": 1320,
+          "scalar_elements": 1320,
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 0.0,
+          "maximum_at": null
+        },
+        "macro.values.degree": {
+          "comparisons": 24,
+          "scalar_elements": 24,
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 1.676142037665418e-11,
+          "maximum_at": "anchors/baseline_hard_pair_518_4v/relative_rotation_error_deg"
+        },
+        "macro.ranges.degree": {
+          "comparisons": 120,
+          "scalar_elements": 120,
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 5.028425939523906e-11,
+          "maximum_at": "anchors/baseline_hard_pair_518_4v/maximum/relative_rotation_error_deg"
+        },
+        "macro.values.square metre": {
+          "comparisons": 288,
+          "scalar_elements": 288,
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 5.1673220100948804e-14,
+          "maximum_at": "unconditioned_views/baseline_pinhole_input_k_518_4v/anchor_energy_closure_error_m2"
+        },
+        "macro.ranges.square metre": {
+          "comparisons": 1440,
+          "scalar_elements": 1440,
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 8.909539772616881e-14,
+          "maximum_at": "unconditioned_views/baseline_pinhole_input_k_518_4v/minimum/anchor_energy_closure_error_m2"
+        },
+        "coverage.comparisons": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "coverage.surface_threshold_groups": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        },
+        "coverage.point_threshold_groups": {
+          "comparisons": 1,
+          "unit": "exact discrete value",
+          "tolerance": 0,
+          "maximum_absolute_difference": 0.0
+        }
+      },
+      "worst_independent_numerical_closure": {
+        "camera_energy_closure_m2": 4.358762944846627e-17,
+        "anchor_energy_closure_m2": 2.220446049250313e-16,
+        "anchor_vector_closure_m": 3.738666762949702e-15,
+        "camera_orthogonality_dot_m2": 4.163336342344337e-17
+      },
+      "runtime": {
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      },
+      "method": "NumPy direct retained-array algebra; exact SciPy cKDTree eps=0 workers=1",
+      "verifier_sha256": "2255f8a4c30ca49f62febd8b7948e78a56112068f8465ec86ccc1c44747e4eda",
+      "summary_sha256": "1b7005faf697ca67f4ddb4541af3f585026418c0747b96005acb95862f628afd",
+      "interpretation_limits": [
+        "Reference-derived first-pair simulated measurements, not physical deployment validation.",
+        "Frames2/3 are RGB model/refinement inputs, not unseen or independent fitting observations.",
+        "Sensor rays/depth-time poses are evaluator-only; RGB-time priors remain distinct.",
+        "MSE/cross energies use square metres; RMSE/point distances use metres; angles use degrees.",
+        "Signed cross terms are algebraic interactions, not causal percentages."
+      ]
+    },
+    "mesh": {
+      "passed": true,
+      "original_report_file": "independent_mesh_verification.json",
+      "original_report_bytes": 6624,
+      "original_report_sha256": "da645a7483b884514f2a1ed2573913f161df79504c03e256bf0569518346c3e3",
+      "scope": "12 raw diagnostic JSON meshes and 12 corresponding vertex-fan OBJ files",
+      "mesh_count": 12,
+      "all_raw_and_derived_open": true,
+      "all_ordered_triangle_coordinates_exactly_preserved": true,
+      "meshes": [
+        {
+          "scene": "cabinet",
+          "scenario": "baseline_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "f79e261e44ba1787d15a2f96c81f7007d3adf89401574b4a397f7e1f8120ccea",
+          "raw_vertices": 21286,
+          "faces": 37804,
+          "boundary_edges": 5128,
+          "non_manifold_edges": 0,
+          "derived_vertices": 21411,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "cabinet",
+          "scenario": "baseline_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "79430ac804163ec50ab8097fa943043748b0403dabd3a48298c8cd0f171895cf",
+          "raw_vertices": 19239,
+          "faces": 33782,
+          "boundary_edges": 5014,
+          "non_manifold_edges": 0,
+          "derived_vertices": 19351,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "cabinet",
+          "scenario": "native_metric_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "ab49388840c5af4193a55c35a3ae3db1e44bac2fc3868b2f0c07796a99f7c234",
+          "raw_vertices": 23978,
+          "faces": 41986,
+          "boundary_edges": 6434,
+          "non_manifold_edges": 0,
+          "derived_vertices": 24132,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "cabinet",
+          "scenario": "native_metric_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "a781823c9782c05519c95430caec34fd34f7c5506632a7a6b1ace18d0f6f7907",
+          "raw_vertices": 21786,
+          "faces": 37634,
+          "boundary_edges": 6422,
+          "non_manifold_edges": 0,
+          "derived_vertices": 21965,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "structure_texture_far",
+          "scenario": "baseline_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "93ff45f5d9facb4dbd54b3805ba3b4dee14f22ee00dd342cf8547ef858bfeb31",
+          "raw_vertices": 26409,
+          "faces": 48522,
+          "boundary_edges": 4396,
+          "non_manifold_edges": 0,
+          "derived_vertices": 26469,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "structure_texture_far",
+          "scenario": "baseline_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "0c78426bcb85d5b24289f465adfe65286633bf092dfdacba86af921fb7ef8aa9",
+          "raw_vertices": 25446,
+          "faces": 46408,
+          "boundary_edges": 4602,
+          "non_manifold_edges": 0,
+          "derived_vertices": 25501,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "structure_texture_far",
+          "scenario": "native_metric_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "3319d05f63092c9eee39af34e6ba32db01862e42c8d74d855163313bac41c95a",
+          "raw_vertices": 28919,
+          "faces": 53568,
+          "boundary_edges": 4462,
+          "non_manifold_edges": 0,
+          "derived_vertices": 28976,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "structure_texture_far",
+          "scenario": "native_metric_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "39505043111e107f87e2a490f3dc108d0636671c109622f7a665c454701741df",
+          "raw_vertices": 24855,
+          "faces": 45472,
+          "boundary_edges": 4352,
+          "non_manifold_edges": 0,
+          "derived_vertices": 24905,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "nostructure_texture_far",
+          "scenario": "baseline_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "c7249cf90439a804275dc2aceda25d2fce27d0b667e4f6d5788cccac68afc5ea",
+          "raw_vertices": 26647,
+          "faces": 52296,
+          "boundary_edges": 1028,
+          "non_manifold_edges": 0,
+          "derived_vertices": 26648,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "nostructure_texture_far",
+          "scenario": "baseline_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "0e2b968d9d59b10aca60401f9f2b4cba365426b7bb67298f8c7d72cf176d1807",
+          "raw_vertices": 55461,
+          "faces": 108684,
+          "boundary_edges": 2820,
+          "non_manifold_edges": 0,
+          "derived_vertices": 55471,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "nostructure_texture_far",
+          "scenario": "native_metric_pinhole_output_k_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "7a369ab2a0c962cc769f98f571d16979deae0ceeeaa5b4ffb279d0962ded6360",
+          "raw_vertices": 44145,
+          "faces": 86418,
+          "boundary_edges": 2032,
+          "non_manifold_edges": 0,
+          "derived_vertices": 44155,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        },
+        {
+          "scene": "nostructure_texture_far",
+          "scenario": "native_metric_sparse_depth_518_4v",
+          "raw_mesh_file": "model_raw.mesh.json",
+          "raw_mesh_sha256": "9311435613f451584817e3ca68aa07f86c2a990b5cc5e7a9ad38448d964b5c60",
+          "raw_vertices": 64214,
+          "faces": 126148,
+          "boundary_edges": 3124,
+          "non_manifold_edges": 0,
+          "derived_vertices": 64219,
+          "ordered_triangle_coordinates_preserved_exactly": true,
+          "boundary_edges_preserved": true,
+          "watertight": false
+        }
+      ]
+    }
+  }
+}
