@@ -186,7 +186,7 @@ def _validate_report_provenance(reports, current_provenance=None):
     }
 
 
-def _load_case(report_path, report):
+def _load_case(report_path, report, *, include_all_views=False):
     """Hash both archives before loading; validate every view, not only anchors."""
     import numpy as np
 
@@ -267,7 +267,7 @@ def _load_case(report_path, report):
                 "prediction_points": camera_points, "reference_pose": reference_pose,
                 "prediction_pose": pose,
             })
-    return views[:2]
+    return views if include_all_views else views[:2]
 
 
 def _indexed_view(view):

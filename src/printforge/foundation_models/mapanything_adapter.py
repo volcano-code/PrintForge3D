@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from hashlib import sha256
-from math import isfinite
+from math import dist, isfinite
 from numbers import Integral
 from pathlib import Path
 from re import fullmatch
@@ -20,6 +20,7 @@ from printforge.foundation_models.contracts import (
     LengthUnit,
     ReconstructionBatch,
     ViewPrediction,
+    validate_world_from_camera,
 )
 
 MAPANYTHING_SOURCE_REVISION = "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9"
@@ -144,26 +145,96 @@ def _calibrated_inputs(paths, cameras):
 
     inputs = []
     try:
-        for index, (path, camera) in enumerate(zip(paths, cameras, strict=True)):
+        camera_values = cameras if cameras is not None else (None,) * len(paths)
+        for index, (path, camera) in enumerate(zip(paths, camera_values, strict=True)):
             with Image.open(path) as original:
                 if original.getexif().get(274, 1) != 1:
                     raise ValueError(
                         "calibrated images must have identity EXIF orientation; "
                         "orient pixels and calibration together before prediction"
                     )
-                if original.size != (camera.width, camera.height):
+                if camera is not None and original.size != (camera.width, camera.height):
                     raise ValueError("input calibration dimensions must match the original image")
-                inputs.append({
+                view = {
                     "img": original.convert("RGB"),
-                    "intrinsics": np.asarray(_intrinsics_matrix(camera), dtype=np.float32),
                     "idx": index,
                     "instance": str(index),
-                })
+                }
+                inputs.append(view)
+                if camera is not None:
+                    view["intrinsics"] = np.asarray(_intrinsics_matrix(camera), dtype=np.float32)
     except BaseException:
         for view in inputs:
             view["img"].close()
         raise
     return inputs
+
+
+def _validated_pose_priors(camera_poses, pose_scale_is_metric, view_count):
+    """Require an explicit scale interpretation and a nondegenerate pose pair."""
+    if camera_poses is None:
+        if pose_scale_is_metric is not None:
+            raise ValueError("pose_scale_is_metric requires camera_poses")
+        return None
+    if not isinstance(pose_scale_is_metric, bool):
+        raise ValueError("camera_poses require an explicit boolean pose_scale_is_metric")
+    try:
+        poses = tuple(camera_poses)
+    except TypeError as exc:
+        raise ValueError("camera_poses must be a sequence of poses or None") from exc
+    if len(poses) != view_count:
+        raise ValueError("camera_poses count must match image paths")
+    if not poses or poses[0] is None:
+        raise ValueError("camera_poses must include view 0 as the reference")
+    poses = tuple(None if pose is None else validate_world_from_camera(pose) for pose in poses)
+    origin = tuple(poses[0][axis][3] for axis in range(3))
+    baselines = [
+        dist(origin, tuple(pose[axis][3] for axis in range(3)))
+        for pose in poses[1:] if pose is not None
+    ]
+    if not baselines or not all(isfinite(value) for value in baselines) or max(baselines) <= 1e-8:
+        raise ValueError("camera_poses require two views with a nonzero finite baseline")
+    return poses
+
+
+def _attach_pose_inputs(inputs, poses, pose_scale_is_metric):
+    """Attach fresh float32 pose arrays; absent priors remain absent upstream."""
+    import numpy as np
+    import torch
+
+    for view, pose in zip(inputs, poses, strict=True):
+        if pose is not None:
+            view["camera_poses"] = np.asarray(pose, dtype=np.float32)
+            view["is_metric_scale"] = torch.tensor([pose_scale_is_metric], dtype=torch.bool)
+
+
+def _processed_pose_prior(view, expected_pose, expected_metric):
+    """Check actual upstream pose values and flags before model execution."""
+    if expected_pose is None:
+        if "camera_poses" in view or "is_metric_scale" in view:
+            raise ValueError("preprocessing introduced an absent pose prior")
+        return None, None
+    import numpy as np
+
+    if "camera_poses" not in view or "is_metric_scale" not in view:
+        raise ValueError("preprocessing omitted a supplied pose prior or metric flag")
+    if tuple(getattr(view["camera_poses"], "shape", ())) != (1, 4, 4):
+        raise ValueError("preprocessed camera_poses must have shape 1x4x4")
+    actual = validate_world_from_camera(_matrix_without_batch(view["camera_poses"], 4,
+                                                              "camera_poses"))
+    expected = np.asarray(expected_pose, dtype=np.float32)
+    if any(actual[i][j] != float(expected[i][j]) for i in range(4) for j in range(4)):
+        raise ValueError("preprocessing changed a supplied camera pose")
+    flag = view["is_metric_scale"]
+    if tuple(getattr(flag, "shape", ())) != (1,) or str(getattr(flag, "dtype", "")) not in {
+        "torch.bool", "bool",
+    }:
+        raise ValueError("preprocessed is_metric_scale must be a boolean tensor of shape (1,)")
+    flag = _cpu_array(flag)
+    actual_metric = bool(flag[0])
+    if actual_metric is not expected_metric:
+        raise ValueError("preprocessing changed pose_scale_is_metric")
+    return actual, actual_metric
 
 
 class MapAnythingAdapter:
@@ -247,6 +318,8 @@ class MapAnythingAdapter:
         *,
         config: Mapping[str, Any] | None = None,
         camera_intrinsics: Sequence[CameraIntrinsics] | None = None,
+        camera_poses: Sequence[Sequence[Sequence[float]] | None] | None = None,
+        pose_scale_is_metric: bool | None = None,
     ) -> ReconstructionBatch:
         if not image_paths:
             raise ValueError("at least one image path is required")
@@ -255,6 +328,7 @@ class MapAnythingAdapter:
             raise ValueError("image paths must be unique")
         if any(not path.is_file() for path in paths):
             raise ValueError("image paths must name regular files")
+        poses = _validated_pose_priors(camera_poses, pose_scale_is_metric, len(paths))
         cameras = None
         if camera_intrinsics is not None:
             try:
@@ -313,13 +387,15 @@ class MapAnythingAdapter:
             "resolution_set": resolution, "norm_type": norm_type,
             "patch_size": self.patch_size, "resize_mode": resize_mode, "size": size,
         }
-        if cameras is None:
+        if cameras is None and poses is None:
             views = load_images(folder_or_list=[str(path) for path in paths], **preprocessing)
         else:
             from mapanything.utils.image import preprocess_inputs
 
             inputs = _calibrated_inputs(paths, cameras)
             try:
+                if poses is not None:
+                    _attach_pose_inputs(inputs, poses, pose_scale_is_metric)
                 views = preprocess_inputs(inputs, **preprocessing)
             finally:
                 for view in inputs:
@@ -330,6 +406,8 @@ class MapAnythingAdapter:
             raise RuntimeError("MapAnything image preprocessing skipped an input view")
         input_shapes = []
         processed_intrinsics = []
+        processed_poses = []
+        processed_metric_flags = []
         for index, view in enumerate(views):
             if view.get("idx") != index or view.get("instance") != str(index):
                 raise RuntimeError("MapAnything image preprocessing changed input ordering")
@@ -340,7 +418,24 @@ class MapAnythingAdapter:
             if cameras is not None:
                 camera = self._intrinsics(view, width=shape[3], height=shape[2])
                 processed_intrinsics.append(_intrinsics_matrix(camera))
+            if poses is not None:
+                pose, metric = _processed_pose_prior(view, poses[index], pose_scale_is_metric)
+                processed_poses.append(pose)
+                processed_metric_flags.append(metric)
         use_amp = self.device.split(":", 1)[0] == "cuda"
+
+        pose_metadata = {} if poses is None else {"pose_conditioning": {
+            "input_camera_poses": poses,
+            "processed_camera_poses": tuple(processed_poses),
+            "pose_scale_is_metric": pose_scale_is_metric,
+            "processed_is_metric_scale": tuple(processed_metric_flags),
+            "supplied_view_indices": tuple(i for i, pose in enumerate(poses) if pose is not None),
+            "camera_convention": "OpenCV cam2world",
+            "output_poses_are_predictions": True,
+        }}
+        modalities = ("rgb",) if cameras is None else ("rgb", "intrinsics")
+        if poses is not None:
+            modalities += ("camera_poses",)
 
         with self._torch.no_grad():
             predictions = self.model.infer(
@@ -434,9 +529,9 @@ class MapAnythingAdapter:
                 "processed_shapes_hw": tuple(input_shapes),
                 "input_sha256": input_hashes,
                 "input_order": tuple(str(path) for path in paths),
-                "input_modalities": ("rgb",) if cameras is None else ("rgb", "intrinsics"),
+                "input_modalities": modalities,
                 "preprocessing_function": (
-                    "load_images" if cameras is None else "preprocess_inputs"
+                    "load_images" if cameras is None and poses is None else "preprocess_inputs"
                 ),
                 "input_intrinsics": (
                     () if cameras is None else tuple(_intrinsics_matrix(k) for k in cameras)
@@ -458,5 +553,6 @@ class MapAnythingAdapter:
                 "mask_edges": mask_edges,
                 "memory_efficient_inference": self.memory_efficient,
                 "minibatch_size": self.minibatch_size,
+                **pose_metadata,
             },
         )

@@ -103,6 +103,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     captured_summary.add_argument("--inputs", type=Path, required=True)
     captured_summary.add_argument("--output", type=Path, required=True)
+    from printforge.evaluation.metric_protocol import NATIVE_CASE_IDS
+
+    metric = sub.add_parser(
+        "mapanything-metric", help="run fixed first-pair pose metric/nonmetric conditioning",
+    )
+    metric.add_argument("--scene", choices=SCENE_IDS, required=True)
+    metric.add_argument("--case", choices=NATIVE_CASE_IDS, required=True)
+    for name in ("output", "cache", "source-dir", "torch-home", "hf-home"):
+        metric.add_argument(f"--{name}", type=Path, required=True)
+    metric_summary = sub.add_parser(
+        "mapanything-metric-summary", help="compare raw, baseline and native pose constraints",
+    )
+    metric_summary.add_argument("--inputs", type=Path, required=True)
+    metric_summary.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -111,6 +125,30 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "doctor":
         return _doctor()
+    if args.command == "mapanything-metric":
+        from printforge.evaluation.model_metric import run_metric_case
+
+        try:
+            report = run_metric_case(
+                args.output, args.cache, scene_id=args.scene, case_id=args.case,
+                source_dir=args.source_dir, torch_home=args.torch_home, hf_home=args.hf_home,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps({key: report.get(key) for key in (
+            "protocol_version", "scene_id", "case", "status", "passed", "gates",
+            "inference_seconds", "process_peak_rss_bytes",
+        )}, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
+    if args.command == "mapanything-metric-summary":
+        from printforge.evaluation.metric_summary import summarize_metric
+
+        try:
+            report = summarize_metric(args.inputs, args.output)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
     if args.command == "mapanything-captured":
         from printforge.evaluation.model_captured import run_captured_case
 

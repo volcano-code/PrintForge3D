@@ -511,3 +511,173 @@ def test_calibrated_preprocess_failure_closes_decoded_images(calibrated_runtime,
         MapAnythingAdapter(device="cpu").predict([state.image], camera_intrinsics=[state.camera])
     assert state.calls == []
     assert all(image.closed for image in state.decoded)
+
+
+def _pose(x=0.0):
+    return (
+        (1.0, 0.0, 0.0, x), (0.0, 1.0, 0.0, -1.0),
+        (0.0, 0.0, 1.0, 0.25), (0.0, 0.0, 0.0, 1.0),
+    )
+
+
+@pytest.fixture
+def pose_runtime(calibrated_runtime, monkeypatch):
+    state = calibrated_runtime
+    for index in range(1, 4):
+        path = state.image.with_name(f"pose-{index}.png")
+        path.write_bytes(f"pose image {index}".encode())
+        state.image_paths.append(path)
+        state.loaded.append({
+            "idx": index, "instance": str(index), "img": ShapeTensor((1, 3, 1, 2)),
+            "intrinsics": Array([[[6, 0, 1], [0, 8, 0.5], [0, 0, 1]]]),
+        })
+        state.predictions.append(_prediction())
+
+    def tensor(values, *, dtype):
+        assert dtype == "torch.bool"
+        result = DeviceTensor(values)
+        result.dtype = "torch.bool"
+        return result
+
+    monkeypatch.setattr(sys.modules["torch"], "tensor", tensor, raising=False)
+    monkeypatch.setattr(sys.modules["torch"], "bool", "torch.bool", raising=False)
+
+    def preprocess(inputs, **kwargs):
+        state.preprocessor_calls.append((inputs, kwargs))
+        assert all(not view["img"].closed for view in inputs)
+        for supplied, view in zip(inputs, state.loaded, strict=True):
+            if "camera_poses" in supplied:
+                view["camera_poses"] = Array([supplied["camera_poses"].values])
+                view["is_metric_scale"] = supplied["is_metric_scale"]
+        return state.loaded
+
+    monkeypatch.setattr(sys.modules["mapanything.utils.image"], "preprocess_inputs", preprocess)
+    state.poses = (_pose(2), _pose(2.5), None, None)
+    return state
+
+
+@pytest.mark.parametrize("metric", [False, True])
+@pytest.mark.parametrize("count", [2, 4])
+def test_partial_poses_preserve_exact_inputs_and_model_outputs(pose_runtime, metric, count):
+    state = pose_runtime
+    state.loaded = state.loaded[:count]
+    state.predictions = state.predictions[:count]
+    batch = MapAnythingAdapter(device="cpu").predict(
+        state.image_paths[:count], camera_intrinsics=[state.camera] * count,
+        camera_poses=state.poses[:count], pose_scale_is_metric=metric,
+    )
+    inputs = state.preprocessor_calls[0][0]
+    assert inputs[0]["camera_poses"].values == [list(row) for row in state.poses[0]]
+    assert inputs[1]["camera_poses"].values == [list(row) for row in state.poses[1]]
+    assert inputs[0]["is_metric_scale"].array.values == [metric]
+    assert inputs[1]["is_metric_scale"].array.values == [metric]
+    for index in range(2, count):
+        assert "camera_poses" not in inputs[index]
+        assert "is_metric_scale" not in inputs[index]
+    assert all("depth_z" not in view for view in inputs)
+    assert not any(key.startswith("ignore_") for key in state.calls[0][1])
+    assert batch.views[0].world_from_camera[0][3] == 5.0
+    assert batch.views[0].depth[0][1] == 3.0
+    assert batch.metadata["input_modalities"] == ("rgb", "intrinsics", "camera_poses")
+    assert batch.metadata["metric_scale_verified"] is False
+    condition = batch.metadata["pose_conditioning"]
+    assert condition == {
+        "input_camera_poses": state.poses[:count],
+        "processed_camera_poses": state.poses[:count],
+        "pose_scale_is_metric": metric,
+        "processed_is_metric_scale": (metric, metric) + (None,) * (count - 2),
+        "supplied_view_indices": (0, 1),
+        "camera_convention": "OpenCV cam2world",
+        "output_poses_are_predictions": True,
+    }
+    assert all(image.closed for image in state.decoded)
+
+
+def test_pose_inputs_can_be_used_without_intrinsics(pose_runtime):
+    state = pose_runtime
+    for view in state.loaded:
+        view.pop("intrinsics")
+    batch = MapAnythingAdapter(device="cpu").predict(
+        state.image_paths, camera_poses=state.poses, pose_scale_is_metric=True,
+    )
+    assert batch.metadata["input_modalities"] == ("rgb", "camera_poses")
+    assert batch.metadata["preprocessing_function"] == "preprocess_inputs"
+    assert batch.metadata["input_intrinsics"] == ()
+    assert all("intrinsics" not in view for view in state.preprocessor_calls[0][0])
+
+
+@pytest.mark.parametrize("poses,metric,message", [
+    (None, True, "requires camera_poses"),
+    (False, True, "sequence"),
+    ([], True, "count"),
+    ([_pose()], True, "count"),
+    ([None, _pose(0.5), None, None], True, "view 0"),
+    ([_pose(), None, None, None], True, "nonzero"),
+    ([_pose(), _pose(), None, None], True, "nonzero"),
+    ([_pose(), _pose(1e-9), None, None], True, "nonzero"),
+    ([_pose(), _pose(0.5), None, None], None, "explicit boolean"),
+    ([_pose(), _pose(0.5), None, None], 1, "explicit boolean"),
+    ([_pose(), _pose(0.5), None, None], "metric", "explicit boolean"),
+    ([_pose(), _pose(float("nan")), None, None], True, "finite"),
+    ([_pose(), ((1, 0), (0, 1)), None, None], True, "4x4"),
+])
+def test_pose_conditions_fail_closed_before_preprocessing(pose_runtime, poses, metric, message):
+    state = pose_runtime
+    with pytest.raises(ValueError, match=message):
+        MapAnythingAdapter(device="cpu").predict(
+            state.image_paths, camera_poses=poses, pose_scale_is_metric=metric,
+        )
+    assert state.preprocessor_calls == []
+    assert state.calls == []
+
+
+@pytest.mark.parametrize("mutation,message", [
+    ("missing_pose", "omitted"), ("missing_flag", "omitted"),
+    ("changed_pose", "changed a supplied"), ("changed_flag", "changed pose_scale"),
+    ("unbatched", "shape 1x4x4"), ("integer_flag", "boolean tensor"),
+    ("unexpected_pose", "introduced"),
+])
+def test_pose_preprocessing_must_preserve_values_and_absence(
+    pose_runtime, monkeypatch, mutation, message,
+):
+    state = pose_runtime
+    original = sys.modules["mapanything.utils.image"].preprocess_inputs
+
+    def changed(inputs, **kwargs):
+        result = original(inputs, **kwargs)
+        if mutation == "missing_pose":
+            result[0].pop("camera_poses")
+        elif mutation == "missing_flag":
+            result[0].pop("is_metric_scale")
+        elif mutation == "changed_pose":
+            result[0]["camera_poses"].values[0][0][3] += 0.25
+        elif mutation == "changed_flag":
+            result[0]["is_metric_scale"].array.values[0] = False
+        elif mutation == "unbatched":
+            result[0]["camera_poses"] = result[0]["camera_poses"][0]
+        elif mutation == "integer_flag":
+            result[0]["is_metric_scale"].dtype = "torch.int64"
+        else:
+            result[2]["camera_poses"] = result[0]["camera_poses"]
+        return result
+
+    monkeypatch.setattr(sys.modules["mapanything.utils.image"], "preprocess_inputs", changed)
+    with pytest.raises(ValueError, match=message):
+        MapAnythingAdapter(device="cpu").predict(
+            state.image_paths, camera_poses=state.poses, pose_scale_is_metric=True,
+        )
+    assert state.calls == []
+    assert all(image.closed for image in state.decoded)
+
+
+def test_original_modes_do_not_gain_pose_metadata(fake_runtime):
+    batch = MapAnythingAdapter(device="cpu").predict([fake_runtime.image])
+    assert "pose_conditioning" not in batch.metadata
+
+
+def test_already_metric_outputs_are_not_multiplied_by_learned_scale(fake_runtime):
+    fake_runtime.predictions[0]["metric_scaling_factor"] = DeviceTensor([[7.0]])
+    batch = MapAnythingAdapter(device="cpu").predict([fake_runtime.image])
+    assert batch.views[0].world_from_camera[0][3] == 5.0
+    assert batch.views[0].depth[0][1] == 3.0
+    assert batch.views[0].pointmap[0][1][2] == 3.0

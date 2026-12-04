@@ -4,7 +4,7 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.4:** A fixed twelve-condition experiment evaluates three real captured TUM scenes at the upstream 518 mapping, retaining RGB/known-K and two/four views. Exact original-pixel correspondences support raw depth, true camera-frame 3D, relative pose and sampled observed-point diagnostics without fitted scale or registration. Per-scene results and equal-scene macro comparisons preserve coverage and regressions. The workflow retains all 22 earlier jobs and adds three scene jobs plus a complete-protocol summary. Consult the exact run for actual outcomes; sampled observations and topology checks do not establish full-object completeness or printability.
+> **Project status — Phase 2.5:** Explicit baseline calibration and partial camera-pose conditioning investigate the metric-scale failures measured in Phase 2.4. Three scenes and two/four views compare raw output, one supplied baseline length, and native pose inputs with scale encoding disabled/enabled. Benchmark constraints are reference-derived simulated measurements; only frames 0/1 provide poses, while frames 2/3 supply additional geometry/motion checks. All raw evidence and all 26 earlier jobs remain, with three native scene jobs and one strict summary added. Consult the exact run for outcomes; these experiments do not certify RGB-only physical scale, complete surfaces or printability.
 
 ## Goals
 
@@ -100,6 +100,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [pinned real model experiment](docs/REAL_MODEL_CPU_PROTOCOL.md),
 [fixed model ablation](docs/MODEL_ABLATION_PROTOCOL.md),
 [captured-scene geometry protocol](docs/CAPTURED_GEOMETRY_PROTOCOL.md),
+[metric constraints and pose-input protocol](docs/METRIC_CONSTRAINT_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -118,7 +119,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 | Milestone | Scope | Status |
 |---|---|---|
 | W1 | Project foundation and COLMAP sparse-SfM runner | Code foundation complete; real DTU run pending |
-| W2 | Learned reconstruction adapter and fair comparison | Pinned adapter, resolution factorial and three-scene captured 3D diagnostic; certified held-out comparison pending |
+| W2 | Learned reconstruction adapter and fair comparison | Pinned adapter, captured 3D diagnostics, explicit baseline calibration and partial-pose metric study; certified held-out comparison pending |
 | W3 | Cross-view reliability features and dataset | Synthetic reprojection/visibility features, scene split and multi-object stress fixtures implemented |
 | W4 | Reliability network and weighted fusion | CPU learned baseline, atomic visibility/consensus fusion and three-method stress evaluation; general benefit unvalidated |
 | W5 | Mesh validation, repair proposals, printability checks | Extraction/topology and explicit triangle-preserving vertex-fan splitting; general repair and printability pending |

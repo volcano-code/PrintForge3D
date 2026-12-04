@@ -1,8 +1,9 @@
-# Cloud validation architecture — Phase 2.4
+# Cloud validation architecture — Phase 2.5
 
-GitHub Actions provides twenty-six jobs after matrix expansion: the thirteen
+GitHub Actions provides thirty jobs after matrix expansion: the thirteen
 original jobs, eight Phase 2.3 ablation cases and their summary, three captured
-scene jobs (four isolated conditions each) and a twelve-condition summary.
+scene jobs (four isolated conditions each) and a twelve-condition summary,
+three native pose-conditioning scene jobs and one metric-constraint summary.
 Source writes are completed in a
 cloud checkout; the user's GPU environment is reserved for later target-hardware
 validation. CI permissions are read-only, each job has a timeout, and newer runs
@@ -27,6 +28,8 @@ cancel obsolete runs for the same pull request.
 | Ablation summary | Requires all eight cases and preserves every comparison, including failures and regressions; protocol/summary tests and downloadable combined reports |
 | Captured scenes × 3 | Four isolated 518-resolution configurations per scene; actual model inference, source-ray camera XYZ, depth/pose diagnostics, retained reference/prediction arrays and uniform meshes |
 | Captured summary | Requires all twelve cases; source/runtime/data/bundle integrity checks, common-pixel 3D and observed-point metrics, per-scene and equal-scene macro reports |
+| Native metric scenes × 3 | Four isolated K2/K4 processes with first-pair RGB-time pose inputs and explicit metric/nonmetric flags; retained original pose-source bytes, input audits, predictions and meshes |
+| Metric summary | Requires twelve raw and twelve native reports from the same source/run; reconstructs source-bound constraints, baseline calibration, common-mask primary/secondary geometry, fixed measurement sensitivity and equal-scene macros |
 
 Core installation has no required third-party runtime libraries. Optional PyTorch
 and native tests can skip in a generic developer suite. Their dedicated jobs
@@ -124,3 +127,26 @@ on the fixed lattice, retaining missing-prediction penalties. Neither shared
 masks nor an incomplete scene inventory may silently improve the aggregate.
 The detailed fixed selection, geometry definitions, quality limitations and
 replay commands are in [CAPTURED_GEOMETRY_PROTOCOL.md](CAPTURED_GEOMETRY_PROTOCOL.md).
+
+## Metric constraint extension
+
+The three native scene jobs share the existing pinned runtime/cache setup and
+run after the unchanged model smoke. Each job runs four fresh processes, with
+at most two scenes concurrently, a 50-minute job timeout and 10-minute command
+timeouts. Actual upstream pose preprocessing and new metric invariant/input
+tests precede inference. A failed arm does not omit the remaining arms.
+
+Only first-pair RGB-time mocap poses are supplied; sensor depth remains
+evaluation-only. The model's metric and nonmetric pose arms receive identical
+pose matrices and differ only in their scale flag. All outputs remain learned
+predictions. The single-length calibration is computed deterministically from
+the same-run raw K baselines and records its simulated measurement provenance.
+
+The metric summary depends on both raw and native scene matrices, downloads
+their disjoint case-artifact patterns, and checks all reports and original
+pose-source bytes. It runs after failures unless canceled and retains its
+failure report. Primary anchors and secondary unconditioned views use fixed
+common masks; secondary geometry stays in camera 0's frame. All perturbations,
+scene regressions and changed denominators are visible. The summary has a
+20-minute timeout; all metric artifacts have 30-day retention. See
+[METRIC_CONSTRAINT_PROTOCOL.md](METRIC_CONSTRAINT_PROTOCOL.md).

@@ -1,6 +1,30 @@
-# Cloud-first status — Phase 2.4
+# Cloud-first status — Phase 2.5
 
 ## Implemented in this milestone
+
+Phase 2.5 implements explicit one-baseline calibration and partial camera-pose
+conditioning. It investigates the measured raw metric underprediction with
+three fixed scenes and both two/four-view conditions. Raw known-K predictions,
+one supplied baseline, native pose structure and native metric poses are kept
+as separate modes with different declared input information.
+
+Benchmark measurements come from the pinned motion-capture reference and are
+labeled simulated external inputs. Pose priors use RGB timestamps and only
+frames 0/1; sensor references keep depth timestamps. Sensor depth is decoded
+after inference. Frames 2/3 provide geometry and motion checks without supplied
+poses, retaining original camera 0 as the comparison origin. Original raw
+outputs, per-scene regressions, individual coverage, fixed +/-5% baseline
+sensitivity and all modes remain available; no quality-improvement gate is used.
+
+All 26 previous jobs remain, plus three native scene jobs and a strict summary,
+for 30 GitHub CPU jobs. The summary verifies the same-run raw and native evidence,
+reconstructs input poses from retained byte-pinned source records, and preserves
+truthful transformation metadata. The user's local GPU remains a last fallback.
+See [METRIC_CONSTRAINT_PROTOCOL.md](METRIC_CONSTRAINT_PROTOCOL.md) and the exact
+PR/run for observed results. The experiment does not certify measured deployment
+performance, global shape accuracy, complete surfaces or physical printing.
+
+## Retained from Phase 2.4
 
 Phase 2.4 freezes the recommended 518 mapping and evaluates all four RGB/known-K
 and two/four-view configurations on three fixed captured TUM scenes. Exact raw
@@ -163,12 +187,12 @@ geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Use the fixed factorial results to select a documented input configuration,
-   preserving per-condition regressions and uncertainty before broad adoption.
-2. Extend to multiple captured scenes and a documented evaluation split; establish
-   surface/reference alignment and full-object completeness where truth exists.
-3. Compare reliability policies on identical model observations, with fixed
-   parameters and per-scene regressions after input effects are understood.
-4. Profile the CPU reference, then port validated geometry semantics to C++.
-5. Use a GPU only for work that cannot be credibly evaluated on cloud CPU runners;
+1. Use constraint results to distinguish scale, local geometry and camera-motion
+   errors; promote no correction without retaining scene and view regressions.
+2. Validate actual metric measurements and a documented scene split; establish
+   reference-surface and full-object evidence where suitable truth exists.
+3. Compare fusion policies on identical observations and declared metric inputs,
+   preserving raw observations and each method's per-scene failure modes.
+4. Profile validated CPU geometry and then implement equivalent C++ operations.
+5. Use a GPU for work that cannot be credibly evaluated on cloud CPU runners;
    the user's local target hardware remains the final fallback.
