@@ -1,0 +1,4544 @@
+{
+  "schema_version": "printforge-phase27-audit-summary-v1",
+  "status": "completed_and_verified",
+  "purpose": "Compact record of the executed experiment and completed audits; not a new experiment.",
+  "source": {
+    "source_commit": "dfa3a705c2245ee8fb7c6617d3592abe3465b557",
+    "source_tree": "e99d8a317bd6ec7b3542edc4a895486e8afad150",
+    "parent_commit": "68814bcfd7dd9e951da153e20bf6a43c26d983f6",
+    "protocol_sha256": "1b0e0e3f934c0c4ccf415626ac3d7df2fee6b5dc66f1257dba25551b59cc45aa",
+    "python_package_sha256": "76ee37c57c4774acc31a5451529ca293566b9e23e63e8adbc7ef0f53d4f16bdb",
+    "pr": 12,
+    "development_unit_passed": 1147,
+    "focused_passed": 103,
+    "minimal_passed": 761,
+    "minimal_skipped": 135,
+    "run_id": 47318325263,
+    "run_number": 72,
+    "checkout_commit": "616b39eba97dbbee52f64ff619ddf23cb3014d25",
+    "repository": "volcano-code/PrintForge3D",
+    "branch": "research/cloud-first-phase2-7",
+    "pull_request_url": "https://github.com/volcano-code/PrintForge3D/pull/12",
+    "preinspection_auditor_commit": "0774ff1216e3b0cb7628235df9344d0217d3dbf7"
+  },
+  "provenance": {
+    "source_commit": "dfa3a705c2245ee8fb7c6617d3592abe3465b557",
+    "checkout_commit": "616b39eba97dbbee52f64ff619ddf23cb3014d25",
+    "working_tree_dirty": false,
+    "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263",
+    "python_package_sha256": "76ee37c57c4774acc31a5451529ca293566b9e23e63e8adbc7ef0f53d4f16bdb",
+    "environment": {
+      "python": "3.12.16",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    }
+  },
+  "github_actions": {
+    "metadata_file": {
+      "file": "artifacts/phase27-review/github_run_metadata.json",
+      "size_bytes": 14462,
+      "sha256": "970d9952fd0d2a0bd727ae9638d25154bcce7a8ecffe2ac56cfb80b56b8b1d36"
+    },
+    "retrieval_source": "GitHub API via connected GitHub tools",
+    "run": {
+      "id": 47318325263,
+      "run_number": 72,
+      "run_attempt": 1,
+      "head_sha": "dfa3a705c2245ee8fb7c6617d3592abe3465b557",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "created_at": "2026-12-04T10:41:46Z",
+      "updated_at": "2026-12-04T11:12:35Z",
+      "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263"
+    },
+    "job_count": 32,
+    "successful_job_count": 32,
+    "jobs": [
+      {
+        "id": 144991005091,
+        "name": "geometry",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005375,
+        "name": "model-contracts",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005398,
+        "name": "cpu-container",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005409,
+        "name": "visibility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005455,
+        "name": "visibility-benchmark",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005501,
+        "name": "cpp",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005503,
+        "name": "native-python",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005527,
+        "name": "synthetic-benchmark",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005535,
+        "name": "python",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005584,
+        "name": "consensus-benchmark",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005597,
+        "name": "public-rgbd",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991005641,
+        "name": "cvrn-cpu",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144991401648,
+        "name": "mapanything-cpu",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992677811,
+        "name": "mapanything-metric (nostructure_texture_far, tum-nostructure-texture-far-v1, e4a921052d342fd52fac...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992677827,
+        "name": "mapanything-captured (structure_texture_far, tum-structure-texture-far-v1, 3f58c707f54c93b68fecd7...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992677870,
+        "name": "mapanything-captured (cabinet, tum-cabinet-v1, 2689527652c3443b373c2c016125210baba32192566cce76a1...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992677878,
+        "name": "mapanything-metric (structure_texture_far, tum-structure-texture-far-v1, 3f58c707f54c93b68fecd772...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992677925,
+        "name": "mapanything-metric (cabinet, tum-cabinet-v1, 2689527652c3443b373c2c016125210baba32192566cce76a1d5...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678007,
+        "name": "mapanything-ablation (known_k_224_2v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678020,
+        "name": "mapanything-captured (nostructure_texture_far, tum-nostructure-texture-far-v1, e4a921052d342fd52f...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678021,
+        "name": "mapanything-ablation (rgb_224_2v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678071,
+        "name": "mapanything-ablation (rgb_518_4v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678120,
+        "name": "mapanything-ablation (known_k_224_4v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678130,
+        "name": "mapanything-ablation (known_k_518_2v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678178,
+        "name": "mapanything-ablation (known_k_518_4v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678283,
+        "name": "mapanything-ablation (rgb_224_4v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144992678401,
+        "name": "mapanything-ablation (rgb_518_2v)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144999614599,
+        "name": "ablation-summary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145001009584,
+        "name": "geometric-refinement",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145001009585,
+        "name": "track-validation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145001009721,
+        "name": "captured-summary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145001009744,
+        "name": "metric-summary",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15836475091,
+        "name": "track-evidence-part-002-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 314608326,
+        "digest": "sha256:2ec179b03bc7fba2b84f640002e0b228aee5b1e0a11936d8b454c4bceee226c7",
+        "created_at": "2026-12-04T11:12:27Z",
+        "expires_at": "2027-01-03T11:12:25Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15836475091"
+      },
+      {
+        "id": 15836335159,
+        "name": "track-evidence-part-003-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 314608326,
+        "digest": "sha256:76e474aa61191a3adeb714c4e9cc1ebe1f3a15714e5928886b4dc666428e1c2a",
+        "created_at": "2026-12-04T11:12:30Z",
+        "expires_at": "2027-01-03T11:12:28Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15836335159"
+      },
+      {
+        "id": 15836320100,
+        "name": "track-evidence-part-000-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 314608326,
+        "digest": "sha256:13134c8e20d50dfd758e03d01128e7e2dea9b319e9ddfb5326d54b93c80f7651",
+        "created_at": "2026-12-04T11:12:21Z",
+        "expires_at": "2027-01-03T11:12:19Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15836320100"
+      },
+      {
+        "id": 15834009376,
+        "name": "track-evidence-part-001-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 314608326,
+        "digest": "sha256:76b85dcae05879c4f08a47b38548c158a04e590449cb13b4377c9320189fc7e3",
+        "created_at": "2026-12-04T11:12:24Z",
+        "expires_at": "2027-01-03T11:12:22Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15834009376"
+      },
+      {
+        "id": 15833274094,
+        "name": "track-review-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 5271990,
+        "digest": "sha256:e6ce5450ba857cbc0510f5345f6fe4d6f6886c33efffbe4fd9481d2143402202",
+        "created_at": "2026-12-04T11:12:18Z",
+        "expires_at": "2027-01-03T11:12:17Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15833274094"
+      },
+      {
+        "id": 15833229126,
+        "name": "track-evidence-part-004-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+        "size_in_bytes": 93891216,
+        "digest": "sha256:d69cb9ee6048824e0c2fd65cb0aacc51b7b0563081f24d1436f53b878226912c",
+        "created_at": "2026-12-04T11:12:31Z",
+        "expires_at": "2027-01-03T11:12:30Z",
+        "expired": false,
+        "url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47318325263/artifacts/15833229126"
+      }
+    ]
+  },
+  "protocol": {
+    "version": "mapanything-track-validation-v1",
+    "sha256": "1b0e0e3f934c0c4ccf415626ac3d7df2fee6b5dc66f1257dba25551b59cc45aa",
+    "previous_geometric_protocol_sha256": "792f5c0a455c31ce48aa10578a93817b42bd5314fa9c538591cd576b5dc677ad",
+    "scenes": [
+      "cabinet",
+      "structure_texture_far",
+      "nostructure_texture_far"
+    ],
+    "families": [
+      "baseline",
+      "native_metric"
+    ],
+    "stages": [
+      "learned",
+      "hard_pair",
+      "sparse_pose",
+      "sparse_depth",
+      "track_pose",
+      "track_depth_candidate",
+      "track_guarded"
+    ],
+    "scenario_count_per_scene": 14,
+    "derived_case_count": 42,
+    "comparison_count": 84,
+    "view_count_per_case": 4,
+    "comparison": {
+      "anchor_frames": [
+        0,
+        1
+      ],
+      "secondary_frames": [
+        2,
+        3
+      ],
+      "origin_frame_index": 0,
+      "domain": "shared original sensor IDs and source validity across all 14 scenarios",
+      "reference_cloud": "all sensor-valid lattice samples in the common ID domain",
+      "secondary_meaning": "RGB inputs with no externally supplied pose; not unseen images",
+      "calibration_vs_evaluation": "dense reference depth/XYZ and later reference poses are evaluation-only; first-pair poses/length are reference-derived simulated inputs",
+      "registration": "own camera 0 origin; no reference-fitted alignment",
+      "aggregation": "equal scene means; every fixed scene and fallback retained",
+      "quality_threshold": null,
+      "two_view_scope": "retained Phase 2.5 jobs; new study fixes four views for propagation",
+      "validation_scope": "landmark-disjoint RGB internal validation; not dense truth",
+      "validation_images_unseen": false,
+      "shared_anchor_pose_uncertainty_removed": false,
+      "graph_and_partition_are_a_combined_intervention": true,
+      "accepted_but_dense_degraded_cases_retained": true
+    },
+    "acceptance_settings": {
+      "method": "rgb-track-heldout-joint-correction-v1",
+      "minimum_fit_support": 12,
+      "minimum_validation_support": 6,
+      "minimum_axis_span_fraction": 0.1,
+      "depth_estimator": "exp(median(log(triangulated_camera_z / sampled_predicted_camera_z)))",
+      "depth_fit_domain": "all fit observations after source footprint and positive candidate camera-Z checks",
+      "depth_sampling": "bilinear source depth; all four corners finite, positive and valid",
+      "validation_sampling": "source depth and masks only, before candidate geometry",
+      "world_residual": "L2 of model depth/K/pose world point minus anchor-RGB landmark",
+      "required_mean_world_residual_ratio": 0.9,
+      "required_median_world_residual_ratio": 0.9,
+      "minimum_absolute_world_improvement_m": 1e-06,
+      "world_p90_must_not_increase": true,
+      "percentile_method": "linear",
+      "maximum_validation_reprojection_p90_pixels": 2.0,
+      "reprojection": "anchor-RGB landmark projected by pose against observed RGB pixel",
+      "all_validation_landmarks_must_have_positive_candidate_camera_z": true,
+      "reprojection_not_worse_when_all_source_projections_positive": true,
+      "validation_pose_domain": "all heldout observations, including unavailable depth footprints",
+      "validation_candidate_filtering": false,
+      "validation_refit": false,
+      "acceptance_unit": "joint pose and depth factor per view versus hard-pair source",
+      "insufficient_fit_or_validation": "retain exact source view with explicit reason",
+      "source_and_candidate_world_origin": "supplied camera 0",
+      "source_anchor_pose_tolerance": 1e-12,
+      "partition_binding": "anchor identities, image hashes, keypoint IDs, payload/role/digest",
+      "scale_deadband": null,
+      "silent_clamping": false,
+      "reference_depth_or_xyz_used": false,
+      "dense_accuracy_certified": false,
+      "metric_scale_verified": false,
+      "physical_scale_verified": false
+    }
+  },
+  "frozen_auditors": {
+    "snapshot_file": {
+      "file": "artifacts/phase27-review/frozen_auditors.json",
+      "size_bytes": 816,
+      "sha256": "086af4df17137e9984397650eafca2e0c5efa8919bcdaa0e178facc8ac2daedd"
+    },
+    "actual_scene_artifacts_read_at_freeze": false,
+    "scripts": [
+      {
+        "file": "scripts/research/phase27/verify_track_artifact.py",
+        "size_bytes": 65607,
+        "sha256": "6dd71c8f0d9e0f613a5e6e1fb052070c90acae8c53a2bc679963584ef5270cd3",
+        "matches_pre_evaluation_frozen_bytes": true
+      },
+      {
+        "file": "scripts/research/phase27/verify_track_meshes.py",
+        "size_bytes": 8649,
+        "sha256": "cf25ce1ab20592048449eed4bcb128459c729abb65b6308dffc7fdccd4d4327b",
+        "matches_pre_evaluation_frozen_bytes": true
+      },
+      {
+        "file": "scripts/research/phase27/verify_track_metrics.py",
+        "size_bytes": 61151,
+        "sha256": "d4c17b74246180540a6c440aabc2853ddf0505d6e810594e5a938eb5998a0ad1",
+        "matches_pre_evaluation_frozen_bytes": true
+      },
+      {
+        "file": "scripts/research/phase27/verify_track_replay.py",
+        "size_bytes": 23620,
+        "sha256": "42e436360b346521035527aff6e2fa118d94a4de7edf19e37496c28f8a727783",
+        "matches_pre_evaluation_frozen_bytes": true
+      }
+    ],
+    "all_current_script_bytes_equal_frozen_snapshot": true
+  },
+  "raw_record_files": [
+    {
+      "file": "artifacts/phase27-review/frozen_source.json",
+      "size_bytes": 607,
+      "sha256": "c1940336721d0316493b9c4e6fda0d5c267a2ce5ee77caec2653c57839bc998e"
+    },
+    {
+      "file": "artifacts/phase27-review/frozen_auditors.json",
+      "size_bytes": 816,
+      "sha256": "086af4df17137e9984397650eafca2e0c5efa8919bcdaa0e178facc8ac2daedd"
+    },
+    {
+      "file": "artifacts/phase27-review/artifact_reassembly.json",
+      "size_bytes": 42965,
+      "sha256": "38f9ab5e3ac5439919571367cb8506aa1c1f22930f49bdcbe50e4ab612d26ad1"
+    },
+    {
+      "file": "artifacts/phase27-review/independent_track_verification.json",
+      "size_bytes": 62837,
+      "sha256": "02ccda1585e6e9f91158b9891fd4da386111b8a2a13c6b0c3aebb90e73dd3d8b"
+    },
+    {
+      "file": "artifacts/phase27-review/track_rgb_replay.json",
+      "size_bytes": 30683,
+      "sha256": "61c0384053c77f134eddf46f631b8b2a7714fbec8da764d406394af3490bad04"
+    },
+    {
+      "file": "artifacts/phase27-review/independent_track_metrics.json",
+      "size_bytes": 3338069,
+      "sha256": "ddf46556ab0fc60021ba541115b2eae46e56971b20b1b5a52cdc3e032654b5d1"
+    },
+    {
+      "file": "artifacts/phase27-review/independent_mesh_verification.json",
+      "size_bytes": 13811,
+      "sha256": "69af476629a105617f1bfd3411738ba4f30d14995368b0d8ac42446f93972be2"
+    },
+    {
+      "file": "artifacts/phase27-review/condensed_results.json",
+      "size_bytes": 120248,
+      "sha256": "96299402093c4982c21e684fb0671bb8717c3cc3ae2ad827ac18896f0203c8f2"
+    },
+    {
+      "file": "artifacts/phase27-review/structured_view3_gate_analysis.json",
+      "size_bytes": 20603,
+      "sha256": "6a1f99b47d84a4724ad60a2a868f8f657c1bd40ccc2ec9f12b5963ee5c0d94ac"
+    },
+    {
+      "file": "artifacts/phase27-review/github_run_metadata.json",
+      "size_bytes": 14462,
+      "sha256": "970d9952fd0d2a0bd727ae9638d25154bcce7a8ecffe2ac56cfb80b56b8b1d36"
+    },
+    {
+      "file": "artifacts/github-phase27/track-summary/report.json",
+      "size_bytes": 46883546,
+      "sha256": "98179a6303fd84db2cf32025bb37af7481db8972b13025ebc5c5121e082f99fa"
+    }
+  ],
+  "artifact_integrity": {
+    "reassembly_passed": true,
+    "archive": {
+      "format": "ZIP_STORED",
+      "size_bytes": 1352146890,
+      "sha256": "896203b50a2f4179983ee03770750a8f220bb0a447b4e424527900f415a8367c",
+      "file_count": 162
+    },
+    "manifest": {
+      "size_bytes": 35278,
+      "sha256": "37274c4aff90b7ebc9b134be5eeccb8add599a0402c3d43e541bc3bfd809951a"
+    },
+    "parts": [
+      {
+        "index": 0,
+        "file": "part-000/data.bin",
+        "offset": 0,
+        "size_bytes": 314572800,
+        "sha256": "51aa17ec81e0f67b3564d601f4d2d98ec09238af0206dac4c25cdc8eb29ac9f7",
+        "github_transport_zip": {
+          "artifact_id": 15836320100,
+          "artifact_name": "track-evidence-part-000-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+          "size_bytes": 314608326,
+          "sha256": "13134c8e20d50dfd758e03d01128e7e2dea9b319e9ddfb5326d54b93c80f7651",
+          "created_at": "2026-12-04T11:12:21Z",
+          "expires_at": "2027-01-03T11:12:19Z",
+          "expired": false
+        }
+      },
+      {
+        "index": 1,
+        "file": "part-001/data.bin",
+        "offset": 314572800,
+        "size_bytes": 314572800,
+        "sha256": "9f4e65179c3487546a1ae2ae6fc40cadba9f759b6155414c3f5b654fc834e416",
+        "github_transport_zip": {
+          "artifact_id": 15834009376,
+          "artifact_name": "track-evidence-part-001-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+          "size_bytes": 314608326,
+          "sha256": "76b85dcae05879c4f08a47b38548c158a04e590449cb13b4377c9320189fc7e3",
+          "created_at": "2026-12-04T11:12:24Z",
+          "expires_at": "2027-01-03T11:12:22Z",
+          "expired": false
+        }
+      },
+      {
+        "index": 2,
+        "file": "part-002/data.bin",
+        "offset": 629145600,
+        "size_bytes": 314572800,
+        "sha256": "7b106e31a39ddbea5341595f68bcd83bcbd128035f7f129afe43d3e484aec73b",
+        "github_transport_zip": {
+          "artifact_id": 15836475091,
+          "artifact_name": "track-evidence-part-002-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+          "size_bytes": 314608326,
+          "sha256": "2ec179b03bc7fba2b84f640002e0b228aee5b1e0a11936d8b454c4bceee226c7",
+          "created_at": "2026-12-04T11:12:27Z",
+          "expires_at": "2027-01-03T11:12:25Z",
+          "expired": false
+        }
+      },
+      {
+        "index": 3,
+        "file": "part-003/data.bin",
+        "offset": 943718400,
+        "size_bytes": 314572800,
+        "sha256": "edb42b67f2ac7b42dc2c0c64a06ce56890cab4b13ff2e61b4d5ac2d0ccbb1c53",
+        "github_transport_zip": {
+          "artifact_id": 15836335159,
+          "artifact_name": "track-evidence-part-003-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+          "size_bytes": 314608326,
+          "sha256": "76e474aa61191a3adeb714c4e9cc1ebe1f3a15714e5928886b4dc666428e1c2a",
+          "created_at": "2026-12-04T11:12:30Z",
+          "expires_at": "2027-01-03T11:12:28Z",
+          "expired": false
+        }
+      },
+      {
+        "index": 4,
+        "file": "part-004/data.bin",
+        "offset": 1258291200,
+        "size_bytes": 93855690,
+        "sha256": "4daad9d975c2e538b5fe40fc9712b4fdc432a3023828ab4ae3e6a751a2351738",
+        "github_transport_zip": {
+          "artifact_id": 15833229126,
+          "artifact_name": "track-evidence-part-004-616b39eba97dbbee52f64ff619ddf23cb3014d25",
+          "size_bytes": 93891216,
+          "sha256": "d69cb9ee6048824e0c2fd65cb0aacc51b7b0563081f24d1436f53b878226912c",
+          "created_at": "2026-12-04T11:12:31Z",
+          "expires_at": "2027-01-03T11:12:30Z",
+          "expired": false
+        }
+      }
+    ],
+    "all_manifest_bytes_identical": true,
+    "archive_sha256_verified": true,
+    "source_report_sha256_verified": true,
+    "extraction": {
+      "file_count": 162,
+      "expanded_bytes": 1352114530,
+      "exact_file_inventory_verified": true,
+      "all_crcs_verified": true
+    },
+    "elapsed_seconds": 5.432683526999881,
+    "full_162_file_inventory_omitted_from_compact_summary": true
+  },
+  "audits": {
+    "independent_track_and_derived_geometry": {
+      "raw_record": "artifacts/phase27-review/independent_track_verification.json",
+      "script": "scripts/research/phase27/verify_track_artifact.py",
+      "passed": true,
+      "elapsed_seconds": 13.945649108999987,
+      "total_checks": 126362,
+      "byte_hashed_file_count": 130,
+      "sensor_depth_or_xyz_arrays_loaded": false,
+      "project_implementation_imported": false,
+      "failures": [],
+      "checks_by_category": {
+        "acceptance": 55323,
+        "acceptance_binding": 12678,
+        "byte_binding": 388,
+        "decisions": 24,
+        "derived": 1617,
+        "fallback": 90,
+        "frozen_settings": 99,
+        "graph": 16888,
+        "identity": 24,
+        "legacy_calibration": 32610,
+        "partition": 6441,
+        "poses": 79,
+        "source_validation": 11,
+        "triangulation": 90
+      },
+      "scope": {
+        "scenes": 3,
+        "derived_batches": 42,
+        "derived_views": 168,
+        "decisions": 24,
+        "graph_and_partition_reconstructed": true,
+        "triangulation": "independent NumPy SVD",
+        "feature_matching_and_pose_solver_independently_rerun": false
+      },
+      "numerical_bounds": {
+        "pose_orthogonality_matrix": {
+          "maximum_absolute_difference": 4.440892098500626e-16,
+          "unit": "dimensionless"
+        },
+        "pose_determinant": {
+          "maximum_absolute_difference": 2.220446049250313e-16,
+          "unit": "dimensionless"
+        },
+        "pose_matrix": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "mixed matrix: rotation dimensionless, translation metres"
+        },
+        "baseline_m": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "metres"
+        },
+        "independent_dlt_m": {
+          "maximum_absolute_difference": 8.748557434046234e-14,
+          "unit": "metres"
+        },
+        "triangulation_mixed_numeric": {
+          "maximum_absolute_difference": 4.725109192804666e-13,
+          "unit": "mixed fields: pixels, degrees, dimensionless counts/ratios"
+        },
+        "acceptance_mixed_numeric": {
+          "maximum_absolute_difference": 1.2434497875801753e-13,
+          "unit": "mixed fields: metres, pixels, dimensionless factors/coverage"
+        },
+        "legacy_calibration_mixed_numeric": {
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "unit": "mixed calibration fields; not one physical unit"
+        },
+        "baseline_scale_factor": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "dimensionless"
+        },
+        "derived_depth": {
+          "maximum_absolute_difference": 3.552713678800501e-15,
+          "unit": "metres"
+        },
+        "derived_pointmap": {
+          "maximum_absolute_difference": 5.329070518200751e-15,
+          "unit": "metres"
+        },
+        "derived_world_from_camera": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "mixed matrix: rotation dimensionless, translation metres"
+        },
+        "derived_intrinsics": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "mixed matrix: pixels and homogeneous dimensionless entries"
+        },
+        "derived_pose_metadata": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "mixed matrix: rotation dimensionless, translation metres"
+        },
+        "derived_intrinsics_metadata": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "mixed camera metadata: pixels and dimensionless values"
+        },
+        "pose_reprojection_px": {
+          "maximum_absolute_difference": 0.0,
+          "unit": "pixels"
+        }
+      }
+    },
+    "shared_opencv_rgb_replay": {
+      "raw_record": "artifacts/phase27-review/track_rgb_replay.json",
+      "script": "scripts/research/phase27/verify_track_replay.py",
+      "passed": true,
+      "elapsed_seconds": 2.9582837190000646,
+      "scope": "RGB bytes/features/descriptor matches; retained RGB landmarks; fit-only PnP replay",
+      "independent_solver": false,
+      "shared_opencv_algorithm_corroboration": true,
+      "project_helpers_imported": false,
+      "sensor_arrays_read": false,
+      "runtime": {
+        "numpy": "2.2.6",
+        "opencv-python-headless": "4.10.0.84",
+        "Pillow": "12.2.0"
+      },
+      "checks": {
+        "summary.success": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "summary.scenes": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "protocol.binding": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "summary.expected_source": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "summary.expected_run": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "summary.expected_protocol": {
+          "count": 1,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "bundle.bytes": {
+          "count": 24,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "bundle.sha256": {
+          "count": 24,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "audit.json_binding": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "frozen.settings": {
+          "count": 45,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "input.budget": {
+          "count": 9,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "source.provenance": {
+          "count": 30,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "input.count": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.inference_bytes": {
+          "count": 24,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.inference_identity": {
+          "count": 24,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.audit_bytes": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.input_k": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.exif": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "rgb.shape": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "features.count": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "features.pixels": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "matching.pair_count": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "matching.pair_identity": {
+          "count": 18,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "matching.indices": {
+          "count": 18,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "matching.distances": {
+          "count": 18,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "matching.counts": {
+          "count": 90,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "landmarks.count": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.boolean_shape": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.membership": {
+          "count": 291,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.entries": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.digest": {
+          "count": 3,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "observation.ids": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "observation.pixels": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "observation.json_ids": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "observation.target_ids": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.fit_candidates": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "partition.validation_candidates": {
+          "count": 12,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "pose.anchor_status": {
+          "count": 6,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "pose.discrete_outputs": {
+          "count": 54,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "pose.reprojection_pixels": {
+          "count": 6,
+          "max_difference": 1.0935696792557792e-13,
+          "tolerance": 1e-08
+        },
+        "pose.available": {
+          "count": 6,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        },
+        "pose.object_singular_values_m": {
+          "count": 2,
+          "max_difference": 0.0,
+          "tolerance": 1e-12
+        },
+        "pose.rotation_matrix": {
+          "count": 2,
+          "max_difference": 0.0,
+          "tolerance": 1e-10
+        },
+        "pose.translation_m": {
+          "count": 2,
+          "max_difference": 1.1102230246251565e-16,
+          "tolerance": 1e-10
+        },
+        "pose.homogeneous": {
+          "count": 2,
+          "max_difference": 0.0,
+          "tolerance": 0.0
+        }
+      },
+      "self_test": {
+        "passed": true,
+        "feature_count": 68,
+        "reciprocal_count": 68,
+        "robust_final_inliers": 72
+      },
+      "total_checks": 866,
+      "check_category_count": 45,
+      "byte_hashed_binding_count": 24
+    },
+    "independent_dense_metrics": {
+      "raw_record": "artifacts/phase27-review/independent_track_metrics.json",
+      "script": "scripts/research/phase27/verify_track_metrics.py",
+      "passed": true,
+      "elapsed_seconds": 53.983718693000355,
+      "scope": {
+        "scene_count": 3,
+        "derived_case_count": 42,
+        "comparison_count": 84,
+        "surface_threshold_groups": 252,
+        "point_threshold_groups_including_depth_bins": 2016,
+        "residual_per_view_groups": 168,
+        "residual_pooled_groups": 84,
+        "scene_contrasts": 138,
+        "macro_contrasts": 46,
+        "dense_acceptance_view_outcomes": 24
+      },
+      "independent_implementation": true,
+      "project_modules_imported": false,
+      "method": "NumPy direct retained-array algebra; exact SciPy cKDTree eps=0 workers=1",
+      "worst_independent_numerical_closure": {
+        "camera_energy_closure_m2": 4.027141784576007e-17,
+        "anchor_energy_closure_m2": 2.220446049250313e-16,
+        "anchor_vector_closure_m": 3.4879383986397024e-15,
+        "camera_orthogonality_dot_m2": 4.163336342344337e-17
+      },
+      "total_checks": 63404,
+      "numeric_scalar_elements": 54256,
+      "check_category_count": 104,
+      "byte_hashed_bundle_count": 60,
+      "nonzero_numerical_bounds": {
+        "reference.depth_time_rotation": {
+          "unit": "dimensionless",
+          "tolerance": 1e-12,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "pose.rigidity": {
+          "unit": "dimensionless",
+          "tolerance": 1e-06,
+          "maximum_absolute_difference": 9.665121702973067e-08
+        },
+        "pose.determinant": {
+          "unit": "dimensionless",
+          "tolerance": 1e-06,
+          "maximum_absolute_difference": 1.0148972384715904e-07
+        },
+        "dense_metrics.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 5.551115123125783e-16
+        },
+        "dense_metrics.dimensionless": {
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 5.551115123125783e-17
+        },
+        "pose_metrics.rotation_matrix": {
+          "unit": "dimensionless",
+          "tolerance": 1e-12,
+          "maximum_absolute_difference": 1.249000902703301e-16
+        },
+        "pose_metrics.translation_matrix": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "pose_metrics.degree": {
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 6.4169775396139e-11
+        },
+        "pose_metrics.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 4.440892098500626e-16
+        },
+        "pose_metrics.dimensionless": {
+          "unit": "dimensionless",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "residual_metrics.square metre": {
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 1.566524687746096e-13
+        },
+        "residual_metrics.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 4.0584202665172597e-13
+        },
+        "independent_nearest_neighbours.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 8.326672684688674e-16
+        },
+        "contrast.values.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 3.3403835253409397e-13
+        },
+        "contrast.values.degree": {
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 5.091527199851953e-11
+        },
+        "contrast.values.square metre": {
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 1.0044742815296104e-13
+        },
+        "dense_acceptance_outcomes.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 2.220446049250313e-16
+        },
+        "macro.values.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 8.909539772616881e-14
+        },
+        "macro.ranges.metre": {
+          "unit": "metre",
+          "tolerance": 1e-10,
+          "maximum_absolute_difference": 1.9204082768453645e-13
+        },
+        "macro.values.degree": {
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 1.676142037665418e-11
+        },
+        "macro.ranges.degree": {
+          "unit": "degree",
+          "tolerance": 1e-05,
+          "maximum_absolute_difference": 5.028425939523906e-11
+        },
+        "macro.values.square metre": {
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 3.292201580795684e-14
+        },
+        "macro.ranges.square metre": {
+          "unit": "square metre",
+          "tolerance": 1e-09,
+          "maximum_absolute_difference": 6.347006253903942e-14
+        }
+      },
+      "all_remaining_check_categories_maximum_difference": 0.0,
+      "pose_rigidity_note": "Rigidity/determinant checks measure retained source FP32 poses against ideal rotations; about 1e-7 values are source deviations, not auditor arithmetic discrepancies."
+    },
+    "independent_mesh_topology": {
+      "raw_record": "artifacts/phase27-review/independent_mesh_verification.json",
+      "script": "scripts/research/phase27/verify_track_meshes.py",
+      "passed": true,
+      "elapsed_seconds": 14.048499888000151,
+      "production_helper_imports": false,
+      "scope": {
+        "mesh_case_count": 12,
+        "fan_obj_count": 12,
+        "ordered_triangles_checked": 738768,
+        "raw_open_mesh_count": 12,
+        "fan_open_mesh_count": 12,
+        "geometric_accuracy_or_printability_certified": false
+      },
+      "ordered_triangle_coordinates_exact_all_cases": true
+    }
+  },
+  "resources": {
+    "track_cli_elapsed_seconds": 643.224825734,
+    "track_cli_process_peak_rss_bytes": 2207145984,
+    "track_cli_process_peak_rss_gib": 2.0555648803710938,
+    "runtime_versions": {
+      "numpy": "2.2.6",
+      "opencv-python-headless": "4.10.0.84",
+      "Pillow": "12.2.0"
+    },
+    "model_inference_executed_in_geometry_job": false
+  },
+  "macro_metrics": {
+    "row_count": 28,
+    "aggregation": "equal scene means, all three scenes retained",
+    "distance_unit": "metres",
+    "angle_unit": "degrees",
+    "f1_unit": "fraction in [0,1]",
+    "f1_distance_threshold_m": 0.05,
+    "rows": [
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "learned",
+        "camera_point_mean_m": 0.17110110718127236,
+        "observed_f1_5cm": 0.5251633099280922,
+        "depth_mae_m": 0.1455265731685608,
+        "relative_translation_error_m": 0.03539476799108326,
+        "relative_rotation_error_deg": 1.5950426851891235,
+        "anchor_total_rmse_m": 0.232840911449574,
+        "camera_radial_rmse_m": 0.21907708079934518,
+        "camera_transverse_rmse_m": 0.039843043799917106
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "hard_pair",
+        "camera_point_mean_m": 0.15857313372086593,
+        "observed_f1_5cm": 0.5483914812191905,
+        "depth_mae_m": 0.1455265731685608,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.21715368071177873,
+        "camera_radial_rmse_m": 0.21714593059483014,
+        "camera_transverse_rmse_m": 0.003514783693548145
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "sparse_pose",
+        "camera_point_mean_m": 0.15857313372086593,
+        "observed_f1_5cm": 0.5483914812191905,
+        "depth_mae_m": 0.1455265731685608,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.21715368071177873,
+        "camera_radial_rmse_m": 0.21714593059483014,
+        "camera_transverse_rmse_m": 0.003514783693548145
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "sparse_depth",
+        "camera_point_mean_m": 0.07381862522445261,
+        "observed_f1_5cm": 0.7969172512442401,
+        "depth_mae_m": 0.0665448502514227,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.13640331287080493,
+        "camera_radial_rmse_m": 0.13631761482658067,
+        "camera_transverse_rmse_m": 0.003717554379675981
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "track_pose",
+        "camera_point_mean_m": 0.15857313372086593,
+        "observed_f1_5cm": 0.5483914812191905,
+        "depth_mae_m": 0.1455265731685608,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.21715368071177873,
+        "camera_radial_rmse_m": 0.21714593059483014,
+        "camera_transverse_rmse_m": 0.003514783693548145
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "track_depth_candidate",
+        "camera_point_mean_m": 0.07456098559531858,
+        "observed_f1_5cm": 0.7923137014109961,
+        "depth_mae_m": 0.0672511010900972,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.1374648699700491,
+        "camera_radial_rmse_m": 0.13738727534844533,
+        "camera_transverse_rmse_m": 0.003714711893149978
+      },
+      {
+        "domain": "anchors",
+        "family": "baseline",
+        "stage": "track_guarded",
+        "camera_point_mean_m": 0.07456098559531858,
+        "observed_f1_5cm": 0.7923137014109961,
+        "depth_mae_m": 0.0672511010900972,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.1374648699700491,
+        "camera_radial_rmse_m": 0.13738727534844533,
+        "camera_transverse_rmse_m": 0.003714711893149978
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "learned",
+        "camera_point_mean_m": 0.15747708262124271,
+        "observed_f1_5cm": 0.2191266857142176,
+        "depth_mae_m": 0.13120055020819557,
+        "relative_translation_error_m": 0.05115249502060574,
+        "relative_rotation_error_deg": 0.46462540625861615,
+        "anchor_total_rmse_m": 0.21127679272870403,
+        "camera_radial_rmse_m": 0.19738425590356368,
+        "camera_transverse_rmse_m": 0.04658804138124761
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "hard_pair",
+        "camera_point_mean_m": 0.14280144007271986,
+        "observed_f1_5cm": 0.3598837755883429,
+        "depth_mae_m": 0.13120055020819557,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.1940210676510685,
+        "camera_radial_rmse_m": 0.1939628591958994,
+        "camera_transverse_rmse_m": 0.003936447175134915
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "sparse_pose",
+        "camera_point_mean_m": 0.14280144007271986,
+        "observed_f1_5cm": 0.3598837755883429,
+        "depth_mae_m": 0.13120055020819557,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.1940210676510685,
+        "camera_radial_rmse_m": 0.1939628591958994,
+        "camera_transverse_rmse_m": 0.003936447175134915
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "sparse_depth",
+        "camera_point_mean_m": 0.06798795430415717,
+        "observed_f1_5cm": 0.7772947420360085,
+        "depth_mae_m": 0.06149524941065453,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.12110037823856767,
+        "camera_radial_rmse_m": 0.12102756659584546,
+        "camera_transverse_rmse_m": 0.003781048964812375
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "track_pose",
+        "camera_point_mean_m": 0.14280144007271986,
+        "observed_f1_5cm": 0.3598837755883429,
+        "depth_mae_m": 0.13120055020819557,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.1940210676510685,
+        "camera_radial_rmse_m": 0.1939628591958994,
+        "camera_transverse_rmse_m": 0.003936447175134915
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "track_depth_candidate",
+        "camera_point_mean_m": 0.06771975049871728,
+        "observed_f1_5cm": 0.7978081025510656,
+        "depth_mae_m": 0.06129016072938596,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.12144855162037686,
+        "camera_radial_rmse_m": 0.12138200630122309,
+        "camera_transverse_rmse_m": 0.003769369244666157
+      },
+      {
+        "domain": "anchors",
+        "family": "native_metric",
+        "stage": "track_guarded",
+        "camera_point_mean_m": 0.06771975049871728,
+        "observed_f1_5cm": 0.7978081025510656,
+        "depth_mae_m": 0.06129016072938596,
+        "relative_translation_error_m": 6.676291894207023e-05,
+        "relative_rotation_error_deg": 0.005330649305440271,
+        "anchor_total_rmse_m": 0.12144855162037686,
+        "camera_radial_rmse_m": 0.12138200630122309,
+        "camera_transverse_rmse_m": 0.003769369244666157
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "learned",
+        "camera_point_mean_m": 0.20496250122849657,
+        "observed_f1_5cm": 0.5242860401350073,
+        "depth_mae_m": 0.18104772218607326,
+        "relative_translation_error_m": 0.12240705697725,
+        "relative_rotation_error_deg": 2.259118718464484,
+        "anchor_total_rmse_m": 0.3177583889420131,
+        "camera_radial_rmse_m": 0.27190723426309543,
+        "camera_transverse_rmse_m": 0.036553338316751526
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "hard_pair",
+        "camera_point_mean_m": 0.19765591093281643,
+        "observed_f1_5cm": 0.5312528989360193,
+        "depth_mae_m": 0.18104772218607326,
+        "relative_translation_error_m": 0.12240705697725002,
+        "relative_rotation_error_deg": 2.259118718464484,
+        "anchor_total_rmse_m": 0.31344577789489,
+        "camera_radial_rmse_m": 0.2733972975846441,
+        "camera_transverse_rmse_m": 0.003448823274985845
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "sparse_pose",
+        "camera_point_mean_m": 0.1976559145499656,
+        "observed_f1_5cm": 0.5269412341856712,
+        "depth_mae_m": 0.18104772218607326,
+        "relative_translation_error_m": 0.11778781633143824,
+        "relative_rotation_error_deg": 2.19585061949622,
+        "anchor_total_rmse_m": 0.3141104727564356,
+        "camera_radial_rmse_m": 0.2733972948587516,
+        "camera_transverse_rmse_m": 0.0034488218705565244
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "sparse_depth",
+        "camera_point_mean_m": 0.1995744725709172,
+        "observed_f1_5cm": 0.5202430225106102,
+        "depth_mae_m": 0.1827698507806781,
+        "relative_translation_error_m": 0.11778781633143824,
+        "relative_rotation_error_deg": 2.19585061949622,
+        "anchor_total_rmse_m": 0.3156702735074462,
+        "camera_radial_rmse_m": 0.2759745256435761,
+        "camera_transverse_rmse_m": 0.003463060019016485
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "track_pose",
+        "camera_point_mean_m": 0.1976559145499656,
+        "observed_f1_5cm": 0.5260815879543773,
+        "depth_mae_m": 0.18104772218607326,
+        "relative_translation_error_m": 0.1182265218938217,
+        "relative_rotation_error_deg": 2.230592152653223,
+        "anchor_total_rmse_m": 0.3142358528188084,
+        "camera_radial_rmse_m": 0.2733972948587516,
+        "camera_transverse_rmse_m": 0.0034488218705565434
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "track_depth_candidate",
+        "camera_point_mean_m": 0.19933197247614787,
+        "observed_f1_5cm": 0.5153637367312718,
+        "depth_mae_m": 0.1825464326370367,
+        "relative_translation_error_m": 0.1182265218938217,
+        "relative_rotation_error_deg": 2.230592152653223,
+        "anchor_total_rmse_m": 0.3162310066725461,
+        "camera_radial_rmse_m": 0.27610654668567736,
+        "camera_transverse_rmse_m": 0.003462492352683212
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "baseline",
+        "stage": "track_guarded",
+        "camera_point_mean_m": 0.19765591093281643,
+        "observed_f1_5cm": 0.5312528989360193,
+        "depth_mae_m": 0.18104772218607326,
+        "relative_translation_error_m": 0.12240705697725002,
+        "relative_rotation_error_deg": 2.259118718464484,
+        "anchor_total_rmse_m": 0.31344577789489,
+        "camera_radial_rmse_m": 0.2733972975846441,
+        "camera_transverse_rmse_m": 0.003448823274985845
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "learned",
+        "camera_point_mean_m": 0.2118370901228593,
+        "observed_f1_5cm": 0.22424509351007635,
+        "depth_mae_m": 0.18392172735699933,
+        "relative_translation_error_m": 0.11622138220678525,
+        "relative_rotation_error_deg": 3.022305827031831,
+        "anchor_total_rmse_m": 0.261713143288242,
+        "camera_radial_rmse_m": 0.26430191421599286,
+        "camera_transverse_rmse_m": 0.042492262243335986
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "hard_pair",
+        "camera_point_mean_m": 0.19974556895558115,
+        "observed_f1_5cm": 0.24187425854233233,
+        "depth_mae_m": 0.18392172735699933,
+        "relative_translation_error_m": 0.11622138220678523,
+        "relative_rotation_error_deg": 3.022305827031831,
+        "anchor_total_rmse_m": 0.2572687320357229,
+        "camera_radial_rmse_m": 0.2606685120660125,
+        "camera_transverse_rmse_m": 0.003941804821452176
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "sparse_pose",
+        "camera_point_mean_m": 0.19974558458110891,
+        "observed_f1_5cm": 0.2227425365937211,
+        "depth_mae_m": 0.18392172735699933,
+        "relative_translation_error_m": 0.06689156592922503,
+        "relative_rotation_error_deg": 2.729807272850726,
+        "anchor_total_rmse_m": 0.2635382277679108,
+        "camera_radial_rmse_m": 0.2606685235410748,
+        "camera_transverse_rmse_m": 0.003941811250968775
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "sparse_depth",
+        "camera_point_mean_m": 0.13047237500260753,
+        "observed_f1_5cm": 0.5234569694433043,
+        "depth_mae_m": 0.11932297239856603,
+        "relative_translation_error_m": 0.06689156592922503,
+        "relative_rotation_error_deg": 2.729807272850726,
+        "anchor_total_rmse_m": 0.20341758001135857,
+        "camera_radial_rmse_m": 0.1983325248103673,
+        "camera_transverse_rmse_m": 0.0038181576902896353
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "track_pose",
+        "camera_point_mean_m": 0.1997455845811089,
+        "observed_f1_5cm": 0.22269525701850534,
+        "depth_mae_m": 0.18392172735699933,
+        "relative_translation_error_m": 0.06733027149160849,
+        "relative_rotation_error_deg": 2.7645488060077295,
+        "anchor_total_rmse_m": 0.26405993119741594,
+        "camera_radial_rmse_m": 0.2606685235410748,
+        "camera_transverse_rmse_m": 0.00394181125096879
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "track_depth_candidate",
+        "camera_point_mean_m": 0.12964208979299296,
+        "observed_f1_5cm": 0.520041148816096,
+        "depth_mae_m": 0.11853168503797634,
+        "relative_translation_error_m": 0.06733027149160849,
+        "relative_rotation_error_deg": 2.7645488060077295,
+        "anchor_total_rmse_m": 0.20348524086747452,
+        "camera_radial_rmse_m": 0.19800472528594962,
+        "camera_transverse_rmse_m": 0.00381660840386888
+      },
+      {
+        "domain": "unconditioned_views",
+        "family": "native_metric",
+        "stage": "track_guarded",
+        "camera_point_mean_m": 0.16108471878573705,
+        "observed_f1_5cm": 0.42789208669967604,
+        "depth_mae_m": 0.1479668754027553,
+        "relative_translation_error_m": 0.08969531026434906,
+        "relative_rotation_error_deg": 2.878365220286445,
+        "anchor_total_rmse_m": 0.23380074386303554,
+        "camera_radial_rmse_m": 0.22836067128458468,
+        "camera_transverse_rmse_m": 0.003873447113907067
+      }
+    ]
+  },
+  "scene_coverage": [
+    {
+      "scene": "cabinet",
+      "prior_landmark_count": 1,
+      "track_landmark_count": 1,
+      "feature_counts": [
+        63,
+        67,
+        75,
+        172
+      ],
+      "graph": {
+        "node_count": 39,
+        "edge_count": 25,
+        "component_count": 16,
+        "conflicting_component_count": 0,
+        "anchor_candidate_count": 5,
+        "transitive_anchor_candidate_count": 1
+      },
+      "accepted_transitive_landmarks": 0,
+      "partition": {
+        "fit_count": 1,
+        "validation_count": 0,
+        "sha256": "dc45714c614aa8c95da6ca3cf294d569fba9c3da6b8718e0dec9a91b6ade872c"
+      },
+      "additional_pose_count": 0,
+      "views": [
+        {
+          "view": 0,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 1,
+          "fit_candidates": 1,
+          "validation_observations": 0,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 1,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 1,
+          "fit_candidates": 1,
+          "validation_observations": 0,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 2,
+          "old_status": "unavailable",
+          "new_status": "unavailable",
+          "new_reason": "insufficient_landmark_matches",
+          "observations": 1,
+          "fit_candidates": 1,
+          "validation_observations": 0,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 3,
+          "old_status": "unavailable",
+          "new_status": "unavailable",
+          "new_reason": "insufficient_landmark_matches",
+          "observations": 0,
+          "fit_candidates": 0,
+          "validation_observations": 0,
+          "final_pose_inliers": 0
+        }
+      ],
+      "track_elapsed_seconds": 0.24942439199999455
+    },
+    {
+      "scene": "structure_texture_far",
+      "prior_landmark_count": 229,
+      "track_landmark_count": 230,
+      "feature_counts": [
+        1268,
+        1309,
+        1595,
+        1698
+      ],
+      "graph": {
+        "node_count": 1906,
+        "edge_count": 1487,
+        "component_count": 745,
+        "conflicting_component_count": 6,
+        "anchor_candidate_count": 287,
+        "transitive_anchor_candidate_count": 8
+      },
+      "accepted_transitive_landmarks": 5,
+      "partition": {
+        "fit_count": 150,
+        "validation_count": 80,
+        "sha256": "b9fc9a95f40cba13c4740f899f9b8036100aa2676e63dcb2e6aa48d666d74570"
+      },
+      "additional_pose_count": 2,
+      "views": [
+        {
+          "view": 0,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 230,
+          "fit_candidates": 150,
+          "validation_observations": 80,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 1,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 230,
+          "fit_candidates": 150,
+          "validation_observations": 80,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 2,
+          "old_status": "estimated",
+          "new_status": "estimated",
+          "new_reason": null,
+          "observations": 135,
+          "fit_candidates": 88,
+          "validation_observations": 47,
+          "final_pose_inliers": 76
+        },
+        {
+          "view": 3,
+          "old_status": "estimated",
+          "new_status": "estimated",
+          "new_reason": null,
+          "observations": 95,
+          "fit_candidates": 55,
+          "validation_observations": 40,
+          "final_pose_inliers": 37
+        }
+      ],
+      "track_elapsed_seconds": 0.7320493590000297
+    },
+    {
+      "scene": "nostructure_texture_far",
+      "prior_landmark_count": 59,
+      "track_landmark_count": 60,
+      "feature_counts": [
+        1772,
+        1209,
+        1443,
+        869
+      ],
+      "graph": {
+        "node_count": 729,
+        "edge_count": 450,
+        "component_count": 320,
+        "conflicting_component_count": 0,
+        "anchor_candidate_count": 113,
+        "transitive_anchor_candidate_count": 6
+      },
+      "accepted_transitive_landmarks": 1,
+      "partition": {
+        "fit_count": 40,
+        "validation_count": 20,
+        "sha256": "a54c1b52d79ff48ea2e62d1fb18705695e7fe2c951b3ea1f083d5bb6928e5b98"
+      },
+      "additional_pose_count": 0,
+      "views": [
+        {
+          "view": 0,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 60,
+          "fit_candidates": 40,
+          "validation_observations": 20,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 1,
+          "old_status": "supplied_anchor",
+          "new_status": "supplied_anchor",
+          "new_reason": null,
+          "observations": 60,
+          "fit_candidates": 40,
+          "validation_observations": 20,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 2,
+          "old_status": "unavailable",
+          "new_status": "unavailable",
+          "new_reason": "insufficient_landmark_matches",
+          "observations": 6,
+          "fit_candidates": 4,
+          "validation_observations": 2,
+          "final_pose_inliers": 0
+        },
+        {
+          "view": 3,
+          "old_status": "unavailable",
+          "new_status": "unavailable",
+          "new_reason": "insufficient_landmark_matches",
+          "observations": 2,
+          "fit_candidates": 2,
+          "validation_observations": 0,
+          "final_pose_inliers": 0
+        }
+      ],
+      "track_elapsed_seconds": 0.5837924100000009
+    }
+  ],
+  "view_decisions": {
+    "row_count": 24,
+    "units": {
+      "factors": "dimensionless",
+      "world_residual": "metres",
+      "reprojection": "original RGB pixels",
+      "dense_rmse": "metres",
+      "coverage_spans": "fractions of processed width/height"
+    },
+    "rows": [
+      {
+        "scene": "cabinet",
+        "family": "baseline",
+        "view_index": 0,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "insufficient_fit_support",
+        "rejection_reasons": [
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.170355859532977,
+          "candidate_camera_rmse_m": 0.170355859532977,
+          "selected_camera_rmse_m": 0.170355859532977,
+          "source_anchor_rmse_m": 0.17035585953297647,
+          "candidate_anchor_rmse_m": 0.17035585953297647,
+          "selected_anchor_rmse_m": 0.17035585953297647,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "baseline",
+        "view_index": 1,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "insufficient_fit_support",
+        "rejection_reasons": [
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 1,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": [
+          0.0,
+          0.0
+        ],
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.2210079072389511,
+          "candidate_camera_rmse_m": 0.2210079072389511,
+          "selected_camera_rmse_m": 0.2210079072389511,
+          "source_anchor_rmse_m": 0.2210081809644593,
+          "candidate_anchor_rmse_m": 0.2210081809644593,
+          "selected_anchor_rmse_m": 0.2210081809644593,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "baseline",
+        "view_index": 2,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.3598130210453372,
+          "candidate_camera_rmse_m": 0.3598130210453372,
+          "selected_camera_rmse_m": 0.3598130210453372,
+          "source_anchor_rmse_m": 0.3333028979401964,
+          "candidate_anchor_rmse_m": 0.3333028979401964,
+          "selected_anchor_rmse_m": 0.3333028979401964,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "baseline",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.23428159797823986,
+          "candidate_camera_rmse_m": 0.23428159797823986,
+          "selected_camera_rmse_m": 0.23428159797823986,
+          "source_anchor_rmse_m": 0.21401242861134676,
+          "candidate_anchor_rmse_m": 0.21401242861134676,
+          "selected_anchor_rmse_m": 0.21401242861134676,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "native_metric",
+        "view_index": 0,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "insufficient_fit_support",
+        "rejection_reasons": [
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.10178708043550083,
+          "candidate_camera_rmse_m": 0.10178708043550083,
+          "selected_camera_rmse_m": 0.10178708043550083,
+          "source_anchor_rmse_m": 0.10178708043550073,
+          "candidate_anchor_rmse_m": 0.10178708043550073,
+          "selected_anchor_rmse_m": 0.10178708043550073,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "native_metric",
+        "view_index": 1,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "insufficient_fit_support",
+        "rejection_reasons": [
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 1,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": [
+          0.0,
+          0.0
+        ],
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.12329285960591536,
+          "candidate_camera_rmse_m": 0.12329285960591536,
+          "selected_camera_rmse_m": 0.12329285960591536,
+          "source_anchor_rmse_m": 0.12329320517403121,
+          "candidate_anchor_rmse_m": 0.12329320517403121,
+          "selected_anchor_rmse_m": 0.12329320517403121,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "native_metric",
+        "view_index": 2,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.307015187776697,
+          "candidate_camera_rmse_m": 0.307015187776697,
+          "selected_camera_rmse_m": 0.307015187776697,
+          "source_anchor_rmse_m": 0.2842794902547932,
+          "candidate_anchor_rmse_m": 0.2842794902547932,
+          "selected_anchor_rmse_m": 0.2842794902547932,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "cabinet",
+        "family": "native_metric",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.15618658987096867,
+          "candidate_camera_rmse_m": 0.15618658987096867,
+          "selected_camera_rmse_m": 0.15618658987096867,
+          "source_anchor_rmse_m": 0.19661430935090884,
+          "candidate_anchor_rmse_m": 0.19661430935090884,
+          "selected_anchor_rmse_m": 0.19661430935090884,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 0,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 1.0170061212458674,
+        "guarded_depth_factor": 1.0170061212458674,
+        "fit_support_count": 150,
+        "validation_depth_support_count": 80,
+        "validation_all_observation_count": 80,
+        "validation_all_positive_count": 80,
+        "fit_axis_span_fraction": [
+          0.7362411190699826,
+          0.9169878992385965
+        ],
+        "validation_axis_span_fraction": [
+          0.7764685773377616,
+          0.9024927485617724
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 80,
+            "mean": 0.03389397965158105,
+            "median": 0.030390951318947923,
+            "p90": 0.062271545107693754,
+            "maximum": 0.08216732814083141
+          },
+          "candidate": {
+            "count": 80,
+            "mean": 0.014342569910288174,
+            "median": 0.013020640084067454,
+            "p90": 0.027407443662848786,
+            "maximum": 0.04363303252624141
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.42120645844786725,
+          "median": 0.3501212995597846,
+          "p90": 0.8107284567518216,
+          "maximum": 0.9552533689184585
+        },
+        "candidate_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.42120645844786725,
+          "median": 0.3501212995597846,
+          "p90": 0.8107284567518216,
+          "maximum": 0.9552533689184585
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.10073159265758573,
+          "candidate_camera_rmse_m": 0.12117936421642501,
+          "selected_camera_rmse_m": 0.12117936421642501,
+          "source_anchor_rmse_m": 0.100731592657586,
+          "candidate_anchor_rmse_m": 0.12117936421642546,
+          "selected_anchor_rmse_m": 0.12117936421642546,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 1,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 1.0293240623715498,
+        "guarded_depth_factor": 1.0293240623715498,
+        "fit_support_count": 150,
+        "validation_depth_support_count": 80,
+        "validation_all_observation_count": 80,
+        "validation_all_positive_count": 80,
+        "fit_axis_span_fraction": [
+          0.7684839045043688,
+          0.8453673930594325
+        ],
+        "validation_axis_span_fraction": [
+          0.7819162959843728,
+          0.7894663090496942
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 80,
+            "mean": 0.06062682497086369,
+            "median": 0.060326423292541224,
+            "p90": 0.09051531053249139,
+            "maximum": 0.1060602369902368
+          },
+          "candidate": {
+            "count": 80,
+            "mean": 0.016913300955696542,
+            "median": 0.01663576200669404,
+            "p90": 0.030576481817413275,
+            "maximum": 0.04663780835727818
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.3973541449820529,
+          "median": 0.33555069864077103,
+          "p90": 0.7875462672149033,
+          "maximum": 0.9656171052542799
+        },
+        "candidate_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.3973541449820529,
+          "median": 0.33555069864077103,
+          "p90": 0.7875462672149033,
+          "maximum": 0.9656171052542799
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.14903382348206173,
+          "candidate_camera_rmse_m": 0.18597783559762712,
+          "selected_camera_rmse_m": 0.18597783559762712,
+          "source_anchor_rmse_m": 0.14903451943630955,
+          "candidate_anchor_rmse_m": 0.18597961387876327,
+          "selected_anchor_rmse_m": 0.18597961387876327,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 2,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [
+          "validation_mean_world_improves"
+        ],
+        "candidate_depth_factor": 1.0081324813103807,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 87,
+        "validation_depth_support_count": 46,
+        "validation_all_observation_count": 47,
+        "validation_all_positive_count": 47,
+        "fit_axis_span_fraction": [
+          0.8070379340720466,
+          0.8170789423792324
+        ],
+        "validation_axis_span_fraction": [
+          0.7855122118839305,
+          0.6899910137435028
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 46,
+            "mean": 0.06719113136560666,
+            "median": 0.021285054372054933,
+            "p90": 0.05731047464442646,
+            "maximum": 1.9142172959006274
+          },
+          "candidate": {
+            "count": 46,
+            "mean": 0.06146163048869934,
+            "median": 0.018433976181964486,
+            "p90": 0.034506117364296075,
+            "maximum": 1.9174988707858094
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 47,
+          "mean": 10.5041940029463,
+          "median": 1.000607558828055,
+          "p90": 2.4353200865700346,
+          "maximum": 438.03881829698537
+        },
+        "candidate_reprojection_pixels": {
+          "count": 47,
+          "mean": 9.87796807437318,
+          "median": 0.4940873531833841,
+          "p90": 1.069303529778752,
+          "maximum": 438.5373708617178
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.13108028148679832,
+          "candidate_camera_rmse_m": 0.13965627288090776,
+          "selected_camera_rmse_m": 0.13108028148679832,
+          "source_anchor_rmse_m": 0.12929751868725828,
+          "candidate_anchor_rmse_m": 0.13930448521050295,
+          "selected_anchor_rmse_m": 0.12929751868725828,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [
+          "candidate_validation_reprojection_bounded",
+          "validation_mean_world_improves",
+          "validation_median_world_improves"
+        ],
+        "candidate_depth_factor": 1.0125400232291315,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 54,
+        "validation_depth_support_count": 39,
+        "validation_all_observation_count": 40,
+        "validation_all_positive_count": 40,
+        "fit_axis_span_fraction": [
+          0.7340273359076102,
+          0.8381377388514129
+        ],
+        "validation_axis_span_fraction": [
+          0.7089842908960877,
+          0.6784119687411836
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 39,
+            "mean": 0.10180717695470572,
+            "median": 0.018414434550127493,
+            "p90": 0.060803572994628845,
+            "maximum": 1.7718304096972293
+          },
+          "candidate": {
+            "count": 39,
+            "mean": 0.09990670230889878,
+            "median": 0.026902030705289494,
+            "p90": 0.0565711060931665,
+            "maximum": 1.7751404595966245
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 40,
+          "mean": 17.487615651184115,
+          "median": 2.2602401735881656,
+          "p90": 5.391873369542973,
+          "maximum": 385.9037141499919
+        },
+        "candidate_reprojection_pixels": {
+          "count": 40,
+          "mean": 16.189337526676486,
+          "median": 0.9891209677732871,
+          "p90": 3.156906355578525,
+          "maximum": 383.8536315628378
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.08017934607757131,
+          "candidate_camera_rmse_m": 0.08813593014545344,
+          "selected_camera_rmse_m": 0.08017934607757131,
+          "source_anchor_rmse_m": 0.08251362413736438,
+          "candidate_anchor_rmse_m": 0.0887507263794212,
+          "selected_anchor_rmse_m": 0.08251362413736438,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "native_metric",
+        "view_index": 0,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 0.9542257272437055,
+        "guarded_depth_factor": 0.9542257272437055,
+        "fit_support_count": 150,
+        "validation_depth_support_count": 80,
+        "validation_all_observation_count": 80,
+        "validation_all_positive_count": 80,
+        "fit_axis_span_fraction": [
+          0.7362411190699826,
+          0.9169878992385965
+        ],
+        "validation_axis_span_fraction": [
+          0.7764685773377616,
+          0.9024927485617724
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 80,
+            "mean": 0.09482443882364294,
+            "median": 0.09997514056363305,
+            "p90": 0.12222689706642938,
+            "maximum": 0.15661849198459646
+          },
+          "candidate": {
+            "count": 80,
+            "mean": 0.02179041231106447,
+            "median": 0.017655734065895504,
+            "p90": 0.045571088210985135,
+            "maximum": 0.09407940150099028
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.42120645844786725,
+          "median": 0.3501212995597846,
+          "p90": 0.8107284567518216,
+          "maximum": 0.9552533689184585
+        },
+        "candidate_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.42120645844786725,
+          "median": 0.3501212995597846,
+          "p90": 0.8107284567518216,
+          "maximum": 0.9552533689184585
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.24694190268436594,
+          "candidate_camera_rmse_m": 0.15535398292155767,
+          "selected_camera_rmse_m": 0.15535398292155767,
+          "source_anchor_rmse_m": 0.24694190268436653,
+          "candidate_anchor_rmse_m": 0.15535398292155814,
+          "selected_anchor_rmse_m": 0.15535398292155814,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "native_metric",
+        "view_index": 1,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 0.9542426150609244,
+        "guarded_depth_factor": 0.9542426150609244,
+        "fit_support_count": 150,
+        "validation_depth_support_count": 80,
+        "validation_all_observation_count": 80,
+        "validation_all_positive_count": 80,
+        "fit_axis_span_fraction": [
+          0.7684839045043688,
+          0.8453673930594325
+        ],
+        "validation_axis_span_fraction": [
+          0.7819162959843728,
+          0.7894663090496942
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 80,
+            "mean": 0.10786729194814641,
+            "median": 0.10920097296386232,
+            "p90": 0.13288863950279944,
+            "maximum": 0.14578963578343082
+          },
+          "candidate": {
+            "count": 80,
+            "mean": 0.017760042120900467,
+            "median": 0.014572576336973148,
+            "p90": 0.038666304464401904,
+            "maximum": 0.07127045862692066
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.3973541449820529,
+          "median": 0.33555069864077103,
+          "p90": 0.7875462672149033,
+          "maximum": 0.9656171052542799
+        },
+        "candidate_reprojection_pixels": {
+          "count": 80,
+          "mean": 0.3973541449820529,
+          "median": 0.33555069864077103,
+          "p90": 0.7875462672149033,
+          "maximum": 0.9656171052542799
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.2911651966346467,
+          "candidate_camera_rmse_m": 0.19488817440064338,
+          "selected_camera_rmse_m": 0.19488817440064338,
+          "source_anchor_rmse_m": 0.2911675988846004,
+          "candidate_anchor_rmse_m": 0.19488980600237987,
+          "selected_anchor_rmse_m": 0.19488980600237987,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "native_metric",
+        "view_index": 2,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 0.9047430874463912,
+        "guarded_depth_factor": 0.9047430874463912,
+        "fit_support_count": 87,
+        "validation_depth_support_count": 46,
+        "validation_all_observation_count": 47,
+        "validation_all_positive_count": 47,
+        "fit_axis_span_fraction": [
+          0.8070379340720466,
+          0.8170789423792324
+        ],
+        "validation_axis_span_fraction": [
+          0.7855122118839305,
+          0.6899910137435028
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 46,
+            "mean": 0.21760957606364614,
+            "median": 0.16213789635263356,
+            "p90": 0.22724103790843797,
+            "maximum": 2.1281888649808045
+          },
+          "candidate": {
+            "count": 46,
+            "mean": 0.05965382474868516,
+            "median": 0.016001742515540363,
+            "p90": 0.03986387918894508,
+            "maximum": 1.914377381030522
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 47,
+          "mean": 30.385904203681452,
+          "median": 20.934294422917954,
+          "p90": 28.558118307085568,
+          "maximum": 450.5390784218983
+        },
+        "candidate_reprojection_pixels": {
+          "count": 47,
+          "mean": 9.87796807437318,
+          "median": 0.4940873531833841,
+          "p90": 1.069303529778752,
+          "maximum": 438.5373708617178
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.3408707169631644,
+          "candidate_camera_rmse_m": 0.13418355581479835,
+          "selected_camera_rmse_m": 0.13418355581479835,
+          "source_anchor_rmse_m": 0.2925315992061601,
+          "candidate_anchor_rmse_m": 0.1341974907804098,
+          "selected_anchor_rmse_m": 0.1341974907804098,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "native_metric",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [
+          "candidate_validation_reprojection_bounded"
+        ],
+        "candidate_depth_factor": 0.9237956231110176,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 54,
+        "validation_depth_support_count": 39,
+        "validation_all_observation_count": 40,
+        "validation_all_positive_count": 40,
+        "fit_axis_span_fraction": [
+          0.7340273359076102,
+          0.8381377388514129
+        ],
+        "validation_axis_span_fraction": [
+          0.7089842908960877,
+          0.6784119687411836
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 39,
+            "mean": 0.2438159089471379,
+            "median": 0.16762323106119317,
+            "p90": 0.2165852458548417,
+            "maximum": 1.9630480284725575
+          },
+          "candidate": {
+            "count": 39,
+            "mean": 0.09765122393980209,
+            "median": 0.026041152316185184,
+            "p90": 0.049907363290733746,
+            "maximum": 1.7760939424960152
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 40,
+          "mean": 40.17344751644058,
+          "median": 26.952642076929546,
+          "p90": 30.40060467672043,
+          "maximum": 404.69214231038325
+        },
+        "candidate_reprojection_pixels": {
+          "count": 40,
+          "mean": 16.189337526676486,
+          "median": 0.9891209677732871,
+          "p90": 3.156906355578525,
+          "maximum": 383.8536315628378
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.2616947182206646,
+          "candidate_camera_rmse_m": 0.09465824494502813,
+          "selected_camera_rmse_m": 0.2616947182206646,
+          "source_anchor_rmse_m": 0.2612958515473421,
+          "candidate_anchor_rmse_m": 0.0942647250601247,
+          "selected_anchor_rmse_m": 0.2612958515473421,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "baseline",
+        "view_index": 0,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 1.12873676410884,
+        "guarded_depth_factor": 1.12873676410884,
+        "fit_support_count": 40,
+        "validation_depth_support_count": 20,
+        "validation_all_observation_count": 20,
+        "validation_all_positive_count": 20,
+        "fit_axis_span_fraction": [
+          0.6112076480186728,
+          0.6175285442482742
+        ],
+        "validation_axis_span_fraction": [
+          0.5543838435820361,
+          0.44041833590401497
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 20,
+            "mean": 0.32374952982223,
+            "median": 0.3299591093451349,
+            "p90": 0.3916282416588882,
+            "maximum": 0.5103657692257556
+          },
+          "candidate": {
+            "count": 20,
+            "mean": 0.0370872029646106,
+            "median": 0.029812924876113468,
+            "p90": 0.053069944759916665,
+            "maximum": 0.16396907476136066
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.4333907272827192,
+          "median": 0.43060186852223714,
+          "p90": 0.7192744484463135,
+          "maximum": 0.7897149392998588
+        },
+        "candidate_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.4333907272827192,
+          "median": 0.43060186852223714,
+          "p90": 0.7192744484463135,
+          "maximum": 0.7897149392998588
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.33106749977707384,
+          "candidate_camera_rmse_m": 0.056995923609085515,
+          "selected_camera_rmse_m": 0.056995923609085515,
+          "source_anchor_rmse_m": 0.33106749977707445,
+          "candidate_anchor_rmse_m": 0.05699592360908558,
+          "selected_anchor_rmse_m": 0.05699592360908558,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "baseline",
+        "view_index": 1,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 1.1360477888423128,
+        "guarded_depth_factor": 1.1360477888423128,
+        "fit_support_count": 40,
+        "validation_depth_support_count": 20,
+        "validation_all_observation_count": 20,
+        "validation_all_positive_count": 20,
+        "fit_axis_span_fraction": [
+          0.7377132958488067,
+          0.8596228694788846
+        ],
+        "validation_axis_span_fraction": [
+          0.6749962135333382,
+          0.6271975384840717
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 20,
+            "mean": 0.29064702393339575,
+            "median": 0.29144553918956695,
+            "p90": 0.37565992487823224,
+            "maximum": 0.4973030413838748
+          },
+          "candidate": {
+            "count": 20,
+            "mean": 0.04322414169486141,
+            "median": 0.02887983393191112,
+            "p90": 0.08078207953751006,
+            "maximum": 0.19741469716448048
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.5191596032950864,
+          "median": 0.5146704772768733,
+          "p90": 0.8474423923867176,
+          "maximum": 0.9649229567482615
+        },
+        "candidate_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.5191596032950864,
+          "median": 0.5146704772768733,
+          "p90": 0.8474423923867176,
+          "maximum": 0.9649229567482615
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.3229265074615524,
+          "candidate_camera_rmse_m": 0.05917705366914186,
+          "selected_camera_rmse_m": 0.05917705366914186,
+          "source_anchor_rmse_m": 0.3227632514744885,
+          "candidate_anchor_rmse_m": 0.05917118633366521,
+          "selected_anchor_rmse_m": 0.05917118633366521,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "baseline",
+        "view_index": 2,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "candidate_validation_reprojection_bounded",
+          "validation_mean_world_improves",
+          "validation_median_world_improves"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 2,
+        "validation_all_observation_count": 2,
+        "validation_all_positive_count": 2,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": [
+          0.5998105934841385,
+          0.1201197341833914
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 2,
+            "mean": 0.47883297917241097,
+            "median": 0.47883297917241097,
+            "p90": 0.526437182966371,
+            "maximum": 0.538338233914861
+          },
+          "candidate": {
+            "count": 2,
+            "mean": 0.47883297917241097,
+            "median": 0.47883297917241097,
+            "p90": 0.526437182966371,
+            "maximum": 0.538338233914861
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 2,
+          "mean": 48.63748243729328,
+          "median": 48.63748243729328,
+          "p90": 52.39559100887669,
+          "maximum": 53.33511815177255
+        },
+        "candidate_reprojection_pixels": {
+          "count": 2,
+          "mean": 48.63748243729328,
+          "median": 48.63748243729328,
+          "p90": 52.39559100887669,
+          "maximum": 53.33511815177255
+        },
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.34441462701077596,
+          "candidate_camera_rmse_m": 0.34441462701077596,
+          "selected_camera_rmse_m": 0.34441462701077596,
+          "source_anchor_rmse_m": 0.48142780241453265,
+          "candidate_anchor_rmse_m": 0.48142780241453265,
+          "selected_anchor_rmse_m": 0.48142780241453265,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "baseline",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.46295073633325123,
+          "candidate_camera_rmse_m": 0.46295073633325123,
+          "selected_camera_rmse_m": 0.46295073633325123,
+          "source_anchor_rmse_m": 0.6141320732093815,
+          "candidate_anchor_rmse_m": 0.6141320732093815,
+          "selected_anchor_rmse_m": 0.6141320732093815,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "native_metric",
+        "view_index": 0,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 0.9190733829562908,
+        "guarded_depth_factor": 0.9190733829562908,
+        "fit_support_count": 40,
+        "validation_depth_support_count": 20,
+        "validation_all_observation_count": 20,
+        "validation_all_positive_count": 20,
+        "fit_axis_span_fraction": [
+          0.6112076480186728,
+          0.6175285442482742
+        ],
+        "validation_axis_span_fraction": [
+          0.5543838435820361,
+          0.44041833590401497
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 20,
+            "mean": 0.18752668421218102,
+            "median": 0.1772258580047103,
+            "p90": 0.243762990970888,
+            "maximum": 0.27228715716404384
+          },
+          "candidate": {
+            "count": 20,
+            "mean": 0.06241645227251173,
+            "median": 0.05802645891873902,
+            "p90": 0.109904398974929,
+            "maximum": 0.17203721030224714
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.4333907272827192,
+          "median": 0.43060186852223714,
+          "p90": 0.7192744484463135,
+          "maximum": 0.7897149392998588
+        },
+        "candidate_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.4333907272827192,
+          "median": 0.43060186852223714,
+          "p90": 0.7192744484463135,
+          "maximum": 0.7897149392998588
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.2540049442757889,
+          "candidate_camera_rmse_m": 0.07431837005923975,
+          "selected_camera_rmse_m": 0.07431837005923975,
+          "source_anchor_rmse_m": 0.2540049442757883,
+          "candidate_anchor_rmse_m": 0.0743183700592399,
+          "selected_anchor_rmse_m": 0.0743183700592399,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "native_metric",
+        "view_index": 1,
+        "accepted": true,
+        "status": "accepted_joint_correction",
+        "pose_available": true,
+        "fit_status": "calibrated",
+        "rejection_reasons": [],
+        "candidate_depth_factor": 0.9544579904877056,
+        "guarded_depth_factor": 0.9544579904877056,
+        "fit_support_count": 40,
+        "validation_depth_support_count": 20,
+        "validation_all_observation_count": 20,
+        "validation_all_positive_count": 20,
+        "fit_axis_span_fraction": [
+          0.7377132958488067,
+          0.8596228694788846
+        ],
+        "validation_axis_span_fraction": [
+          0.6749962135333382,
+          0.6271975384840717
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 20,
+            "mean": 0.08031041394380037,
+            "median": 0.0693447400312605,
+            "p90": 0.1365677526612693,
+            "maximum": 0.1525757771469168
+          },
+          "candidate": {
+            "count": 20,
+            "mean": 0.05234274012012337,
+            "median": 0.044070254635373486,
+            "p90": 0.09940460061247249,
+            "maximum": 0.19185324603766166
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.5191596032950864,
+          "median": 0.5146704772768733,
+          "p90": 0.8474423923867176,
+          "maximum": 0.9649229567482615
+        },
+        "candidate_reprojection_pixels": {
+          "count": 20,
+          "mean": 0.5191596032950864,
+          "median": 0.5146704772768733,
+          "p90": 0.8474423923867176,
+          "maximum": 0.9649229567482615
+        },
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": true,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "anchors",
+          "source_camera_rmse_m": 0.12155581169433612,
+          "candidate_camera_rmse_m": 0.07577988571780099,
+          "selected_camera_rmse_m": 0.07577988571780099,
+          "source_anchor_rmse_m": 0.12171268720538657,
+          "candidate_anchor_rmse_m": 0.07575724888258782,
+          "selected_anchor_rmse_m": 0.07575724888258782,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "native_metric",
+        "view_index": 2,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "candidate_validation_reprojection_bounded",
+          "validation_mean_world_improves",
+          "validation_median_world_improves"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 2,
+        "validation_all_observation_count": 2,
+        "validation_all_positive_count": 2,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": [
+          0.5998105934841385,
+          0.1201197341833914
+        ],
+        "heldout_world_residual_m": {
+          "source": {
+            "count": 2,
+            "mean": 0.14057083897294714,
+            "median": 0.14057083897294714,
+            "p90": 0.18523801873378917,
+            "maximum": 0.19640481367399967
+          },
+          "candidate": {
+            "count": 2,
+            "mean": 0.14057083897294714,
+            "median": 0.14057083897294714,
+            "p90": 0.18523801873378917,
+            "maximum": 0.19640481367399967
+          }
+        },
+        "source_reprojection_pixels": {
+          "count": 2,
+          "mean": 7.746856526498915,
+          "median": 7.746856526498915,
+          "p90": 11.527683922263666,
+          "maximum": 12.472890771204854
+        },
+        "candidate_reprojection_pixels": {
+          "count": 2,
+          "mean": 7.746856526498915,
+          "median": 7.746856526498915,
+          "p90": 11.527683922263666,
+          "maximum": 12.472890771204854
+        },
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": true
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.24290761404802091,
+          "candidate_camera_rmse_m": 0.24290761404802091,
+          "selected_camera_rmse_m": 0.24290761404802091,
+          "source_anchor_rmse_m": 0.24078387199162457,
+          "candidate_anchor_rmse_m": 0.24078387199162457,
+          "selected_anchor_rmse_m": 0.24078387199162457,
+          "dense_values_used_to_choose_correction": false
+        }
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "family": "native_metric",
+        "view_index": 3,
+        "accepted": false,
+        "status": "retained_source",
+        "pose_available": false,
+        "fit_status": "unavailable_pose",
+        "rejection_reasons": [
+          "pose_available",
+          "fit_support_and_coverage",
+          "validation_support_sufficient",
+          "validation_coverage_sufficient",
+          "candidate_all_validation_landmarks_positive",
+          "candidate_validation_reprojection_bounded",
+          "validation_reprojection_not_worse",
+          "validation_mean_world_improves",
+          "validation_median_world_improves",
+          "validation_p90_world_not_worse"
+        ],
+        "candidate_depth_factor": 1.0,
+        "guarded_depth_factor": 1.0,
+        "fit_support_count": 0,
+        "validation_depth_support_count": 0,
+        "validation_all_observation_count": 0,
+        "validation_all_positive_count": 0,
+        "fit_axis_span_fraction": null,
+        "validation_axis_span_fraction": null,
+        "heldout_world_residual_m": {
+          "source": null,
+          "candidate": null
+        },
+        "source_reprojection_pixels": null,
+        "candidate_reprojection_pixels": null,
+        "gates": {
+          "pose_available": false,
+          "fit_support_and_coverage": false,
+          "validation_support_sufficient": false,
+          "validation_coverage_sufficient": false,
+          "candidate_all_validation_landmarks_positive": false,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": false,
+          "validation_mean_world_improves": false,
+          "validation_median_world_improves": false,
+          "validation_p90_world_not_worse": false
+        },
+        "dense_evaluator_outcome": {
+          "domain": "unconditioned_views",
+          "source_camera_rmse_m": 0.22578324641328584,
+          "candidate_camera_rmse_m": 0.22578324641328584,
+          "selected_camera_rmse_m": 0.22578324641328584,
+          "source_anchor_rmse_m": 0.2589518143478634,
+          "candidate_anchor_rmse_m": 0.2589518143478634,
+          "selected_anchor_rmse_m": 0.2589518143478634,
+          "dense_values_used_to_choose_correction": false
+        }
+      }
+    ]
+  },
+  "decision_totals": {
+    "count": 24,
+    "accepted": 9,
+    "pose_unavailable": 8,
+    "fit_status_counts": {
+      "insufficient_fit_support": 4,
+      "unavailable_pose": 8,
+      "calibrated": 12
+    },
+    "rejection_reason_counts": {
+      "fit_support_and_coverage": 12,
+      "validation_support_sufficient": 12,
+      "validation_coverage_sufficient": 10,
+      "candidate_all_validation_landmarks_positive": 10,
+      "candidate_validation_reprojection_bounded": 14,
+      "validation_reprojection_not_worse": 10,
+      "validation_mean_world_improves": 14,
+      "validation_median_world_improves": 13,
+      "validation_p90_world_not_worse": 10,
+      "pose_available": 8
+    },
+    "rejected": 15,
+    "accepted_dense_anchor_rmse_improved": 7,
+    "accepted_dense_anchor_rmse_degraded": 2,
+    "rejected_beneficial_dense_anchor_candidate": 1,
+    "dense_classification_only_after_fixed_decisions": true
+  },
+  "counterexamples": {
+    "accepted_but_dense_degraded": [
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 0,
+        "domain": "anchors",
+        "accepted": true,
+        "decision_status": "accepted_joint_correction",
+        "source_camera_rmse_m": 0.10073159265758573,
+        "candidate_camera_rmse_m": 0.12117936421642501,
+        "selected_camera_rmse_m": 0.12117936421642501,
+        "source_anchor_rmse_m": 0.100731592657586,
+        "candidate_anchor_rmse_m": 0.12117936421642546,
+        "selected_anchor_rmse_m": 0.12117936421642546,
+        "dense_values_used_to_choose_correction": false
+      },
+      {
+        "scene": "structure_texture_far",
+        "family": "baseline",
+        "view_index": 1,
+        "domain": "anchors",
+        "accepted": true,
+        "decision_status": "accepted_joint_correction",
+        "source_camera_rmse_m": 0.14903382348206173,
+        "candidate_camera_rmse_m": 0.18597783559762712,
+        "selected_camera_rmse_m": 0.18597783559762712,
+        "source_anchor_rmse_m": 0.14903451943630955,
+        "candidate_anchor_rmse_m": 0.18597961387876327,
+        "selected_anchor_rmse_m": 0.18597961387876327,
+        "dense_values_used_to_choose_correction": false
+      }
+    ],
+    "rejected_but_dense_candidate_beneficial": [
+      {
+        "scene": "structure_texture_far",
+        "family": "native_metric",
+        "view_index": 3,
+        "domain": "unconditioned_views",
+        "accepted": false,
+        "decision_status": "retained_source",
+        "source_camera_rmse_m": 0.2616947182206646,
+        "candidate_camera_rmse_m": 0.09465824494502813,
+        "selected_camera_rmse_m": 0.2616947182206646,
+        "source_anchor_rmse_m": 0.2612958515473421,
+        "candidate_anchor_rmse_m": 0.0942647250601247,
+        "selected_anchor_rmse_m": 0.2612958515473421,
+        "dense_values_used_to_choose_correction": false
+      }
+    ],
+    "structured_native_view3_rejection_analysis": {
+      "analysis_only": true,
+      "policy_changed": false,
+      "source_scene_sha256": "f1b5ef9cc3b8ecfe6dcc72d21ec1f392a347d28e618ae802939cb38078003ee3",
+      "scene": "structure_texture_far",
+      "family": "native_metric",
+      "view_index": 3,
+      "candidate_scale_factor": 0.9237956231110176,
+      "fit_support_count": 54,
+      "all_validation_count": 40,
+      "depth_valid_validation_count": 39,
+      "validation_positive_count": 40,
+      "heldout_world_residuals": {
+        "source": {
+          "count": 39,
+          "mean": 0.2438159089471379,
+          "median": 0.16762323106119317,
+          "p90": 0.2165852458548417,
+          "maximum": 1.9630480284725575
+        },
+        "candidate": {
+          "count": 39,
+          "mean": 0.09765122393980209,
+          "median": 0.026041152316185184,
+          "p90": 0.049907363290733746,
+          "maximum": 1.7760939424960152
+        }
+      },
+      "source_reprojection_pixels": {
+        "count": 40,
+        "mean": 40.17344751644058,
+        "median": 26.952642076929546,
+        "p90": 30.40060467672043,
+        "maximum": 404.69214231038325
+      },
+      "candidate_reprojection_pixels": {
+        "count": 40,
+        "mean": 16.189337526676486,
+        "median": 0.9891209677732871,
+        "p90": 3.156906355578525,
+        "maximum": 383.8536315628378
+      },
+      "decision": {
+        "accepted": false,
+        "gates": {
+          "pose_available": true,
+          "fit_support_and_coverage": true,
+          "validation_support_sufficient": true,
+          "validation_coverage_sufficient": true,
+          "candidate_all_validation_landmarks_positive": true,
+          "candidate_validation_reprojection_bounded": false,
+          "validation_reprojection_not_worse": true,
+          "validation_mean_world_improves": true,
+          "validation_median_world_improves": true,
+          "validation_p90_world_not_worse": true
+        },
+        "rejection_reasons": [
+          "candidate_validation_reprojection_bounded"
+        ],
+        "source_reprojection_comparison_applied": true
+      },
+      "reprojection_above_2px_count": 9,
+      "reprojection_above_100px_count": 2,
+      "p90_interpolation": {
+        "sorted_zero_based_position": 35.1,
+        "lower_index": 35,
+        "upper_index": 36,
+        "lower_point_index": 184,
+        "upper_point_index": 157,
+        "lower_error_pixels": 3.116502393457747,
+        "upper_error_pixels": 3.5205420146655215,
+        "lower_weight": 0.9,
+        "upper_weight": 0.1,
+        "result_pixels": 3.156906355578525
+      },
+      "dense_evaluator_outcome": {
+        "family": "native_metric",
+        "view_index": 3,
+        "domain": "unconditioned_views",
+        "accepted": false,
+        "decision_status": "retained_source",
+        "source_camera_rmse_m": 0.2616947182206646,
+        "candidate_camera_rmse_m": 0.09465824494502813,
+        "selected_camera_rmse_m": 0.2616947182206646,
+        "source_anchor_rmse_m": 0.2612958515473421,
+        "candidate_anchor_rmse_m": 0.0942647250601247,
+        "selected_anchor_rmse_m": 0.2612958515473421,
+        "dense_values_used_to_choose_correction": false
+      },
+      "structured_later_domain_comparisons": {
+        "hard_pair": {
+          "camera_xyz_mean_m": 0.25538918219005957,
+          "camera_xyz_rmse_m": 0.30426241727050285,
+          "observed_f1_at_5cm": 0.062030965811065195
+        },
+        "sparse_depth": {
+          "camera_xyz_mean_m": 0.04756960033113879,
+          "camera_xyz_rmse_m": 0.11729146031067318,
+          "observed_f1_at_5cm": 0.9067790985139812
+        },
+        "track_depth_candidate": {
+          "camera_xyz_mean_m": 0.04507874470229504,
+          "camera_xyz_rmse_m": 0.11630848105950542,
+          "observed_f1_at_5cm": 0.896531636632356
+        },
+        "track_guarded": {
+          "camera_xyz_mean_m": 0.1394066316805273,
+          "camera_xyz_rmse_m": 0.20734940116431827,
+          "observed_f1_at_5cm": 0.6200844502830963
+        }
+      },
+      "interpretation": [
+        "All 40 heldout camera projections are positive; 39 source-depth footprints enter world residuals.",
+        "All acceptance conditions except the absolute 2 px heldout reprojection p90 bound pass for native view 3.",
+        "Nine of 40 heldout residuals exceed 2 px, including two above 100 px; this is not caused only by those two extreme tails.",
+        "Both extreme tracks are unambiguous by graph-node multiplicity, but view 3 has only one incident descriptor edge in each component. This does not prove correct cross-view association.",
+        "All outliers remain present; neither heldout membership, candidate fit, threshold nor final selection is changed.",
+        "Dense sensor assessment retrospectively shows the rejected candidate is beneficial; it did not enter the acceptance rule."
+      ],
+      "outlying_heldout_observations": [
+        {
+          "point_index": 167,
+          "error_pixels": 383.8536315628378,
+          "nodes": [
+            [
+              0,
+              595
+            ],
+            [
+              1,
+              609
+            ],
+            [
+              2,
+              751
+            ],
+            [
+              3,
+              687
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                595
+              ],
+              [
+                1,
+                609
+              ]
+            ],
+            [
+              [
+                0,
+                595
+              ],
+              [
+                2,
+                751
+              ]
+            ],
+            [
+              [
+                0,
+                595
+              ],
+              [
+                3,
+                687
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.5856462007889037,
+            0.507103337201327
+          ],
+          "anchor_triangulation_angle_degrees": 9.963675008605085
+        },
+        {
+          "point_index": 37,
+          "error_pixels": 218.20482616337932,
+          "nodes": [
+            [
+              0,
+              86
+            ],
+            [
+              1,
+              113
+            ],
+            [
+              2,
+              48
+            ],
+            [
+              3,
+              482
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                86
+              ],
+              [
+                1,
+                113
+              ]
+            ],
+            [
+              [
+                0,
+                86
+              ],
+              [
+                2,
+                48
+              ]
+            ],
+            [
+              [
+                1,
+                113
+              ],
+              [
+                2,
+                48
+              ]
+            ],
+            [
+              [
+                1,
+                113
+              ],
+              [
+                3,
+                482
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.14771243638369483,
+            0.14421075484867382
+          ],
+          "anchor_triangulation_angle_degrees": 9.749168119850154
+        },
+        {
+          "point_index": 178,
+          "error_pixels": 3.893074396550837,
+          "nodes": [
+            [
+              0,
+              706
+            ],
+            [
+              1,
+              618
+            ],
+            [
+              3,
+              939
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                706
+              ],
+              [
+                1,
+                618
+              ]
+            ],
+            [
+              [
+                0,
+                706
+              ],
+              [
+                3,
+                939
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.15183649445899483,
+            0.13180991284702145
+          ],
+          "anchor_triangulation_angle_degrees": 10.57212531752506
+        },
+        {
+          "point_index": 157,
+          "error_pixels": 3.5205420146655215,
+          "nodes": [
+            [
+              0,
+              508
+            ],
+            [
+              1,
+              408
+            ],
+            [
+              2,
+              485
+            ],
+            [
+              3,
+              466
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                508
+              ],
+              [
+                1,
+                408
+              ]
+            ],
+            [
+              [
+                0,
+                508
+              ],
+              [
+                2,
+                485
+              ]
+            ],
+            [
+              [
+                1,
+                408
+              ],
+              [
+                2,
+                485
+              ]
+            ],
+            [
+              [
+                2,
+                485
+              ],
+              [
+                3,
+                466
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.2513243431005482,
+            0.23280453458873882
+          ],
+          "anchor_triangulation_angle_degrees": 15.656111892495856
+        },
+        {
+          "point_index": 184,
+          "error_pixels": 3.116502393457747,
+          "nodes": [
+            [
+              0,
+              774
+            ],
+            [
+              1,
+              563
+            ],
+            [
+              3,
+              723
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                774
+              ],
+              [
+                1,
+                563
+              ]
+            ],
+            [
+              [
+                0,
+                774
+              ],
+              [
+                3,
+                723
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.8179663020113802,
+            0.8375519112270403
+          ],
+          "anchor_triangulation_angle_degrees": 9.396732058355314
+        },
+        {
+          "point_index": 84,
+          "error_pixels": 3.103816838968992,
+          "nodes": [
+            [
+              0,
+              203
+            ],
+            [
+              1,
+              286
+            ],
+            [
+              3,
+              381
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                203
+              ],
+              [
+                1,
+                286
+              ]
+            ],
+            [
+              [
+                1,
+                286
+              ],
+              [
+                3,
+                381
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.2131428802290467,
+            0.19405057232751274
+          ],
+          "anchor_triangulation_angle_degrees": 13.875287094776173
+        },
+        {
+          "point_index": 122,
+          "error_pixels": 2.459714189481378,
+          "nodes": [
+            [
+              0,
+              358
+            ],
+            [
+              1,
+              320
+            ],
+            [
+              2,
+              486
+            ],
+            [
+              3,
+              829
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                358
+              ],
+              [
+                1,
+                320
+              ]
+            ],
+            [
+              [
+                0,
+                358
+              ],
+              [
+                2,
+                486
+              ]
+            ],
+            [
+              [
+                1,
+                320
+              ],
+              [
+                2,
+                486
+              ]
+            ],
+            [
+              [
+                2,
+                486
+              ],
+              [
+                3,
+                829
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 1,
+          "anchor_reprojection_errors_pixels": [
+            0.4235583127505302,
+            0.38504955920607814
+          ],
+          "anchor_triangulation_angle_degrees": 13.284899519674548
+        },
+        {
+          "point_index": 132,
+          "error_pixels": 2.04152146871481,
+          "nodes": [
+            [
+              0,
+              403
+            ],
+            [
+              1,
+              520
+            ],
+            [
+              3,
+              778
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                403
+              ],
+              [
+                1,
+                520
+              ]
+            ],
+            [
+              [
+                0,
+                403
+              ],
+              [
+                3,
+                778
+              ]
+            ],
+            [
+              [
+                1,
+                520
+              ],
+              [
+                3,
+                778
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 2,
+          "anchor_reprojection_errors_pixels": [
+            0.8503243457825184,
+            0.7761919928053101
+          ],
+          "anchor_triangulation_angle_degrees": 13.98819982128596
+        },
+        {
+          "point_index": 213,
+          "error_pixels": 2.0332152779882673,
+          "nodes": [
+            [
+              0,
+              989
+            ],
+            [
+              1,
+              800
+            ],
+            [
+              2,
+              1244
+            ],
+            [
+              3,
+              1683
+            ]
+          ],
+          "edges": [
+            [
+              [
+                0,
+                989
+              ],
+              [
+                1,
+                800
+              ]
+            ],
+            [
+              [
+                0,
+                989
+              ],
+              [
+                2,
+                1244
+              ]
+            ],
+            [
+              [
+                0,
+                989
+              ],
+              [
+                3,
+                1683
+              ]
+            ],
+            [
+              [
+                1,
+                800
+              ],
+              [
+                2,
+                1244
+              ]
+            ],
+            [
+              [
+                1,
+                800
+              ],
+              [
+                3,
+                1683
+              ]
+            ],
+            [
+              [
+                2,
+                1244
+              ],
+              [
+                3,
+                1683
+              ]
+            ]
+          ],
+          "view3_incident_edge_count": 3,
+          "anchor_reprojection_errors_pixels": [
+            0.812752288371374,
+            0.7419973758984505
+          ],
+          "anchor_triangulation_angle_degrees": 13.949342256769677
+        }
+      ]
+    }
+  },
+  "mesh_topology": {
+    "row_count": 12,
+    "scope": "12 raw diagnostic meshes and 12 vertex-fan OBJ derivatives",
+    "boundary_edge_range": [
+      1104,
+      6422
+    ],
+    "rows": [
+      {
+        "scene": "cabinet",
+        "scenario": "baseline_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "034946b843722fa9caedbb824a894a45931339cf9475c7e8d65bc4e3bd802405",
+        "raw_topology": {
+          "vertex_count": 19242,
+          "face_count": 33790,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5014,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 112,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "8814a72db5a9f9fb7df2c2625d12a20b71f92bd5f2bfce95cc897d12308fa86b",
+        "fan_topology": {
+          "vertex_count": 19354,
+          "face_count": 33790,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5014,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "cabinet",
+        "scenario": "baseline_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "034946b843722fa9caedbb824a894a45931339cf9475c7e8d65bc4e3bd802405",
+        "raw_topology": {
+          "vertex_count": 19242,
+          "face_count": 33790,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5014,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 112,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "8814a72db5a9f9fb7df2c2625d12a20b71f92bd5f2bfce95cc897d12308fa86b",
+        "fan_topology": {
+          "vertex_count": 19354,
+          "face_count": 33790,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5014,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "cabinet",
+        "scenario": "native_metric_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "093d9b2ca0fbb4f98b8b9295930767424d1f09db8bd58829b5c53b14f6938177",
+        "raw_topology": {
+          "vertex_count": 21786,
+          "face_count": 37634,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 6422,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 179,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "9f316e986b0241fed7b7d90b7396bbbac8784bd8eaba71f9c5878c6a25890dd2",
+        "fan_topology": {
+          "vertex_count": 21965,
+          "face_count": 37634,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 6422,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "cabinet",
+        "scenario": "native_metric_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "093d9b2ca0fbb4f98b8b9295930767424d1f09db8bd58829b5c53b14f6938177",
+        "raw_topology": {
+          "vertex_count": 21786,
+          "face_count": 37634,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 6422,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 179,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "9f316e986b0241fed7b7d90b7396bbbac8784bd8eaba71f9c5878c6a25890dd2",
+        "fan_topology": {
+          "vertex_count": 21965,
+          "face_count": 37634,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 6422,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "structure_texture_far",
+        "scenario": "baseline_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "c1caedad654ad079230e472eecf2458f44c5306ea74912af23ff75af32e0c3c4",
+        "raw_topology": {
+          "vertex_count": 25788,
+          "face_count": 47312,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4408,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 36,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "9d46007f02f9a9dcfca3e92b8950b8a5ae5ff1e44f454d76167b287d39143362",
+        "fan_topology": {
+          "vertex_count": 25824,
+          "face_count": 47312,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4408,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "structure_texture_far",
+        "scenario": "baseline_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "518f66e43b6c1093c44145dfe4d99956f7a04d80da9a2664afd2ea3217d01bce",
+        "raw_topology": {
+          "vertex_count": 25936,
+          "face_count": 47434,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4634,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 40,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "eec5b5a9f971f1dafc6fed07538a786d63040a9f2803bfb28f874895fe36d8b6",
+        "fan_topology": {
+          "vertex_count": 25976,
+          "face_count": 47434,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4634,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "structure_texture_far",
+        "scenario": "native_metric_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "7aef3c88033fce2744d140f3d68bd1d29a47096c40aef00ebf24e719e95781a5",
+        "raw_topology": {
+          "vertex_count": 26859,
+          "face_count": 49558,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4274,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 47,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "9f7dc03ebb850fb85bca963427c86844b076e3024b41bf62f35afde243a9e792",
+        "fan_topology": {
+          "vertex_count": 26906,
+          "face_count": 49558,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 4274,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "structure_texture_far",
+        "scenario": "native_metric_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "ae696e8de935ccdbaa08e8d73dd5facf8e2def666b7044b1269326313988b740",
+        "raw_topology": {
+          "vertex_count": 34929,
+          "face_count": 63926,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5954,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 38,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "62193a822139a882be2f7c3c79ff4da3f5e6ff37201aa266cc3538edbdb07e2c",
+        "fan_topology": {
+          "vertex_count": 34967,
+          "face_count": 63926,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 5954,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "scenario": "baseline_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "9a66e2fec978f6e2a8664748c02cd79aa409b2d3c294464db1e5db9a84bfd3f4",
+        "raw_topology": {
+          "vertex_count": 27102,
+          "face_count": 53140,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 1104,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 3,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "7a07464a467fb1f119389864d37ae57f15e000cdb30bdb81f28f0ea140a48fed",
+        "fan_topology": {
+          "vertex_count": 27105,
+          "face_count": 53140,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 1104,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "scenario": "baseline_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "3c7a88f774c0b298d8c29f42b3fdeac12b80eb16a8d596e0a6abe6c3ce4bc145",
+        "raw_topology": {
+          "vertex_count": 55579,
+          "face_count": 108988,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 2826,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 9,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "9e24968761fefcaa064e177b79f9cf28baa45606b187e4dbc7927c29a81b4bac",
+        "fan_topology": {
+          "vertex_count": 55588,
+          "face_count": 108988,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 2826,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "scenario": "native_metric_hard_pair_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "7e3c4c95265c44fb5568d4cf4ebdeb401e89d4b948c7fb28f27b1a6f18232307",
+        "raw_topology": {
+          "vertex_count": 51008,
+          "face_count": 99474,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 2664,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 5,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "0b09e3e046fd74250a9a5013d2b69f08b6f0886ff2787737854bb1fed5dbedb2",
+        "fan_topology": {
+          "vertex_count": 51013,
+          "face_count": 99474,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 2664,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      },
+      {
+        "scene": "nostructure_texture_far",
+        "scenario": "native_metric_track_guarded_518_4v",
+        "raw_file": "model_raw.mesh.json",
+        "raw_sha256": "9832b9210801c0ad185edffc8b0ee60bff53b1e860710eab33a8ddeb014fb299",
+        "raw_topology": {
+          "vertex_count": 64354,
+          "face_count": 126088,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 3260,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 5,
+          "watertight": false
+        },
+        "fan_file": "model_vertex_fans.obj",
+        "fan_sha256": "45755a6db0fc3dddfd61be76c85aff0a5381a117fc76845688ef2bf209ef0686",
+        "fan_topology": {
+          "vertex_count": 64359,
+          "face_count": 126088,
+          "degenerate_face_count": 0,
+          "duplicate_face_count": 0,
+          "boundary_edge_count": 3260,
+          "non_manifold_edge_count": 0,
+          "inconsistent_winding_edge_count": 0,
+          "non_manifold_vertex_count": 0,
+          "watertight": false
+        },
+        "ordered_triangle_coordinates_exact": true
+      }
+    ]
+  },
+  "execution_integrity": {
+    "production_source_matches_frozen_record": true,
+    "protocol_matches_frozen_sha256": true,
+    "four_verifier_scripts_unchanged_since_frozen_snapshot": true,
+    "finding_driven_production_or_threshold_changes": false,
+    "finding_driven_verifier_tolerance_changes": false,
+    "negative_cases_and_fallbacks_retained": true
+  },
+  "interpretation_limits": [
+    "First-pair RGB-time poses/distances are reference-derived simulated external measurements, not independently measured deployment inputs.",
+    "Dense sensor depth/XYZ and later reference poses are evaluator-only. Their poses use depth timestamps; RGB prior timestamps remain distinct.",
+    "Validation landmarks are identity-disjoint from fitting landmarks but share RGB images, supplied anchor-pose uncertainty and scene biases. They are not unseen images or independent dense ground truth.",
+    "Graph matching and the fit/validation partition change together; sparse-pose-to-track-pose comparisons cannot isolate graph coverage alone.",
+    "SIFT may return distinct orientation descriptors at the same image position. Identity-disjoint tracks do not guarantee spatially independent support.",
+    "Shared OpenCV SIFT/matching/PnP replay is corroboration, not an independent detector or pose solver.",
+    "RGB acceptance admitted two dense degradations and rejected one dense-improving candidate. It is not a dense-accuracy guarantee.",
+    "No threshold, fit membership or candidate was revised after observing these outcomes.",
+    "Point metrics describe sampled visible surfaces. All raw/fan meshes remain open; triangle preservation does not establish mesh accuracy, closure or printability.",
+    "Three public scenes with unknown training overlap provide descriptive results, not population or training-disjoint guarantees.",
+    "Signed cross energies are algebraic interactions in square metres, not additive RMSEs or causal percentages.",
+    "Mixed numerical audit bounds remain labelled as mixed fields; do not describe them as a single metre-valued error."
+  ],
+  "known_archival_tool_limits": [
+    {
+      "script": "scripts/research/phase27/reassemble_artifact.py",
+      "option": "--self-test",
+      "limitation": "The optional self-test retains a repository-location assumption from its original scratch path; after archival relocation it does not find the packager.",
+      "standard_reassembly_entry_point_affected": false,
+      "actual_full_artifact_audit_affected": false,
+      "frozen_historical_bytes_preserved": true
+    }
+  ]
+}
