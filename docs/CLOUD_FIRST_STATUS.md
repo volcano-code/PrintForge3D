@@ -1,6 +1,31 @@
-# Cloud-first status — Phase 2.5
+# Cloud-first status — Phase 2.6
 
 ## Implemented in this milestone
+
+Phase 2.6 implements explicit calibrated pinhole geometry and RGB-supported
+metric refinement. The four-view study uses the same three captured scenes and
+two fixed sources: one-baseline-calibrated raw K output, and native metric pose
+output. Six stages retain learned points, predicted-K pinhole points, supplied-K
+pinhole points, hard first-pair poses, image-estimated later poses, and finally
+image-derived per-view depth scales. The source masks and confidence remain fixed.
+
+Only RGB images, original/processed calibration, the first two declared RGB-time
+poses and model predictions enter the production path. Original-image SIFT
+matches provide triangulated landmarks; bounded PnP estimates cameras 2/3. A
+fixed median-log-ratio operation calibrates depth when sparse support is adequate.
+Unavailable estimates keep source predictions with explicit audit reasons. These
+are reference-derived simulated pose inputs, not independent device measurements.
+
+The evaluator separates along-ray/transverse camera error and local-shape,
+rotation and translation contributions in the original camera-0 frame, including
+signed cross terms. This is evaluation-only attribution, not an oracle correction.
+All 30 previous expanded CI jobs remain unchanged, and one pinned OpenCV/NumPy CPU
+job adds 36 primary and 36 secondary comparisons plus 12 paired fusion outputs.
+Every source, constraint, derived batch and sparse observation is retained.
+See [GEOMETRIC_REFINEMENT_PROTOCOL.md](GEOMETRIC_REFINEMENT_PROTOCOL.md) and the exact
+PR/run for actual outcomes; no favorable quality result is required by CI.
+
+## Retained from Phase 2.5
 
 Phase 2.5 implements explicit one-baseline calibration and partial camera-pose
 conditioning. It investigates the measured raw metric underprediction with
@@ -187,8 +212,8 @@ geometric training/evaluation dataset.
 
 ## Next stage
 
-1. Use constraint results to distinguish scale, local geometry and camera-motion
-   errors; promote no correction without retaining scene and view regressions.
+1. Use the fixed geometry ladder and error attribution to identify residual
+   limitations, retaining every sparse-support failure and scene regression.
 2. Validate actual metric measurements and a documented scene split; establish
    reference-surface and full-object evidence where suitable truth exists.
 3. Compare fusion policies on identical observations and declared metric inputs,

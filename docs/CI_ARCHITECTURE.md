@@ -1,9 +1,10 @@
-# Cloud validation architecture — Phase 2.5
+# Cloud validation architecture — Phase 2.6
 
-GitHub Actions provides thirty jobs after matrix expansion: the thirteen
+GitHub Actions provides thirty-one jobs after matrix expansion: the thirteen
 original jobs, eight Phase 2.3 ablation cases and their summary, three captured
 scene jobs (four isolated conditions each) and a twelve-condition summary,
-three native pose-conditioning scene jobs and one metric-constraint summary.
+three native pose-conditioning scene jobs, one metric-constraint summary,
+and one CPU RGB-geometric refinement job.
 Source writes are completed in a
 cloud checkout; the user's GPU environment is reserved for later target-hardware
 validation. CI permissions are read-only, each job has a timeout, and newer runs
@@ -30,6 +31,7 @@ cancel obsolete runs for the same pull request.
 | Captured summary | Requires all twelve cases; source/runtime/data/bundle integrity checks, common-pixel 3D and observed-point metrics, per-scene and equal-scene macro reports |
 | Native metric scenes × 3 | Four isolated K2/K4 processes with first-pair RGB-time pose inputs and explicit metric/nonmetric flags; retained original pose-source bytes, input audits, predictions and meshes |
 | Metric summary | Requires twelve raw and twelve native reports from the same source/run; reconstructs source-bound constraints, baseline calibration, common-mask primary/secondary geometry, fixed measurement sensitivity and equal-scene macros |
+| Geometric refinement | Validates all 24 source conditions, then a four-view six-stage ladder on baseline/native metric sources; actual CPU SIFT, metric triangulation and PnP, hard camera constraints, sparse depth calibration, residual-energy attribution, all derived arrays and 12 paired fusion outputs |
 
 Core installation has no required third-party runtime libraries. Optional PyTorch
 and native tests can skip in a generic developer suite. Their dedicated jobs
