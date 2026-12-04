@@ -1,0 +1,56 @@
+name: Phase 2.6 artifact export
+
+on:
+  push:
+    branches: [research/phase2-6-artifact-export]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export-verified-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the completed source run and split its exact archive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/export_phase26_artifact.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase26-archive-part-000
+          path: |
+            parts/part-000.bin
+            parts/manifest.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase26-archive-part-001
+          path: |
+            parts/part-001.bin
+            parts/manifest.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase26-archive-part-002
+          path: |
+            parts/part-002.bin
+            parts/manifest.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase26-archive-part-003
+          path: |
+            parts/part-003.bin
+            parts/manifest.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
