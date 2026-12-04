@@ -857,3 +857,259 @@ jobs:
             artifacts/metric-summary/
             artifacts/metric-summary-tests.xml
           retention-days: 30
+
+
+  mapanything-external:
+    needs: mapanything-cpu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scene: [long_office_household, nostructure_notexture_far]
+    env:
+      XFORMERS_DISABLED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "180"
+      HF_HUB_ETAG_TIMEOUT: "30"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/map-anything
+          ref: 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+          path: artifacts/dependencies/map-anything
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/dinov2
+          ref: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+          path: artifacts/torch/hub/facebookresearch_dinov2_main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/printforge-hf/hub
+          key: mapanything-apache-fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: phase28-input-${{ matrix.scene }}-c1f3dee8cac6775a0551e66510dd045fffbcee1c
+          run-id: 47328385498
+          github-token: ${{ github.token }}
+          path: artifacts/external-prepared/${{ matrix.scene }}
+      - name: Install pinned CPU source runtime
+        run: |
+          python -m pip install torch==2.9.1+cpu torchvision==0.24.1+cpu torchaudio==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,public-data]" -e artifacts/dependencies/map-anything -c requirements/mapanything-cpu.txt
+          python -m pip freeze > artifacts/external-environment.txt
+          python -m pip check
+      - name: Verify committed input manifest and install selected original bytes
+        env:
+          EXTERNAL_SCENE: ${{ matrix.scene }}
+        run: |
+          python - <<'PYCODE'
+          import os
+          from pathlib import Path
+          from printforge.datasets.tum_external import install_external_prepared_selection, prepare_external_fixture
+          scene = os.environ['EXTERNAL_SCENE']
+          prepared = Path('artifacts/external-prepared') / scene
+          cache = Path('artifacts/public-rgbd-cache')
+          if (prepared / 'manifest.json').is_file():
+              install_external_prepared_selection(prepared, cache, scene)
+          else:
+              prepare_external_fixture(cache, scene, download=True)
+          PYCODE
+          pytest -v tests/unit/test_tum_external.py tests/unit/test_model_external.py --junitxml=artifacts/external-tests.xml
+      - name: Run both fixed external source families in isolated processes
+        env:
+          EXTERNAL_SCENE: ${{ matrix.scene }}
+          EXTERNAL_HF_CACHE: ${{ runner.temp }}/printforge-hf
+        run: |
+          result=0
+          for family in known_k pose_metric; do
+            timeout 600 printforge mapanything-external --scene "$EXTERNAL_SCENE" --family "$family" \
+              --output "artifacts/external-cases/$EXTERNAL_SCENE/${family}_518_4v" \
+              --cache artifacts/public-rgbd-cache \
+              --source-dir artifacts/dependencies/map-anything --torch-home artifacts/torch \
+              --hf-home "$EXTERNAL_HF_CACHE" || result=1
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-cases-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            artifacts/external-cases/
+            artifacts/external-environment.txt
+            artifacts/external-tests.xml
+          retention-days: 30
+
+  spatial-validation:
+    needs: [mapanything-captured, mapanything-metric, mapanything-external]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      actions: read
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned CPU image geometry runtime
+        run: |
+          python -m pip install -e ".[dev]" numpy==2.2.6 Pillow==12.2.0 opencv-python-headless==4.10.0.84
+          python -m pip check
+          mkdir -p artifacts
+          python -m pip freeze > artifacts/spatial-environment.txt
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-cabinet-v1
+          key: tum-cabinet-v1-2689527652c3443b373c2c016125210baba32192566cce76a1d5f04f7c0ba1d4
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-structure-texture-far-v1
+          key: tum-structure-texture-far-v1-3f58c707f54c93b68fecd77293630e96a76d7b0f2703eb8ad9cff45ba4bbb81a
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/tum-nostructure-texture-far-v1
+          key: tum-nostructure-texture-far-v1-e4a921052d342fd52fac74509bb75f65149acbda3d31b25f36402041625fdba9
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: phase28-input-long_office_household-c1f3dee8cac6775a0551e66510dd045fffbcee1c
+          run-id: 47328385498
+          github-token: ${{ github.token }}
+          path: artifacts/external-prepared/long_office_household
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: phase28-input-nostructure_notexture_far-c1f3dee8cac6775a0551e66510dd045fffbcee1c
+          run-id: 47328385498
+          github-token: ${{ github.token }}
+          path: artifacts/external-prepared/nostructure_notexture_far
+      - name: Verify both committed external selections
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          from printforge.datasets.tum_external import EXTERNAL_SCENE_IDS, install_external_prepared_selection, prepare_external_fixture
+          for scene in EXTERNAL_SCENE_IDS:
+              prepared = Path('artifacts/external-prepared') / scene
+              cache = Path('artifacts/public-rgbd-cache')
+              if (prepared / 'manifest.json').is_file():
+                  install_external_prepared_selection(prepared, cache, scene)
+              else:
+                  prepare_external_fixture(cache, scene, download=True)
+          PYCODE
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: captured-cases-*
+          path: artifacts/spatial-input/raw
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: metric-cases-*
+          path: artifacts/spatial-input/native
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: external-cases-*
+          path: artifacts/spatial-input/external
+      - name: Verify spatial policy and complete separated evaluation groups
+        run: |
+          python -c "import cv2, numpy; assert cv2.__version__ == '4.10.0'; assert numpy.__version__ == '2.2.6'"
+          pytest -v tests/unit/test_spatial_acceptance.py tests/unit/test_track_reliability.py \
+            tests/unit/test_spatial_protocol.py tests/unit/test_spatial_summary.py \
+            tests/unit/test_tum_external.py tests/unit/test_model_external.py \
+            tests/unit/test_geometric_comparison.py tests/unit/test_artifact_transport.py \
+            --junitxml=artifacts/spatial-tests.xml
+      - name: Evaluate all five fixed scenes and retain every outcome
+        run: >-
+          printforge mapanything-spatial-summary --inputs artifacts/spatial-input
+          --cache artifacts/public-rgbd-cache --output artifacts/spatial-summary
+      - name: Package exact evidence into bounded transport parts
+        run: >-
+          python scripts/package_research_artifacts.py --source artifacts/spatial-summary
+          --output artifacts/spatial-transport
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spatial-review-${{ github.sha }}
+          path: |
+            artifacts/spatial-summary/report.json
+            artifacts/spatial-summary/comparison.csv
+            artifacts/spatial-summary/comparison.md
+            artifacts/spatial-transport/manifest.json
+            artifacts/spatial-environment.txt
+            artifacts/spatial-tests.xml
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-000/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-000-${{ github.sha }}
+          path: artifacts/spatial-transport/part-000/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-001/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-001-${{ github.sha }}
+          path: artifacts/spatial-transport/part-001/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-002/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-002-${{ github.sha }}
+          path: artifacts/spatial-transport/part-002/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-003/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-003-${{ github.sha }}
+          path: artifacts/spatial-transport/part-003/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-004/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-004-${{ github.sha }}
+          path: artifacts/spatial-transport/part-004/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-005/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-005-${{ github.sha }}
+          path: artifacts/spatial-transport/part-005/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-006/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-006-${{ github.sha }}
+          path: artifacts/spatial-transport/part-006/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('artifacts/spatial-transport/part-007/data.bin') != '' }}
+        with:
+          name: spatial-evidence-part-007-${{ github.sha }}
+          path: artifacts/spatial-transport/part-007/
+          compression-level: 0
+          retention-days: 30

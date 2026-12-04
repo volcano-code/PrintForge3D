@@ -255,6 +255,10 @@ def _study(experiment):
         from printforge.evaluation.track_protocol import track_protocol
 
         return track_protocol()
+    if experiment == "spatial":
+        from printforge.evaluation.spatial_protocol import spatial_protocol
+
+        return spatial_protocol()
     raise ValueError("unknown fixed geometry experiment")
 
 

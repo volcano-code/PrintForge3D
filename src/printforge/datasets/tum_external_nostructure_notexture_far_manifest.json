@@ -1,0 +1,136 @@
+{
+  "protocol_version": "tum-external-nostructure-notexture-far-fixture-v1",
+  "dataset": "TUM RGB-D benchmark",
+  "sequence": "freiburg3_nostructure_notexture_far",
+  "scene_id": "nostructure_notexture_far",
+  "source_kind": "captured_rgbd",
+  "sensor": "Asus Xtion",
+  "license": "CC-BY-4.0",
+  "license_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset#license",
+  "dataset_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download#freiburg3_nostructure_notexture_far",
+  "format_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+  "attribution": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, and D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems. IROS, 2012.",
+  "archive": {
+    "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_nostructure_notexture_far.tgz",
+    "root": "rgbd_dataset_freiburg3_nostructure_notexture_far",
+    "size_bytes": 194031752,
+    "sha256": "223fa14e7c8ed4dc2ee7f4992ef28cdea317b3ebb4e7e25d8b84e51ac0f8f608",
+    "md5": "5a3d45c30e3dbea002489025039a6a62"
+  },
+  "selection_policy": "Targets are zero-based RGB metadata rows 60,120,180,240. Select the first row at or after each target within five rows with nearest depth within 0.02 seconds and a depth-time pose bracket at most 0.05 seconds. No extrapolation. The selected first pair must also have RGB-time pose brackets and nonzero baseline; failure is retained, never replaced with different frames. Only metadata text is decoded before manifest freeze.",
+  "selection_targets": [
+    60,
+    120,
+    180,
+    240
+  ],
+  "selection_max_forward_rows": 5,
+  "selection_rejections": [],
+  "frames": [
+    {
+      "target_rgb_index": 60,
+      "rgb_index": 60,
+      "rgb_timestamp": "1341840841.198348",
+      "rgb_path": "rgb/1341840841.198348.png",
+      "depth_timestamp": "1341840841.198891",
+      "depth_path": "depth/1341840841.198891.png",
+      "absolute_rgb_depth_delta_seconds": 0.0005428791046142578
+    },
+    {
+      "target_rgb_index": 120,
+      "rgb_index": 120,
+      "rgb_timestamp": "1341840843.210589",
+      "rgb_path": "rgb/1341840843.210589.png",
+      "depth_timestamp": "1341840843.211134",
+      "depth_path": "depth/1341840843.211134.png",
+      "absolute_rgb_depth_delta_seconds": 0.0005450248718261719
+    },
+    {
+      "target_rgb_index": 180,
+      "rgb_index": 180,
+      "rgb_timestamp": "1341840845.254440",
+      "rgb_path": "rgb/1341840845.254440.png",
+      "depth_timestamp": "1341840845.254455",
+      "depth_path": "depth/1341840845.254455.png",
+      "absolute_rgb_depth_delta_seconds": 1.5020370483398438e-05
+    },
+    {
+      "target_rgb_index": 240,
+      "rgb_index": 240,
+      "rgb_timestamp": "1341840847.266747",
+      "rgb_path": "rgb/1341840847.266747.png",
+      "depth_timestamp": "1341840847.266767",
+      "depth_path": "depth/1341840847.266767.png",
+      "absolute_rgb_depth_delta_seconds": 2.002716064453125e-05
+    }
+  ],
+  "members": {
+    "depth.txt": {
+      "size_bytes": 21211,
+      "sha256": "f2779995320ff6e3e116448b8577781eab4b7881962ae8a0da38b15cc6f137ce"
+    },
+    "depth/1341840841.198891.png": {
+      "size_bytes": 100305,
+      "sha256": "e49e93f126edbec61049ba83a591022d7f9076d0b7b77c3168904c020baab444"
+    },
+    "depth/1341840843.211134.png": {
+      "size_bytes": 96368,
+      "sha256": "882f0370566fdc24303c48bf981f0c483040043d1448725f16ee629f4a9e73ee"
+    },
+    "depth/1341840845.254455.png": {
+      "size_bytes": 96807,
+      "sha256": "96dfb87847ed42a7429919640321e949f19edf1f9a946fc54d39699de3f29323"
+    },
+    "depth/1341840847.266767.png": {
+      "size_bytes": 96750,
+      "sha256": "82f3b3c339538c81fd4cda43e2dd92e78067bed4413071c464a5b6c54c46209b"
+    },
+    "groundtruth.txt": {
+      "size_bytes": 108092,
+      "sha256": "b033c1a8475dbdb874f0c7ede424326f540a69099fdb2050f279245895c0f3df"
+    },
+    "rgb.txt": {
+      "size_bytes": 20955,
+      "sha256": "595d195ab371b345c1b74c3161c352b72033fa28789c93316ee5d7a8ca31e3fc"
+    },
+    "rgb/1341840841.198348.png": {
+      "size_bytes": 352614,
+      "sha256": "175ca9acdcab7a4a87c00647fd2a8aa18981119cc29921a14c1eb9d626a552b3"
+    },
+    "rgb/1341840843.210589.png": {
+      "size_bytes": 348480,
+      "sha256": "6a7c03ebd3740c5e591f1810f158c53f66103a987c80796a98b4934f28588a36"
+    },
+    "rgb/1341840845.254440.png": {
+      "size_bytes": 356825,
+      "sha256": "52f274937f97c2228baea931d26e58820497c966450c1e5a2c6953638f8e49da"
+    },
+    "rgb/1341840847.266747.png": {
+      "size_bytes": 359531,
+      "sha256": "30079816be62bcc8a24b6b50405f2d419f45852dcf317d12b163da3d1f927c90"
+    }
+  },
+  "camera": {
+    "width": 640,
+    "height": 480,
+    "fx": 535.4,
+    "fy": 539.2,
+    "cx": 320.1,
+    "cy": 247.6,
+    "distortion": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "convention": "OpenCV +X right +Y down +Z forward; Freiburg3 already undistorted; depth registered to RGB"
+  },
+  "depth_divisor_per_meter": 5000.0,
+  "pose_convention": "groundtruth.txt is camera-to-world optical-center pose in motion-capture world; translations in meters, quaternions xyzw",
+  "pose_association": "linear translation + shortest-path quaternion SLERP at depth timestamp; no extrapolation; enclosing pose interval <=0.05 seconds",
+  "max_rgb_depth_delta_seconds": 0.02,
+  "max_pose_bracket_seconds": 0.05,
+  "selection_spec_sha256": "b5d6a54837420f05d65274dedba7ebee334c191156281245b4fd7559b947a02c",
+  "training_overlap": "unknown; new evaluation captures are not certified training-heldout"
+}
