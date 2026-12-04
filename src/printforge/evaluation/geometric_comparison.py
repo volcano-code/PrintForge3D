@@ -248,8 +248,22 @@ def _pool_residuals(reports):
     return result
 
 
-def _scenario_specs():
-    return {spec["scenario_id"]: spec for spec in geometric_scenarios()}
+def _study(experiment):
+    if experiment == "geometric":
+        return geometric_protocol()
+    if experiment == "track":
+        from printforge.evaluation.track_protocol import track_protocol
+
+        return track_protocol()
+    raise ValueError("unknown fixed geometry experiment")
+
+
+def _scenario_specs(experiment="geometric"):
+    if experiment == "geometric":
+        scenarios = geometric_scenarios()
+    else:
+        scenarios = _study(experiment)["scenarios"]
+    return {spec["scenario_id"]: spec for spec in scenarios}
 
 
 def _prediction_valid(view):
@@ -261,13 +275,13 @@ def _prediction_valid(view):
             & (view["prediction_points"][:, 2] > 0))
 
 
-def _validate_stage_domains(indexed):
+def _validate_stage_domains(indexed, *, stages=STAGES):
     """A refinement cannot improve a score by deleting an observation."""
     import numpy as np
 
     for family in FAMILIES:
         control = indexed[f"{family}_learned_518_4v"]
-        for stage in STAGES:
+        for stage in stages:
             treatment = indexed[f"{family}_{stage}_518_4v"]
             for ref, pred in zip(control, treatment, strict=True):
                 if not np.array_equal(ref["ids"], pred["ids"]):
@@ -306,7 +320,8 @@ def _annotate(result, spec, *, depth_changed, points_changed, poses_changed):
     baseline = spec["family"] == "baseline"
     scale = "one supplied RGB-time camera baseline length" if baseline else "none"
     pose_scale = scale
-    if spec["stage"] == "sparse_depth" and depth_changed:
+    depth_configured = spec.get("depth_calibration_configured", spec["stage"] == "sparse_depth")
+    if depth_configured and depth_changed:
         scale = ((scale + "; " if baseline else "")
                  + "per-view RGB-triangulated landmark depth scale")
 
@@ -333,7 +348,9 @@ def _annotate(result, spec, *, depth_changed, points_changed, poses_changed):
     result["relative_pose"]["scale_alignment"] = pose_scale
     result["relative_pose"]["rgb_track_depth_scale_applied_to_poses"] = False
     result["relative_pose"]["declared_pose_replacement_stage"] = (
-        spec["stage"] if spec["stage"] in {"hard_pair", "sparse_pose", "sparse_depth"} else None
+        spec["stage"] if spec.get("pose_replacement",
+                                    spec["stage"] in {"hard_pair", "sparse_pose", "sparse_depth"})
+        else None
     )
     result["observed_surface"]["scale_alignment"] = scale
     result["observed_surface_sampling"]["prediction"]["scale_alignment"] = scale
@@ -347,15 +364,17 @@ def _annotate(result, spec, *, depth_changed, points_changed, poses_changed):
         "changed_from_family_learned": {
             "depth": depth_changed, "camera_points": points_changed, "poses": poses_changed,
         },
-        "rgb_track_depth_calibration_configured": spec["stage"] == "sparse_depth",
+        "rgb_track_depth_calibration_configured": depth_configured,
         "application_and_fallback_details": "retained per-view production refinement audits",
         "depth_or_point_reference_fit": False, "reference_pose_fit": False,
         "metric_scale_verified": False,
     }
 
 
-def exact_geometric_comparison(scenario_views, *, secondary=False, original_width=640):
-    """Compare all twelve frozen four-view stages on identical observations."""
+def exact_geometric_comparison(
+    scenario_views, *, secondary=False, original_width=640, experiment="geometric",
+):
+    """Compare a complete named, frozen four-view study on identical observations."""
     import numpy as np
 
     from printforge.evaluation.captured_geometry import (
@@ -363,13 +382,14 @@ def exact_geometric_comparison(scenario_views, *, secondary=False, original_widt
         paired_point_diagnostics,
     )
 
-    specs = _scenario_specs()
+    protocol = _study(experiment)
+    specs = _scenario_specs(experiment)
     if set(scenario_views) != set(specs):
         raise ValueError("complete fixed geometric scenario inventory is required")
     if any(len(scenario_views[name]) != spec["view_count"] for name, spec in specs.items()):
         raise ValueError("geometric scenario view count differs from its fixed four-view source")
     indexed = {name: [_indexed_view(view) for view in scenario_views[name]] for name in specs}
-    _validate_stage_domains(indexed)
+    _validate_stage_domains(indexed, stages=tuple(protocol["stages"]))
     names, frames = list(specs), (2, 3) if secondary else (0, 1)
     reference_origin = indexed[names[0]][0]["reference_pose"]
     if any(not np.array_equal(indexed[name][0]["reference_pose"], reference_origin)
@@ -519,7 +539,7 @@ def exact_geometric_comparison(scenario_views, *, secondary=False, original_widt
         "evaluated_rgb_frames_are_model_inputs": True,
         "frame_domains": domains, "cases": results,
         "contrasts": _contrasts({name: scalar_geometric_metrics(value)
-                                 for name, value in results.items()}),
+                                 for name, value in results.items()}, experiment=experiment),
         "sampling_alignment": "same original sensor pixel IDs; no reference interpolation",
         "pose_alignment": "own original camera zero; no reference-fitted rotation or translation",
         "mask_policy": "source-common mask frozen before all refinement stages",
@@ -560,7 +580,19 @@ def scalar_geometric_metrics(result):
     return values
 
 
-def _contrasts(values):
+def _contrasts(values, *, experiment="geometric"):
+    if experiment != "geometric":
+        pairs = [(p["kind"], p["control"], p["treatment"])
+                 for p in _study(experiment)["contrasts"]]
+    else:
+        pairs = _default_contrast_pairs()
+    return [{"contrast_kind": kind, "control": control, "treatment": treatment,
+             "treatment_minus_control": {
+                 key: values[treatment][key] - values[control][key] for key in values[control]
+             }} for kind, control, treatment in pairs]
+
+
+def _default_contrast_pairs():
     pairs = []
     for family in FAMILIES:
         for control, treatment in zip(STAGES[:-1], STAGES[1:], strict=True):
@@ -569,15 +601,12 @@ def _contrasts(values):
     for stage in STAGES:
         pairs.append(("source_family", f"baseline_{stage}_518_4v",
                       f"native_metric_{stage}_518_4v"))
-    return [{"contrast_kind": kind, "control": control, "treatment": treatment,
-             "treatment_minus_control": {
-                 key: values[treatment][key] - values[control][key] for key in values[control]
-             }} for kind, control, treatment in pairs]
+    return pairs
 
 
-def aggregate_geometric_scenes(scenes, *, secondary=False):
+def aggregate_geometric_scenes(scenes, *, secondary=False, experiment="geometric"):
     """Preserve every stage and failure, weighting each fixed scene equally."""
-    specs = _scenario_specs()
+    specs = _scenario_specs(experiment)
     if set(scenes) != set(SCENE_IDS):
         raise ValueError("geometric macro aggregation requires all three fixed scenes")
     if any(set(value["cases"]) != set(specs) for value in scenes.values()):
@@ -603,6 +632,6 @@ def aggregate_geometric_scenes(scenes, *, secondary=False):
         "residual_energy_aggregation": "mean scene MSE/cross energies; not squared macro RMSE",
         "scene_weights": {scene: 1 / 3 for scene in SCENE_IDS}, "scene_count": 3,
         "evaluated_frame_indices": frames, "macro_cases": means, "scene_ranges": ranges,
-        "macro_contrasts": _contrasts(means),
+        "macro_contrasts": _contrasts(means, experiment=experiment),
         "uncertainty": "three descriptive public scenes; training overlap unknown",
     }

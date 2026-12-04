@@ -102,6 +102,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [captured-scene geometry protocol](docs/CAPTURED_GEOMETRY_PROTOCOL.md),
 [metric constraints and pose-input protocol](docs/METRIC_CONSTRAINT_PROTOCOL.md),
 [RGB geometric refinement protocol](docs/GEOMETRIC_REFINEMENT_PROTOCOL.md),
+[cross-view tracks and heldout RGB validation](docs/TRACK_VALIDATION_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -122,6 +123,21 @@ supplied poses; later poses are estimated from image correspondences. Sparse
 support failures retain the source prediction and record an explicit reason.
 The production APIs are in `reconstruction/sparse_geometry.py` and
 `foundation_models/geometry_refinement.py`; they do not accept sensor references.
+
+### Cross-view tracks and heldout RGB validation
+
+```bash
+printforge mapanything-track-summary \
+  --inputs artifacts/track-input \
+  --cache artifacts/public-rgbd-cache \
+  --output artifacts/track-summary
+```
+
+The fixed Phase 2.7 study builds all-six-pair RGB tracks, fits proposals on a
+stable landmark partition, and checks joint pose/depth corrections on separate
+RGB landmarks. It retains all proposals, rejected views and old controls; RGB
+validation does not guarantee dense geometry improvement. See the
+[complete frozen protocol](docs/TRACK_VALIDATION_PROTOCOL.md).
 
 ## Research principles
 
