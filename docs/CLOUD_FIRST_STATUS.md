@@ -1,6 +1,32 @@
-# Cloud-first status — Phase 2.3
+# Cloud-first status — Phase 2.4
 
 ## Implemented in this milestone
+
+Phase 2.4 freezes the recommended 518 mapping and evaluates all four RGB/known-K
+and two/four-view configurations on three fixed captured TUM scenes. Exact raw
+pixel traces align the first two anchor frames. Reference XYZ uses original
+sensor rays; predicted XYZ remains the actual learned pointmap. Paired camera
+3D, relative pose and sampled observed-point correspondence complement raw depth.
+A sensor-only reference denominator exposes missing predictions. Per-scene and
+equal-scene macro reports retain all four contrasts and every regression.
+
+Two new byte-pinned static scenes preserve the original cabinet fixture. The
+selection uses metadata before inference: one requested row exceeds the existing
+20 ms synchronization limit and advances by one under a fixed bounded rule. No
+sensor depth or reference pose enters the model. Training overlap is unknown;
+observed-point recall does not establish full-object completeness or printability.
+
+Three scene jobs share setup across four isolated model processes each. Together
+with a strict twelve-case summary and all 22 prior jobs, the workflow expands to
+26 jobs. Source/run/runtime, manifests, input identities and NPZ checksums are
+validated before comparisons. Missing or stale evidence fails closed. Actual
+outcomes belong to the exact PR/run rather than this protocol description. See
+[CAPTURED_GEOMETRY_PROTOCOL.md](CAPTURED_GEOMETRY_PROTOCOL.md) and
+[PUBLIC_RGBD_SCENES.md](PUBLIC_RGBD_SCENES.md). User-local hardware remains the
+last fallback; the current protocol uses standard cloud CPU execution.
+
+
+## Retained from Phase 2.3
 
 Phase 2.3 diagnoses the large real-model depth errors observed in Phase 2.2.
 It adds optional known-intrinsics conditioning without supplying reference

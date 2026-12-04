@@ -426,3 +426,120 @@ jobs:
             artifacts/ablation-summary/
             artifacts/ablation-summary-tests.xml
           retention-days: 30
+
+  mapanything-captured:
+    needs: mapanything-cpu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - scene: cabinet
+            cache: tum-cabinet-v1
+            archive: 2689527652c3443b373c2c016125210baba32192566cce76a1d5f04f7c0ba1d4
+          - scene: structure_texture_far
+            cache: tum-structure-texture-far-v1
+            archive: 3f58c707f54c93b68fecd77293630e96a76d7b0f2703eb8ad9cff45ba4bbb81a
+          - scene: nostructure_texture_far
+            cache: tum-nostructure-texture-far-v1
+            archive: e4a921052d342fd52fac74509bb75f65149acbda3d31b25f36402041625fdba9
+    env:
+      XFORMERS_DISABLED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "180"
+      HF_HUB_ETAG_TIMEOUT: "30"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/map-anything
+          ref: 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+          path: artifacts/dependencies/map-anything
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/dinov2
+          ref: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+          path: artifacts/torch/hub/facebookresearch_dinov2_main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/public-rgbd-cache/${{ matrix.cache }}
+          key: ${{ matrix.cache }}-${{ matrix.archive }}
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/printforge-hf/hub
+          key: mapanything-apache-fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201
+      - name: Install shared pinned CPU runtime for four isolated processes
+        run: |
+          python -m pip install torch==2.9.1+cpu torchvision==0.24.1+cpu torchaudio==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,public-data]" -e artifacts/dependencies/map-anything -c requirements/mapanything-cpu.txt
+          python -m pip freeze > artifacts/captured-environment.txt
+          python -m pip check
+      - name: Verify captured geometry, metadata and actual upstream preprocessing
+        run: |
+          python -c "import torch; from mapanything.utils.image import load_images, preprocess_inputs"
+          pytest -v tests/integration/test_ablation_preprocessing.py tests/unit/test_captured_geometry.py tests/unit/test_tum_scenes.py tests/unit/test_captured_protocol.py tests/unit/test_model_captured.py --junitxml=artifacts/captured-tests.xml
+      - name: Run all four fixed conditions and retain every failure
+        env:
+          CAPTURED_SCENE: ${{ matrix.scene }}
+          CAPTURED_HF_CACHE: ${{ runner.temp }}/printforge-hf
+        run: |
+          result=0
+          for case_id in rgb_518_2v rgb_518_4v known_k_518_2v known_k_518_4v; do
+            timeout 600 printforge mapanything-captured --scene "$CAPTURED_SCENE" --case "$case_id" \
+              --output "artifacts/captured-cases/$CAPTURED_SCENE/$case_id" \
+              --cache artifacts/public-rgbd-cache \
+              --source-dir artifacts/dependencies/map-anything --torch-home artifacts/torch \
+              --hf-home "$CAPTURED_HF_CACHE" || result=1
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captured-cases-${{ matrix.scene }}-${{ github.sha }}
+          path: |
+            artifacts/captured-cases/
+            artifacts/captured-environment.txt
+            artifacts/captured-tests.xml
+          retention-days: 30
+
+  captured-summary:
+    needs: mapanything-captured
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]" numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: captured-cases-*
+          path: artifacts/captured-input
+      - name: Verify full protocol and summary integrity boundaries
+        run: >-
+          pytest -v tests/unit/test_captured_summary.py tests/unit/test_captured_protocol.py
+          --junitxml=artifacts/captured-summary-tests.xml
+      - name: Require all twelve cases and produce per-scene and macro comparisons
+        run: >-
+          printforge mapanything-captured-summary --inputs artifacts/captured-input
+          --output artifacts/captured-summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captured-summary-${{ github.sha }}
+          path: |
+            artifacts/captured-summary/
+            artifacts/captured-summary-tests.xml
+          retention-days: 30

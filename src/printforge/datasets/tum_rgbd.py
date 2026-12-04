@@ -215,12 +215,21 @@ def prepare_tum_fixture(cache_dir: Path, *, download: bool = True) -> PublicRGBD
     A damaged existing cache fails closed instead of accepting changed data.
     ``download=False`` allows fully offline replay from either cache form.
     """
+    return _prepare_manifest_fixture(
+        cache_dir, tum_manifest(), _CACHE_SUBDIRECTORY, download=download,
+    )
+
+
+def _prepare_manifest_fixture(
+    cache_dir: Path, manifest: Mapping[str, Any], cache_subdirectory: str,
+    *, download: bool,
+) -> PublicRGBDFixture:
+    """Shared verified ingestion for shipped, fixed-selection manifests."""
     if not isinstance(download, bool):
         raise ValueError("download must be boolean")
-    manifest = tum_manifest()
     cache = Path(cache_dir)
     cache.mkdir(parents=True, exist_ok=True)
-    root = cache / _CACHE_SUBDIRECTORY
+    root = cache / cache_subdirectory
     if root.exists():
         if root.is_symlink() or not root.is_dir():
             raise ValueError("fixture cache root must be a regular directory")
@@ -354,6 +363,13 @@ def load_tum_batch(
                    for i in indices)):
         raise ValueError("frame_indices must be a nonempty unique selection from 0,1,2,3")
     fixture = prepare_tum_fixture(cache_dir, download=download)
+    return _load_fixture_batch(fixture, indices=indices, stride=stride)
+
+
+def _load_fixture_batch(
+    fixture: PublicRGBDFixture, *, indices: Sequence[int], stride: int,
+) -> ReconstructionBatch:
+    """Decode a verified fixture using the historical sensor/camera convention."""
     manifest = fixture.manifest
     try:
         from PIL import Image
