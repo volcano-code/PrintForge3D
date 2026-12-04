@@ -124,12 +124,28 @@ def build_parser() -> argparse.ArgumentParser:
     geometric.add_argument("--inputs", type=Path, required=True)
     geometric.add_argument("--output", type=Path, required=True)
     geometric.add_argument("--cache", type=Path, required=True)
+    tracks = sub.add_parser(
+        "mapanything-track-summary",
+        help="evaluate fixed cross-view tracks and heldout RGB correction acceptance",
+    )
+    tracks.add_argument("--inputs", type=Path, required=True)
+    tracks.add_argument("--output", type=Path, required=True)
+    tracks.add_argument("--cache", type=Path, required=True)
     return parser
 
 
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command == "mapanything-track-summary":
+        from printforge.evaluation.track_summary import summarize_tracks
+
+        try:
+            report = summarize_tracks(args.inputs, args.output, args.cache)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
     if args.command == "mapanything-geometric-summary":
         from printforge.evaluation.geometric_summary import summarize_geometric
 
