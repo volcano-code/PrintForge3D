@@ -121,9 +121,9 @@ def _validate_prediction_identity(report):
 
 def _load_prediction_batch(report_path, report):
     """Read prediction arrays alone after the source/bundle gate has passed."""
+    _validate_prediction_identity(report)
     import numpy as np
 
-    _validate_prediction_identity(report)
     result = []
     with np.load(report_path.parent / "predictions.npz", allow_pickle=False) as arrays:
         for i, view in enumerate(report["output_views"]):
