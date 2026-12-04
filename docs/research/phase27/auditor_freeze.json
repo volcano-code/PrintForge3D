@@ -1,0 +1,44 @@
+{
+  "source_commit": "dfa3a705c2245ee8fb7c6617d3592abe3465b557",
+  "source_tree": "e99d8a317bd6ec7b3542edc4a895486e8afad150",
+  "parent_commit": "68814bcfd7dd9e951da153e20bf6a43c26d983f6",
+  "protocol_sha256": "1b0e0e3f934c0c4ccf415626ac3d7df2fee6b5dc66f1257dba25551b59cc45aa",
+  "python_package_sha256": "76ee37c57c4774acc31a5451529ca293566b9e23e63e8adbc7ef0f53d4f16bdb",
+  "pr": 12,
+  "development_unit_passed": 1147,
+  "focused_passed": 103,
+  "minimal_passed": 761,
+  "minimal_skipped": 135,
+  "run_id": 47318325263,
+  "run_number": 72,
+  "checkout_commit": "616b39eba97dbbee52f64ff619ddf23cb3014d25",
+  "scripts": [
+    {
+      "file": "scripts/research/phase27/reassemble_artifact.py",
+      "size_bytes": 20071,
+      "sha256": "226a49d44ac71a29faaf17244563499d85131f300292e4e73c52e9f62df233a9"
+    },
+    {
+      "file": "scripts/research/phase27/verify_track_artifact.py",
+      "size_bytes": 65607,
+      "sha256": "6dd71c8f0d9e0f613a5e6e1fb052070c90acae8c53a2bc679963584ef5270cd3"
+    },
+    {
+      "file": "scripts/research/phase27/verify_track_meshes.py",
+      "size_bytes": 8649,
+      "sha256": "cf25ce1ab20592048449eed4bcb128459c729abb65b6308dffc7fdccd4d4327b"
+    },
+    {
+      "file": "scripts/research/phase27/verify_track_metrics.py",
+      "size_bytes": 61151,
+      "sha256": "d4c17b74246180540a6c440aabc2853ddf0505d6e810594e5a938eb5998a0ad1"
+    },
+    {
+      "file": "scripts/research/phase27/verify_track_replay.py",
+      "size_bytes": 23620,
+      "sha256": "42e436360b346521035527aff6e2fa118d94a4de7edf19e37496c28f8a727783"
+    }
+  ],
+  "actual_scene_artifacts_read": false,
+  "purpose": "Archive independent verifier code before actual scene artifact inspection; not a new experiment"
+}
