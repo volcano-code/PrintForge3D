@@ -103,6 +103,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [metric constraints and pose-input protocol](docs/METRIC_CONSTRAINT_PROTOCOL.md),
 [RGB geometric refinement protocol](docs/GEOMETRIC_REFINEMENT_PROTOCOL.md),
 [cross-view tracks and heldout RGB validation](docs/TRACK_VALIDATION_PROTOCOL.md),
+[spatial evidence and external-scene validation](docs/SPATIAL_VALIDATION_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 
@@ -138,6 +139,30 @@ stable landmark partition, and checks joint pose/depth corrections on separate
 RGB landmarks. It retains all proposals, rejected views and old controls; RGB
 validation does not guarantee dense geometry improvement. See the
 [complete frozen protocol](docs/TRACK_VALIDATION_PROTOCOL.md).
+
+### Spatial evidence and external-scene validation
+
+```bash
+printforge mapanything-spatial-summary \
+  --inputs artifacts/spatial-input \
+  --cache artifacts/public-rgbd-cache \
+  --output artifacts/spatial-summary
+```
+
+Phase 2.8 applies a fixed 4×4 spatial-support gate to the unchanged Phase 2.7
+candidate and acceptance rule. A new accepted correction must also pass the
+previous rule, so this experiment cannot recover previously rejected proposals
+or increase pose coverage. It measures harmful acceptances, lost useful
+corrections and spatial coverage separately.
+
+The two external TUM scenes, `long_office_household` and
+`nostructure_notexture_far`, have metadata-only input manifests committed before
+inference. Their results are reported separately from the three regression
+scenes. The command validates all 28 same-run source conditions and evaluates
+five stages, both model-input families and both frame scopes. Graph cycle and
+bridge statistics are diagnostics only. See the
+[frozen spatial protocol](docs/SPATIAL_VALIDATION_PROTOCOL.md) for input pins,
+acceptance conditions, evaluation inventory and remaining limitations.
 
 ## Research principles
 

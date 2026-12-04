@@ -131,12 +131,51 @@ def build_parser() -> argparse.ArgumentParser:
     tracks.add_argument("--inputs", type=Path, required=True)
     tracks.add_argument("--output", type=Path, required=True)
     tracks.add_argument("--cache", type=Path, required=True)
+    spatial = sub.add_parser(
+        "mapanything-spatial-summary",
+        help="compare unchanged candidates under spatial RGB validation on five fixed scenes",
+    )
+    for name in ("inputs", "output", "cache"):
+        spatial.add_argument(f"--{name}", type=Path, required=True)
+    from printforge.evaluation.spatial_protocol import EXTERNAL_SCENES
+
+    external = sub.add_parser(
+        "mapanything-external", help="run a pinned external-scene source condition on CPU",
+    )
+    external.add_argument("--scene", choices=EXTERNAL_SCENES, required=True)
+    external.add_argument("--family", choices=("known_k", "pose_metric"), required=True)
+    for name in ("output", "cache", "source-dir", "torch-home", "hf-home"):
+        external.add_argument(f"--{name}", type=Path, required=True)
     return parser
 
 
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command == "mapanything-spatial-summary":
+        from printforge.evaluation.spatial_summary import summarize_spatial
+
+        try:
+            report = summarize_spatial(args.inputs, args.output, args.cache)
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print((args.output / "comparison.md").read_text(encoding="utf-8"))
+        return 0 if report["passed"] else 1
+    if args.command == "mapanything-external":
+        from printforge.evaluation.model_external import run_external_case
+
+        try:
+            report = run_external_case(
+                args.output, args.cache, scene_id=args.scene, family=args.family,
+                source_dir=args.source_dir, torch_home=args.torch_home, hf_home=args.hf_home,
+            )
+        except (ValueError, OSError, RuntimeError) as exc:
+            parser.exit(2, f"printforge: error: {exc}\n")
+        print(json.dumps({key: report.get(key) for key in (
+            "protocol_version", "scene_id", "case", "status", "passed", "gates",
+            "inference_seconds", "process_peak_rss_bytes",
+        )}, indent=2, allow_nan=False))
+        return 0 if report["passed"] else 1
     if args.command == "mapanything-track-summary":
         from printforge.evaluation.track_summary import summarize_tracks
 

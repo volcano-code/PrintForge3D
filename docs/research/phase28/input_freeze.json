@@ -1,0 +1,198 @@
+{
+  "schema_version": "printforge-phase28-input-freeze-record-v1",
+  "source_commit": "c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+  "run_id": 47328385498,
+  "records": {
+    "nostructure_notexture_far": {
+      "preparation": {
+        "protocol_version": "printforge-phase28-external-input-freeze-v1",
+        "status": "prepared",
+        "passed": true,
+        "scene_id": "nostructure_notexture_far",
+        "selection_spec": {
+          "protocol_version": "printforge-phase28-external-input-freeze-v1",
+          "scene_id": "nostructure_notexture_far",
+          "sequence": "freiburg3_nostructure_notexture_far",
+          "archive_root": "rgbd_dataset_freiburg3_nostructure_notexture_far",
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_nostructure_notexture_far.tgz",
+          "selection_targets": [
+            60,
+            120,
+            180,
+            240
+          ],
+          "selection_max_forward_rows": 5,
+          "max_rgb_depth_delta_seconds": 0.02,
+          "max_pose_bracket_seconds": 0.05,
+          "selection_reason": "Predeclared everyday structured/textured office capture and low-texture planar capture, selected by official sequence descriptions before image inspection.",
+          "limits": {
+            "archive_bytes": 2147483648,
+            "expanded_bytes": 4294967296,
+            "member_bytes": 2000000,
+            "members": 40000,
+            "download_budget_seconds": 600
+          }
+        },
+        "provenance": {
+          "source_commit": "c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+          "checkout_commit": "c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+          "working_tree_dirty": false,
+          "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47328385498",
+          "python_package_sha256": "7f199881b18f5b63747b52f2aa71a0bc2f31dc5cf4eee98ebbbc80d9a90a0e45",
+          "environment": {
+            "python": "3.12.16",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          }
+        },
+        "transport": {
+          "size_bytes": 194031752,
+          "sha256": "223fa14e7c8ed4dc2ee7f4992ef28cdea317b3ebb4e7e25d8b84e51ac0f8f608",
+          "md5": "5a3d45c30e3dbea002489025039a6a62",
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_nostructure_notexture_far.tgz",
+          "final_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_nostructure_notexture_far.tgz",
+          "response_headers": {
+            "Content-Length": "194031752",
+            "Last-Modified": "Tue, 07 Aug 2012 18:59:16 GMT",
+            "ETag": "\"b90b088-4c6b197416900\""
+          },
+          "attempts": 1,
+          "tls_verification_enabled": true,
+          "upstream_published_checksum_verified": false,
+          "checksum_kind": "computed content identity after official HTTPS transport"
+        },
+        "archive_scan": {
+          "archive_member_count": 940,
+          "archive_expanded_bytes": 215763827,
+          "ordered_headers_sha256": "0bc0d2a2615a000384b3ae472e36d3e42875d064b37ee5d0b51bd3e9322857ef",
+          "all_archive_headers_validated": true
+        },
+        "manifest": {
+          "file": "manifest.json",
+          "size_bytes": 5527,
+          "sha256": "d29d5cef160a8334b4ceb42d1399959289501ed6c7561a40052edaaf988df2c7",
+          "canonical_sha256": "e5571060aba1ab32a10880ce0e4ed1d24d2972910667f961d8c0d6aa79210761"
+        },
+        "selected_member_count": 11,
+        "selected_frame_count": 4,
+        "decoded_text_members": [
+          "depth.txt",
+          "groundtruth.txt",
+          "rgb.txt"
+        ],
+        "rgb_decoding_executed": false,
+        "depth_decoding_executed": false,
+        "feature_matching_executed": false,
+        "model_inference_executed": false,
+        "algorithm_evaluation_executed": false,
+        "archive_bytes_rehashed_after_selection": true,
+        "required_next_step": "Commit this manifest before any new-scene image algorithm or model inference.",
+        "elapsed_seconds": 14.581880769000009
+      },
+      "download": {
+        "passed": true,
+        "artifact_id": 15838530767,
+        "artifact_name": "phase28-input-nostructure_notexture_far-c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+        "size_bytes": 1659463,
+        "sha256": "200ba61862d3f19019471080d4bb6e8ffd6e24e7baacc16f3050ed4fed9025fa",
+        "expanded_bytes": 1966879,
+        "members": 13
+      }
+    },
+    "long_office_household": {
+      "preparation": {
+        "protocol_version": "printforge-phase28-external-input-freeze-v1",
+        "status": "prepared",
+        "passed": true,
+        "scene_id": "long_office_household",
+        "selection_spec": {
+          "protocol_version": "printforge-phase28-external-input-freeze-v1",
+          "scene_id": "long_office_household",
+          "sequence": "freiburg3_long_office_household",
+          "archive_root": "rgbd_dataset_freiburg3_long_office_household",
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz",
+          "selection_targets": [
+            60,
+            120,
+            180,
+            240
+          ],
+          "selection_max_forward_rows": 5,
+          "max_rgb_depth_delta_seconds": 0.02,
+          "max_pose_bracket_seconds": 0.05,
+          "selection_reason": "Predeclared everyday structured/textured office capture and low-texture planar capture, selected by official sequence descriptions before image inspection.",
+          "limits": {
+            "archive_bytes": 2147483648,
+            "expanded_bytes": 4294967296,
+            "member_bytes": 2000000,
+            "members": 40000,
+            "download_budget_seconds": 600
+          }
+        },
+        "provenance": {
+          "source_commit": "c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+          "checkout_commit": "c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+          "working_tree_dirty": false,
+          "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47328385498",
+          "python_package_sha256": "7f199881b18f5b63747b52f2aa71a0bc2f31dc5cf4eee98ebbbc80d9a90a0e45",
+          "environment": {
+            "python": "3.12.16",
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+          }
+        },
+        "transport": {
+          "size_bytes": 1483556251,
+          "sha256": "c7cd8e1afb87c80e5744a356214819b110fa09b4744fa4ba0cc2382f9ba59e9c",
+          "md5": "51edd991351a0aa0a1995b544afe6f2a",
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz",
+          "final_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz",
+          "response_headers": {
+            "Content-Length": "1483556251",
+            "Last-Modified": "Tue, 07 Aug 2012 18:51:42 GMT",
+            "ETag": "\"586d459b-4c6b17c31eb80\""
+          },
+          "attempts": 1,
+          "tls_verification_enabled": true,
+          "upstream_published_checksum_verified": false,
+          "checksum_kind": "computed content identity after official HTTPS transport"
+        },
+        "archive_scan": {
+          "archive_member_count": 5101,
+          "archive_expanded_bytes": 1574146525,
+          "ordered_headers_sha256": "72263101e054863331c8a0ca9307d5f8ba742dcb0d97e971276638e6502ece85",
+          "all_archive_headers_validated": true
+        },
+        "manifest": {
+          "file": "manifest.json",
+          "size_bytes": 5509,
+          "sha256": "dcc566768189e04d0c5bff0dfebf81c5587548518c1a29a21eb971fb3aecf874",
+          "canonical_sha256": "ce715aa3ffb0b251c99117ebb4f1cdf26f11093c2ef1a6d81d9dc393aac6c2d0"
+        },
+        "selected_member_count": 11,
+        "selected_frame_count": 4,
+        "decoded_text_members": [
+          "depth.txt",
+          "groundtruth.txt",
+          "rgb.txt"
+        ],
+        "rgb_decoding_executed": false,
+        "depth_decoding_executed": false,
+        "feature_matching_executed": false,
+        "model_inference_executed": false,
+        "algorithm_evaluation_executed": false,
+        "archive_bytes_rehashed_after_selection": true,
+        "required_next_step": "Commit this manifest before any new-scene image algorithm or model inference.",
+        "elapsed_seconds": 81.16355180400001
+      },
+      "download": {
+        "passed": true,
+        "artifact_id": 15837598955,
+        "artifact_name": "phase28-input-long_office_household-c1f3dee8cac6775a0551e66510dd045fffbcee1c",
+        "size_bytes": 2565123,
+        "sha256": "259de5755836f3a12be7d9ecd76b9b5a2ff153a5bcf748288e67e2554d912a39",
+        "expanded_bytes": 3320703,
+        "members": 13
+      }
+    }
+  },
+  "selection_before_image_algorithm_evaluation": true
+}

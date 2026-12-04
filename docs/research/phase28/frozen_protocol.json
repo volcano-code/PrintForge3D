@@ -1,0 +1,839 @@
+{
+  "sha256": "ea8034ee6bc45946602e6ffcae2f741dcc8969dee0b82cd9e5bcc96d6725c2d8",
+  "protocol": {
+    "protocol_version": "mapanything-spatial-validation-v1",
+    "track_protocol_sha256": "1b0e0e3f934c0c4ccf415626ac3d7df2fee6b5dc66f1257dba25551b59cc45aa",
+    "scenes": [
+      "cabinet",
+      "structure_texture_far",
+      "nostructure_texture_far",
+      "long_office_household",
+      "nostructure_notexture_far"
+    ],
+    "scene_groups": {
+      "regression": [
+        "cabinet",
+        "structure_texture_far",
+        "nostructure_texture_far"
+      ],
+      "external": [
+        "long_office_household",
+        "nostructure_notexture_far"
+      ]
+    },
+    "primary_group": "external",
+    "regression_results_are_not_external_validation": true,
+    "external_dataset_manifests": {
+      "long_office_household": {
+        "protocol_version": "tum-external-long-office-household-fixture-v1",
+        "dataset": "TUM RGB-D benchmark",
+        "sequence": "freiburg3_long_office_household",
+        "scene_id": "long_office_household",
+        "source_kind": "captured_rgbd",
+        "sensor": "Asus Xtion",
+        "license": "CC-BY-4.0",
+        "license_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset#license",
+        "dataset_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download#freiburg3_long_office_household",
+        "format_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+        "attribution": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, and D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems. IROS, 2012.",
+        "archive": {
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz",
+          "root": "rgbd_dataset_freiburg3_long_office_household",
+          "size_bytes": 1483556251,
+          "sha256": "c7cd8e1afb87c80e5744a356214819b110fa09b4744fa4ba0cc2382f9ba59e9c",
+          "md5": "51edd991351a0aa0a1995b544afe6f2a"
+        },
+        "selection_policy": "Targets are zero-based RGB metadata rows 60,120,180,240. Select the first row at or after each target within five rows with nearest depth within 0.02 seconds and a depth-time pose bracket at most 0.05 seconds. No extrapolation. The selected first pair must also have RGB-time pose brackets and nonzero baseline; failure is retained, never replaced with different frames. Only metadata text is decoded before manifest freeze.",
+        "selection_targets": [
+          60,
+          120,
+          180,
+          240
+        ],
+        "selection_max_forward_rows": 5,
+        "selection_rejections": [],
+        "frames": [
+          {
+            "target_rgb_index": 60,
+            "rgb_index": 60,
+            "rgb_timestamp": "1341847982.730674",
+            "rgb_path": "rgb/1341847982.730674.png",
+            "depth_timestamp": "1341847982.731415",
+            "depth_path": "depth/1341847982.731415.png",
+            "absolute_rgb_depth_delta_seconds": 0.0007410049438476562
+          },
+          {
+            "target_rgb_index": 120,
+            "rgb_index": 120,
+            "rgb_timestamp": "1341847984.743352",
+            "rgb_path": "rgb/1341847984.743352.png",
+            "depth_timestamp": "1341847984.743366",
+            "depth_path": "depth/1341847984.743366.png",
+            "absolute_rgb_depth_delta_seconds": 1.4066696166992188e-05
+          },
+          {
+            "target_rgb_index": 180,
+            "rgb_index": 180,
+            "rgb_timestamp": "1341847986.762616",
+            "rgb_path": "rgb/1341847986.762616.png",
+            "depth_timestamp": "1341847986.762633",
+            "depth_path": "depth/1341847986.762633.png",
+            "absolute_rgb_depth_delta_seconds": 1.71661376953125e-05
+          },
+          {
+            "target_rgb_index": 240,
+            "rgb_index": 240,
+            "rgb_timestamp": "1341847988.769740",
+            "rgb_path": "rgb/1341847988.769740.png",
+            "depth_timestamp": "1341847988.769758",
+            "depth_path": "depth/1341847988.769758.png",
+            "absolute_rgb_depth_delta_seconds": 1.7881393432617188e-05
+          }
+        ],
+        "members": {
+          "depth.txt": {
+            "size_bytes": 115507,
+            "sha256": "7b45466238e892b8affac93f9201a75d6a679d6291f146a187fff2f3bb7e7b98"
+          },
+          "depth/1341847982.731415.png": {
+            "size_bytes": 123399,
+            "sha256": "3beed40f451bc29c33c7956b48acefdbfa2798aa888103f95ff33c9ec49571ed"
+          },
+          "depth/1341847984.743366.png": {
+            "size_bytes": 124735,
+            "sha256": "b39b6485b5c788d30af9ad5ceb246f38469514c4ee9e0b8a5645c8eb0ef3db05"
+          },
+          "depth/1341847986.762633.png": {
+            "size_bytes": 133822,
+            "sha256": "e27496b2f60da0280222229b180d61c02ce73acfe970698b34d8ab454c5b7323"
+          },
+          "depth/1341847988.769758.png": {
+            "size_bytes": 149835,
+            "sha256": "4700ed050696236564039322c81bf8ae82f634002d19ecdf470d5a52b1dec75d"
+          },
+          "groundtruth.txt": {
+            "size_bytes": 592911,
+            "sha256": "e255d5d9c5bab915132c7ac5ec4e23f9f1efe98f765b0c9b26ac74e40b02533f"
+          },
+          "rgb.txt": {
+            "size_bytes": 113835,
+            "sha256": "9bc53b49d65090bf7fe519123a7c1d0561c53672576d781a81b63088765c15dd"
+          },
+          "rgb/1341847982.730674.png": {
+            "size_bytes": 471180,
+            "sha256": "7503ce561dc0ed56f6729987d6ea0b20d0dbbaaab4bf94a0c5da0af8acfad6b8"
+          },
+          "rgb/1341847984.743352.png": {
+            "size_bytes": 466190,
+            "sha256": "a55c645df3d230382c221d4d369d6fcd4a584e4c2de121fefd4f3f95de3b25ea"
+          },
+          "rgb/1341847986.762616.png": {
+            "size_bytes": 505305,
+            "sha256": "b90f0e5e645c314b1cb1990a061bb92022fdc9af6552de434ce4cf1db40a6eee"
+          },
+          "rgb/1341847988.769740.png": {
+            "size_bytes": 515085,
+            "sha256": "f35067b7544f444e24905bc193c5eed61327bea5992c9e014c0189a3f6520727"
+          }
+        },
+        "camera": {
+          "width": 640,
+          "height": 480,
+          "fx": 535.4,
+          "fy": 539.2,
+          "cx": 320.1,
+          "cy": 247.6,
+          "distortion": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "convention": "OpenCV +X right +Y down +Z forward; Freiburg3 already undistorted; depth registered to RGB"
+        },
+        "depth_divisor_per_meter": 5000.0,
+        "pose_convention": "groundtruth.txt is camera-to-world optical-center pose in motion-capture world; translations in meters, quaternions xyzw",
+        "pose_association": "linear translation + shortest-path quaternion SLERP at depth timestamp; no extrapolation; enclosing pose interval <=0.05 seconds",
+        "max_rgb_depth_delta_seconds": 0.02,
+        "max_pose_bracket_seconds": 0.05,
+        "selection_spec_sha256": "8a8de06322ecb89823a842dbea58634f30a690a75f74b3ef2af797b627168209",
+        "training_overlap": "unknown; new evaluation captures are not certified training-heldout"
+      },
+      "nostructure_notexture_far": {
+        "protocol_version": "tum-external-nostructure-notexture-far-fixture-v1",
+        "dataset": "TUM RGB-D benchmark",
+        "sequence": "freiburg3_nostructure_notexture_far",
+        "scene_id": "nostructure_notexture_far",
+        "source_kind": "captured_rgbd",
+        "sensor": "Asus Xtion",
+        "license": "CC-BY-4.0",
+        "license_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset#license",
+        "dataset_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download#freiburg3_nostructure_notexture_far",
+        "format_url": "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats",
+        "attribution": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, and D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems. IROS, 2012.",
+        "archive": {
+          "url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_nostructure_notexture_far.tgz",
+          "root": "rgbd_dataset_freiburg3_nostructure_notexture_far",
+          "size_bytes": 194031752,
+          "sha256": "223fa14e7c8ed4dc2ee7f4992ef28cdea317b3ebb4e7e25d8b84e51ac0f8f608",
+          "md5": "5a3d45c30e3dbea002489025039a6a62"
+        },
+        "selection_policy": "Targets are zero-based RGB metadata rows 60,120,180,240. Select the first row at or after each target within five rows with nearest depth within 0.02 seconds and a depth-time pose bracket at most 0.05 seconds. No extrapolation. The selected first pair must also have RGB-time pose brackets and nonzero baseline; failure is retained, never replaced with different frames. Only metadata text is decoded before manifest freeze.",
+        "selection_targets": [
+          60,
+          120,
+          180,
+          240
+        ],
+        "selection_max_forward_rows": 5,
+        "selection_rejections": [],
+        "frames": [
+          {
+            "target_rgb_index": 60,
+            "rgb_index": 60,
+            "rgb_timestamp": "1341840841.198348",
+            "rgb_path": "rgb/1341840841.198348.png",
+            "depth_timestamp": "1341840841.198891",
+            "depth_path": "depth/1341840841.198891.png",
+            "absolute_rgb_depth_delta_seconds": 0.0005428791046142578
+          },
+          {
+            "target_rgb_index": 120,
+            "rgb_index": 120,
+            "rgb_timestamp": "1341840843.210589",
+            "rgb_path": "rgb/1341840843.210589.png",
+            "depth_timestamp": "1341840843.211134",
+            "depth_path": "depth/1341840843.211134.png",
+            "absolute_rgb_depth_delta_seconds": 0.0005450248718261719
+          },
+          {
+            "target_rgb_index": 180,
+            "rgb_index": 180,
+            "rgb_timestamp": "1341840845.254440",
+            "rgb_path": "rgb/1341840845.254440.png",
+            "depth_timestamp": "1341840845.254455",
+            "depth_path": "depth/1341840845.254455.png",
+            "absolute_rgb_depth_delta_seconds": 1.5020370483398438e-05
+          },
+          {
+            "target_rgb_index": 240,
+            "rgb_index": 240,
+            "rgb_timestamp": "1341840847.266747",
+            "rgb_path": "rgb/1341840847.266747.png",
+            "depth_timestamp": "1341840847.266767",
+            "depth_path": "depth/1341840847.266767.png",
+            "absolute_rgb_depth_delta_seconds": 2.002716064453125e-05
+          }
+        ],
+        "members": {
+          "depth.txt": {
+            "size_bytes": 21211,
+            "sha256": "f2779995320ff6e3e116448b8577781eab4b7881962ae8a0da38b15cc6f137ce"
+          },
+          "depth/1341840841.198891.png": {
+            "size_bytes": 100305,
+            "sha256": "e49e93f126edbec61049ba83a591022d7f9076d0b7b77c3168904c020baab444"
+          },
+          "depth/1341840843.211134.png": {
+            "size_bytes": 96368,
+            "sha256": "882f0370566fdc24303c48bf981f0c483040043d1448725f16ee629f4a9e73ee"
+          },
+          "depth/1341840845.254455.png": {
+            "size_bytes": 96807,
+            "sha256": "96dfb87847ed42a7429919640321e949f19edf1f9a946fc54d39699de3f29323"
+          },
+          "depth/1341840847.266767.png": {
+            "size_bytes": 96750,
+            "sha256": "82f3b3c339538c81fd4cda43e2dd92e78067bed4413071c464a5b6c54c46209b"
+          },
+          "groundtruth.txt": {
+            "size_bytes": 108092,
+            "sha256": "b033c1a8475dbdb874f0c7ede424326f540a69099fdb2050f279245895c0f3df"
+          },
+          "rgb.txt": {
+            "size_bytes": 20955,
+            "sha256": "595d195ab371b345c1b74c3161c352b72033fa28789c93316ee5d7a8ca31e3fc"
+          },
+          "rgb/1341840841.198348.png": {
+            "size_bytes": 352614,
+            "sha256": "175ca9acdcab7a4a87c00647fd2a8aa18981119cc29921a14c1eb9d626a552b3"
+          },
+          "rgb/1341840843.210589.png": {
+            "size_bytes": 348480,
+            "sha256": "6a7c03ebd3740c5e591f1810f158c53f66103a987c80796a98b4934f28588a36"
+          },
+          "rgb/1341840845.254440.png": {
+            "size_bytes": 356825,
+            "sha256": "52f274937f97c2228baea931d26e58820497c966450c1e5a2c6953638f8e49da"
+          },
+          "rgb/1341840847.266747.png": {
+            "size_bytes": 359531,
+            "sha256": "30079816be62bcc8a24b6b50405f2d419f45852dcf317d12b163da3d1f927c90"
+          }
+        },
+        "camera": {
+          "width": 640,
+          "height": 480,
+          "fx": 535.4,
+          "fy": 539.2,
+          "cx": 320.1,
+          "cy": 247.6,
+          "distortion": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "convention": "OpenCV +X right +Y down +Z forward; Freiburg3 already undistorted; depth registered to RGB"
+        },
+        "depth_divisor_per_meter": 5000.0,
+        "pose_convention": "groundtruth.txt is camera-to-world optical-center pose in motion-capture world; translations in meters, quaternions xyzw",
+        "pose_association": "linear translation + shortest-path quaternion SLERP at depth timestamp; no extrapolation; enclosing pose interval <=0.05 seconds",
+        "max_rgb_depth_delta_seconds": 0.02,
+        "max_pose_bracket_seconds": 0.05,
+        "selection_spec_sha256": "b5d6a54837420f05d65274dedba7ebee334c191156281245b4fd7559b947a02c",
+        "training_overlap": "unknown; new evaluation captures are not certified training-heldout"
+      }
+    },
+    "external_source_protocol_sha256": "715b5e8df55eee1d2c125c002d86be30f4bb7fc3358fc09bf8e0d5233b289f21",
+    "families": [
+      "baseline",
+      "native_metric"
+    ],
+    "stages": [
+      "learned",
+      "hard_pair",
+      "track_depth_candidate",
+      "track_guarded",
+      "track_spatial_guarded"
+    ],
+    "scenarios": [
+      {
+        "scenario_id": "baseline_learned_518_4v",
+        "family": "baseline",
+        "stage": "learned",
+        "view_count": 4,
+        "source_case_id": "known_k_518_4v",
+        "pose_input_frame_indices": [],
+        "baseline_calibration_frame_indices": [
+          0,
+          1
+        ],
+        "reference_derived_input": true,
+        "pose_replacement": false,
+        "depth_calibration_configured": false
+      },
+      {
+        "scenario_id": "baseline_hard_pair_518_4v",
+        "family": "baseline",
+        "stage": "hard_pair",
+        "view_count": 4,
+        "source_case_id": "known_k_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [
+          0,
+          1
+        ],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": false
+      },
+      {
+        "scenario_id": "baseline_track_depth_candidate_518_4v",
+        "family": "baseline",
+        "stage": "track_depth_candidate",
+        "view_count": 4,
+        "source_case_id": "known_k_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [
+          0,
+          1
+        ],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      },
+      {
+        "scenario_id": "baseline_track_guarded_518_4v",
+        "family": "baseline",
+        "stage": "track_guarded",
+        "view_count": 4,
+        "source_case_id": "known_k_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [
+          0,
+          1
+        ],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      },
+      {
+        "scenario_id": "baseline_track_spatial_guarded_518_4v",
+        "family": "baseline",
+        "stage": "track_spatial_guarded",
+        "view_count": 4,
+        "source_case_id": "known_k_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [
+          0,
+          1
+        ],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      },
+      {
+        "scenario_id": "native_metric_learned_518_4v",
+        "family": "native_metric",
+        "stage": "learned",
+        "view_count": 4,
+        "source_case_id": "pose_metric_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [],
+        "reference_derived_input": true,
+        "pose_replacement": false,
+        "depth_calibration_configured": false
+      },
+      {
+        "scenario_id": "native_metric_hard_pair_518_4v",
+        "family": "native_metric",
+        "stage": "hard_pair",
+        "view_count": 4,
+        "source_case_id": "pose_metric_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": false
+      },
+      {
+        "scenario_id": "native_metric_track_depth_candidate_518_4v",
+        "family": "native_metric",
+        "stage": "track_depth_candidate",
+        "view_count": 4,
+        "source_case_id": "pose_metric_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      },
+      {
+        "scenario_id": "native_metric_track_guarded_518_4v",
+        "family": "native_metric",
+        "stage": "track_guarded",
+        "view_count": 4,
+        "source_case_id": "pose_metric_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      },
+      {
+        "scenario_id": "native_metric_track_spatial_guarded_518_4v",
+        "family": "native_metric",
+        "stage": "track_spatial_guarded",
+        "view_count": 4,
+        "source_case_id": "pose_metric_518_4v",
+        "pose_input_frame_indices": [
+          0,
+          1
+        ],
+        "baseline_calibration_frame_indices": [],
+        "reference_derived_input": true,
+        "pose_replacement": true,
+        "depth_calibration_configured": true
+      }
+    ],
+    "contrasts": [
+      {
+        "kind": "supplied_geometry",
+        "control": "baseline_learned_518_4v",
+        "treatment": "baseline_hard_pair_518_4v"
+      },
+      {
+        "kind": "unchanged_track_proposal",
+        "control": "baseline_hard_pair_518_4v",
+        "treatment": "baseline_track_depth_candidate_518_4v"
+      },
+      {
+        "kind": "prior_rgb_policy",
+        "control": "baseline_track_depth_candidate_518_4v",
+        "treatment": "baseline_track_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_rgb_policy",
+        "control": "baseline_track_depth_candidate_518_4v",
+        "treatment": "baseline_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_policy_only",
+        "control": "baseline_track_guarded_518_4v",
+        "treatment": "baseline_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_guarded_vs_source",
+        "control": "baseline_hard_pair_518_4v",
+        "treatment": "baseline_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "supplied_geometry",
+        "control": "native_metric_learned_518_4v",
+        "treatment": "native_metric_hard_pair_518_4v"
+      },
+      {
+        "kind": "unchanged_track_proposal",
+        "control": "native_metric_hard_pair_518_4v",
+        "treatment": "native_metric_track_depth_candidate_518_4v"
+      },
+      {
+        "kind": "prior_rgb_policy",
+        "control": "native_metric_track_depth_candidate_518_4v",
+        "treatment": "native_metric_track_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_rgb_policy",
+        "control": "native_metric_track_depth_candidate_518_4v",
+        "treatment": "native_metric_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_policy_only",
+        "control": "native_metric_track_guarded_518_4v",
+        "treatment": "native_metric_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "spatial_guarded_vs_source",
+        "control": "native_metric_hard_pair_518_4v",
+        "treatment": "native_metric_track_spatial_guarded_518_4v"
+      },
+      {
+        "kind": "source_family",
+        "control": "baseline_learned_518_4v",
+        "treatment": "native_metric_learned_518_4v"
+      },
+      {
+        "kind": "source_family",
+        "control": "baseline_hard_pair_518_4v",
+        "treatment": "native_metric_hard_pair_518_4v"
+      },
+      {
+        "kind": "source_family",
+        "control": "baseline_track_depth_candidate_518_4v",
+        "treatment": "native_metric_track_depth_candidate_518_4v"
+      },
+      {
+        "kind": "source_family",
+        "control": "baseline_track_guarded_518_4v",
+        "treatment": "native_metric_track_guarded_518_4v"
+      },
+      {
+        "kind": "source_family",
+        "control": "baseline_track_spatial_guarded_518_4v",
+        "treatment": "native_metric_track_spatial_guarded_518_4v"
+      }
+    ],
+    "view_count": 4,
+    "source_condition_count": 28,
+    "selected_source_condition_count": 10,
+    "primary_comparison_count": 50,
+    "secondary_comparison_count": 50,
+    "external_comparison_count": 40,
+    "regression_comparison_count": 60,
+    "device": "cpu",
+    "new_model_inference": false,
+    "runtime_versions": {
+      "numpy": "2.2.6",
+      "opencv-python-headless": "4.10.0.84",
+      "Pillow": "12.2.0"
+    },
+    "input_constraint": {
+      "measurement_source": "tum_mocap_rgb_time_simulated_measurement",
+      "source_kind": "reference-derived simulated external measurement",
+      "physical_deployment_validation": false,
+      "pose_frames": [
+        0,
+        1
+      ],
+      "timestamp_kind": "rgb",
+      "sensor_reference_pose_timestamp_kind": "depth",
+      "reference_depth_or_xyz_inputs": false,
+      "additional_view_reference_pose_inputs": false
+    },
+    "track_geometry": {
+      "image_domain": "original RGB images and original undistorted K",
+      "feature_method": "SIFT",
+      "maximum_features": 4000,
+      "sift_octave_layers": 3,
+      "sift_contrast_threshold": 0.04,
+      "sift_edge_threshold": 10.0,
+      "sift_sigma": 1.6,
+      "sift_enable_precise_upscale": true,
+      "matching": "reciprocal brute-force L2 two-neighbour ratio",
+      "ratio_threshold": 0.75,
+      "epipolar_max_error_pixels": 2.0,
+      "minimum_triangulation_angle_degrees": 1.0,
+      "maximum_reprojection_error_pixels": 2.0,
+      "triangulation": "linear DLT; positive depth in both anchor cameras",
+      "world_frame": "supplied camera 0",
+      "pose_method": "EPNP RANSAC then inlier LM refinement",
+      "random_seed": 270071,
+      "ransac_iterations": 1000,
+      "ransac_confidence": 0.999,
+      "minimum_pose_inliers": 12,
+      "refinement_max_iterations": 30,
+      "refinement_epsilon": 1e-08,
+      "opencv_threads": 1,
+      "pose_failure": "explicit unavailable proposal; all observations retained",
+      "feature_inputs_shared_between_families": true,
+      "graph_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "graph_nodes": "(view_index, canonical SIFT keypoint_index)",
+      "graph_edges": "all full-image reciprocal descriptor matches; no pose filtering",
+      "graph_components": "undirected connected components; reject any repeated view",
+      "anchor_tracks": "consistent components containing views 0 and 1; direct or transitive",
+      "landmark_order": "lexicographic anchor keypoint pair after fixed geometric gates",
+      "triangulation_inputs": "only original anchor pixels, K and supplied camera-0/1 poses",
+      "partition": {
+        "schema": "printforge-track-split-v1",
+        "payload": [
+          "schema",
+          "anchor_image_ids",
+          "anchor_image_sha256",
+          "anchor_keypoint_indices"
+        ],
+        "encoding": "UTF-8 canonical JSON; sort_keys=True; separators=(',', ':')",
+        "rule": "int(SHA256(payload).hexdigest()[:8], 16) % 3 == 0 is validation",
+        "rebalancing": false,
+        "assignment_before_pose_or_depth_fitting": true
+      },
+      "pose_fit_partition": "fit landmarks only; validation landmarks never enter RANSAC/LM",
+      "returned_observations": "all descriptor tracks; no pose-residual filtering",
+      "validation_role": "RGB internal acceptance only; not independent dense ground truth"
+    },
+    "prior_acceptance": {
+      "method": "rgb-track-heldout-joint-correction-v1",
+      "minimum_fit_support": 12,
+      "minimum_validation_support": 6,
+      "minimum_axis_span_fraction": 0.1,
+      "depth_estimator": "exp(median(log(triangulated_camera_z / sampled_predicted_camera_z)))",
+      "depth_fit_domain": "all fit observations after source footprint and positive candidate camera-Z checks",
+      "depth_sampling": "bilinear source depth; all four corners finite, positive and valid",
+      "validation_sampling": "source depth and masks only, before candidate geometry",
+      "world_residual": "L2 of model depth/K/pose world point minus anchor-RGB landmark",
+      "required_mean_world_residual_ratio": 0.9,
+      "required_median_world_residual_ratio": 0.9,
+      "minimum_absolute_world_improvement_m": 1e-06,
+      "world_p90_must_not_increase": true,
+      "percentile_method": "linear",
+      "maximum_validation_reprojection_p90_pixels": 2.0,
+      "reprojection": "anchor-RGB landmark projected by pose against observed RGB pixel",
+      "all_validation_landmarks_must_have_positive_candidate_camera_z": true,
+      "reprojection_not_worse_when_all_source_projections_positive": true,
+      "validation_pose_domain": "all heldout observations, including unavailable depth footprints",
+      "validation_candidate_filtering": false,
+      "validation_refit": false,
+      "acceptance_unit": "joint pose and depth factor per view versus hard-pair source",
+      "insufficient_fit_or_validation": "retain exact source view with explicit reason",
+      "source_and_candidate_world_origin": "supplied camera 0",
+      "source_anchor_pose_tolerance": 1e-12,
+      "partition_binding": "anchor identities, image hashes, keypoint IDs, payload/role/digest",
+      "scale_deadband": null,
+      "silent_clamping": false,
+      "reference_depth_or_xyz_used": false,
+      "dense_accuracy_certified": false,
+      "metric_scale_verified": false,
+      "physical_scale_verified": false
+    },
+    "spatial_acceptance": {
+      "method": "rgb-track-spatial-acceptance-v1",
+      "grid_rows": 4,
+      "grid_columns": 4,
+      "grid_domain": "processed image [0,width) x [0,height)",
+      "cell_assignment": "4 * floor(4*y/height) + floor(4*x/width)",
+      "quadrant_assignment": "2 * floor(cell_row/2) + floor(cell_column/2)",
+      "validation_domain": "unchanged legacy source-valid depth-footprint heldout rows",
+      "minimum_validation_samples_per_qualified_cell": 2,
+      "minimum_qualified_validation_cells": 4,
+      "required_qualified_quadrants": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cell_equal_statistic": "arithmetic mean of qualified-cell mean world L2 residuals",
+      "required_cell_equal_mean_world_residual_ratio": 0.9,
+      "minimum_absolute_cell_equal_world_improvement_m": 1e-06,
+      "every_qualified_cell_mean_must_not_increase": true,
+      "cell_nonincrease_tolerance_m": 0.0,
+      "legacy_acceptance_required": true,
+      "legacy_candidate_unchanged": true,
+      "legacy_all_validation_gates_preserved": true,
+      "unqualified_cells": "retained in all legacy validation gates and the spatial audit",
+      "fit_occupancy": "legacy depth-fit supports; diagnostic only",
+      "source_pixel_coverage": "finite positive source depth and source mask; diagnostic only",
+      "cycle_and_bridge_diagnostics_used_for_acceptance": false,
+      "candidate_dependent_sample_filtering": false,
+      "validation_refit": false,
+      "spatially_disjoint_fit_validation_split": false,
+      "acceptance_unit": "joint pose and depth per view versus hard-pair source",
+      "fallback": "exact independent source-view copy",
+      "accepted_selection": "exact independent legacy-candidate-view copy",
+      "dense_accuracy_certified": false,
+      "reference_depth_or_xyz_used": false,
+      "metric_scale_verified": false,
+      "physical_scale_verified": false
+    },
+    "track_reliability": {
+      "method": "rgb-track-connectivity-diagnostics-v1",
+      "input": "retained Phase 2.7 descriptor pair matches and accepted-track components",
+      "degree": "number of distinct adjacent descriptor nodes in the whole component",
+      "triangle_count": "number of adjacent-node pairs joined by a descriptor edge",
+      "bridge": "an edge whose removal disconnects its two endpoints",
+      "node_on_cycle": "at least one incident edge is not a bridge",
+      "anchor_bridge_paths": "sorted unavoidable bridge edges separating the node from each anchor; not an arbitrarily chosen shortest path",
+      "two_edge_connected_to_both_anchors": "no bridge separates the node from either anchor in its connected component",
+      "candidate_pose_or_depth_used": false,
+      "reference_arrays_used": false,
+      "observation_filtering": false,
+      "partition_reassignment": false,
+      "used_for_acceptance": false,
+      "correspondence_correctness_certified": false
+    },
+    "prior_controls": {
+      "same_candidate_same_partition_same_source": true,
+      "previous_ci_jobs_unchanged": true,
+      "new_acceptance_is_subset_of_old": true,
+      "cannot_recover_previously_rejected_corrections": true,
+      "no_matching_or_pose_coverage_change_expected": true
+    },
+    "comparison": {
+      "anchor_frames": [
+        0,
+        1
+      ],
+      "secondary_frames": [
+        2,
+        3
+      ],
+      "origin_frame_index": 0,
+      "domain": "shared original sensor IDs and source validity across all 10 scenarios",
+      "reference_cloud": "all sensor-valid lattice samples in the common ID domain",
+      "secondary_meaning": "RGB inputs with no externally supplied pose; not unseen images",
+      "calibration_vs_evaluation": "dense reference depth/XYZ and later reference poses are evaluation-only; first-pair poses/length are reference-derived simulated inputs",
+      "registration": "own camera 0 origin; no reference-fitted alignment",
+      "aggregation": "equal scene means; every fixed scene and fallback retained",
+      "quality_threshold": null,
+      "two_view_scope": "retained Phase 2.5 jobs; new study fixes four views for propagation",
+      "validation_scope": "landmark-disjoint RGB internal validation; not dense truth",
+      "validation_images_unseen": false,
+      "shared_anchor_pose_uncertainty_removed": false,
+      "graph_and_partition_are_a_combined_intervention": false,
+      "accepted_but_dense_degraded_cases_retained": true,
+      "policy_contrast_has_identical_candidate_and_partition": true,
+      "spatial_cells_are_not_independent_sensors": true,
+      "empty_or_sparse_cells_remain_unvalidated": true
+    },
+    "reference_max_depth_m": 5.0,
+    "observed_surface": {
+      "frame_indices": [
+        0,
+        1
+      ],
+      "raw_pixel_stride": 8,
+      "original_width": 640,
+      "maximum_points_per_cloud": 8192,
+      "thresholds_m": [
+        0.01,
+        0.02,
+        0.05
+      ],
+      "sampling": "source row and column both divisible by stride; all valid sensor references; predictions restricted to the shared-valid subset of that sensor domain",
+      "distance": "exact Euclidean nearest observed point sample, both directions",
+      "reference": "captured sensor point samples in the first sensor camera frame",
+      "prediction": "learned point samples in the first predicted camera frame",
+      "meaning": "observed-point correspondence, not continuous surface or full-object recall"
+    },
+    "residual_attribution": {
+      "camera": "orthogonal along-reference-ray and transverse squared-error components",
+      "anchor": "local shape, rotation, translation, all signed cross terms",
+      "energy_unit": "square metres",
+      "reference_use": "evaluation-only decomposition; no oracle correction candidate",
+      "causal_percentage_claim": false
+    },
+    "fusion": {
+      "fusion_stride": 4,
+      "max_depth_m": 5.0,
+      "voxel_size_m": 0.05,
+      "truncation_m": 0.15,
+      "max_voxels_per_view": 2000000,
+      "method": "uniform"
+    },
+    "fusion_stages": [
+      "hard_pair",
+      "track_spatial_guarded"
+    ],
+    "mesh_scope": "20 topology diagnostics; no mesh accuracy or printability certification",
+    "representation": {
+      "camera_z_pinhole": true,
+      "source_arrays_preserved": true,
+      "invalid_mask_and_confidence_preserved": true,
+      "physical_scale_verified": false,
+      "metric_scale_verified": false
+    },
+    "result_driven_case_selection": false,
+    "result_driven_threshold_changes": false,
+    "default_model_path_changed": false
+  }
+}
