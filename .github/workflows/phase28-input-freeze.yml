@@ -1,0 +1,40 @@
+name: Phase 2.8 external input freeze
+
+on:
+  push:
+    branches: [research/cloud-first-phase2-8-input-freeze]
+
+permissions:
+  contents: read
+
+jobs:
+  freeze-external-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [long_office_household, nostructure_notexture_far]
+    env:
+      PRINTFORGE_SOURCE_SHA: ${{ github.sha }}
+      PRINTFORGE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install metadata-only preparation code
+        run: python -m pip install -e .
+      - name: Freeze selected bytes without decoding images or evaluating geometry
+        env:
+          PREP_SCENE: ${{ matrix.scene }}
+        run: >-
+          python scripts/prepare_phase28_external.py --scene "$PREP_SCENE"
+          --cache artifacts/phase28-prep-cache
+          --output "artifacts/phase28-input-freeze/$PREP_SCENE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase28-input-${{ matrix.scene }}-${{ github.sha }}
+          path: artifacts/phase28-input-freeze/${{ matrix.scene }}/
+          retention-days: 30
