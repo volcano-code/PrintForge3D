@@ -11,9 +11,16 @@ next-stage roadmap; the full reliable-correspondence and complete-object
 research milestones remain open.
 
 The branch is stacked on `bad9c0cad0729788b60961c2f7c1fcf37133b7af`.
-Its diagnostic protocol was committed separately as `c37ac35` before executing
-the new real-array attribution. Historical outcomes were already known, so
-this is explicitly post-hoc research rather than a blind benchmark.
+Its diagnostic protocol was frozen in the cloud workspace at local commit
+`c37ac358ab8e71cc062fef65309b5893cf31c60b` before executing the new real-array
+attribution. It was subsequently published as
+[`24f7e779101f80e95e3bc53866a39b14df91b105`](https://github.com/volcano-code/PrintForge3D/commit/24f7e779101f80e95e3bc53866a39b14df91b105).
+Historical outcomes were already known, so this is explicitly post-hoc research
+rather than a blind benchmark. The published implementation is
+[`19e09a3539972b69d51ffaed195b3d752a9cd3e1`](https://github.com/volcano-code/PrintForge3D/commit/19e09a3539972b69d51ffaed195b3d752a9cd3e1),
+with tree `f82604f5e9168a0ec6d26d83f3e2379dd531d1f1` exactly matching the tested
+workspace. [PR #14](https://github.com/volcano-code/PrintForge3D/pull/14) remains
+stacked on Phase 2.8 and unmerged.
 
 ## 1. Phase 2.8.1 evidence closure
 
@@ -98,10 +105,11 @@ in [OBJECT_PIPELINE.md](../OBJECT_PIPELINE.md).
 The integration case uses four already inspected TUM cabinet RGB images and
 their original `known_k_518_4v` model predictions from Run 73. File hashes,
 ordered image hashes and old-to-new identity mapping are explicitly recorded.
-Only the reference-derived scalar camera baseline is supplied to the task;
-sensor depth, sensor XYZ and reference pose matrices are not inputs to fusion.
-The fusion consumes camera-Z depth with retained predicted K and poses, not
-the model's learned world pointmap.
+The task receives known camera intrinsics and the reference-derived scalar
+camera baseline. The scalar baseline is the only reference-pose information
+supplied; sensor depth, sensor XYZ and reference pose matrices are not inputs to fusion.
+The fusion consumes camera-Z depth with the calibration and poses stored in
+the retained model outputs, not the model's learned world pointmap.
 
 Pinned development runtime: CPython 3.12.16, NumPy 2.2.6, Pillow 12.2.0.
 These observed times are cloud-workspace measurements, not a hardware benchmark.
@@ -140,6 +148,60 @@ evidence is labelled separately and is not used for these runtime figures.
   repeats unit tests, independent audits, attribution and the real task replay.
   Exact cloud run outcomes are recorded in the PR and the subsequent evidence
   archive; this section records only verification already executed before push.
+
+## 6. GitHub verification and downloaded evidence
+
+The added [retained-evidence run, 47794082486](https://github.com/volcano-code/PrintForge3D/actions/runs/47794082486),
+completed successfully with **2/2 jobs** against production `19e09a35`. GitHub
+passed **1,386 unit tests** and Ruff, independently reassembled and checked all
+233 retained source files, repeated the report/metric/mesh audits, recalculated
+all 40 attribution rows, and exercised the actual task's fresh/resume/recovery
+cycle. These are repeats of the recorded verification scopes, not additional
+independent sample counts.
+
+The 32,487,242-byte evidence artifact was downloaded after the run. Its SHA256
+matches GitHub's recorded digest:
+`9432167d42d35dee371d86fbf7bfeeebe3b98df315b4cf3e7fb8dc4025bc7042`.
+All 36 ZIP member CRCs and the final task-state artifact hashes were verified.
+The complete attribution input-identity list and discrete results match the
+workspace. The largest numeric difference across attribution rows and scene/
+macro summaries is **3.3306690738754696e-16**, below the fixed 1e-12 comparison
+bound. Raw and derived task meshes independently preserve all 37,832 ordered
+triangle coordinates.
+
+The actual GitHub task replay used the same pinned CPython 3.12.16, NumPy 2.2.6
+and Pillow 12.2.0 runtime and the same implementation identity as the workspace:
+
+| GitHub invocation | Executed stages | Reused stages | Elapsed |
+|---|---|---|---:|
+| Fresh | prediction, fusion, mesh, report | none | 16.7197 s |
+| Exact resume | none | all four | 0.2634 s |
+| Remove raw mesh, then resume | mesh, report | prediction, fusion | 6.9088 s |
+
+These times measure a retained-prediction replay. They do not measure cold
+model inference, complete-object reconstruction throughput or print quality.
+The output still has **5,130 open boundary edges**.
+
+The separate [existing full CI, Run 74 / 47794208183](https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183),
+completed successfully with **35/35 jobs** under the unchanged workflow. It
+reran the historical model experiment chain against production `19e09a35` and
+merge checkout `4171b47a5356a1453ea741f98f1012156065cd86`. The merge checkout's
+tree was independently checked to equal production tree `f82604f5`. The final
+[machine-readable cloud validation record](phase29/github_validation.json)
+contains all 35 job outcomes and metadata for all 44 artifacts, with both
+listing totals and unique IDs checked. Those 44 payloads were not downloaded
+and independently audited as a second study: Run 74 supplies compatibility
+evidence. The fixed Run 73 bytes remain the source of this delivery's diagnosis
+and independent numerical audit.
+
+All six original Run 73 transport ZIPs, its original review ZIP and this new
+cloud evidence ZIP were also saved as eight owner-private retained files on
+2026-12-07. Their total size is **1,665,374,730 bytes**. Source hashes were checked
+before saving, and all save receipts and returned sizes were verified. The
+[binary retention record](phase29/binary_evidence_retention.json) preserves the
+public file identities. This provides a recovery path separate from expiring
+Actions downloads; it does not extend GitHub retention or create a public
+mirror accessible to future CI.
 
 ## Next unresolved research gates
 

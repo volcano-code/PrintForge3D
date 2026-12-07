@@ -1,0 +1,1574 @@
+{
+  "schema_version": "printforge-phase29-github-validation-v1",
+  "production_commit": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+  "production_tree": "f82604f5e9168a0ec6d26d83f3e2379dd531d1f1",
+  "exact_local_tested_tree_matches_remote": true,
+  "local_protocol_freeze_commit": "c37ac358ab8e71cc062fef65309b5893cf31c60b",
+  "protocol_publication_commit": "24f7e779101f80e95e3bc53866a39b14df91b105",
+  "new_workflow": {
+    "run": {
+      "id": 47794082486,
+      "name": "Phase 2.9 retained evidence and object pipeline",
+      "event": "push",
+      "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+      "run_number": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "path": ".github/workflows/phase29-retained-evidence.yml",
+      "run_started_at": "2026-12-07T09:50:37Z",
+      "created_at": "2026-12-07T09:50:37Z",
+      "updated_at": "2026-12-07T09:53:57Z",
+      "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794082486"
+    },
+    "jobs": [
+      {
+        "id": 146543330120,
+        "name": "retained-evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:50:39Z",
+        "completed_at": "2026-12-07T09:53:56Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794082486/job/146543330120",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:40Z",
+            "completed_at": "2026-12-07T09:50:41Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:41Z",
+            "completed_at": "2026-12-07T09:50:43Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:43Z",
+            "completed_at": "2026-12-07T09:50:43Z"
+          },
+          {
+            "name": "Run python -m pip install -e \".[public-data]\" numpy==2.2.6 scipy==1.17.0",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:43Z",
+            "completed_at": "2026-12-07T09:50:54Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 0",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:54Z",
+            "completed_at": "2026-12-07T09:51:00Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 1",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:00Z",
+            "completed_at": "2026-12-07T09:51:05Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 2",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:05Z",
+            "completed_at": "2026-12-07T09:51:12Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 3",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:12Z",
+            "completed_at": "2026-12-07T09:51:19Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:19Z",
+            "completed_at": "2026-12-07T09:51:25Z"
+          },
+          {
+            "name": "Download pinned Run 73 transport part 5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:25Z",
+            "completed_at": "2026-12-07T09:51:28Z"
+          },
+          {
+            "name": "Fetch original review ZIP and its GitHub metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:28Z",
+            "completed_at": "2026-12-07T09:51:29Z"
+          },
+          {
+            "name": "Verify source identities and every part, file hash and CRC",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:29Z",
+            "completed_at": "2026-12-07T09:51:39Z"
+          },
+          {
+            "name": "Recompute spatial rule and macro arithmetic from retained report rows",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:39Z",
+            "completed_at": "2026-12-07T09:51:40Z"
+          },
+          {
+            "name": "Independently recompute all retained dense metrics and exact fallbacks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:40Z",
+            "completed_at": "2026-12-07T09:52:52Z"
+          },
+          {
+            "name": "Independently check topology and ordered triangle preservation",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:52:52Z",
+            "completed_at": "2026-12-07T09:53:13Z"
+          },
+          {
+            "name": "Attribute every fixed candidate without changing production selection",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:13Z",
+            "completed_at": "2026-12-07T09:53:26Z"
+          },
+          {
+            "name": "Replay retained real predictions through resumable object tasks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:26Z",
+            "completed_at": "2026-12-07T09:53:51Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:51Z",
+            "completed_at": "2026-12-07T09:53:54Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:54Z",
+            "completed_at": "2026-12-07T09:53:54Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:54Z",
+            "completed_at": "2026-12-07T09:53:55Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:53:55Z",
+            "completed_at": "2026-12-07T09:53:55Z"
+          }
+        ]
+      },
+      {
+        "id": 146543330851,
+        "name": "object-contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:50:40Z",
+        "completed_at": "2026-12-07T09:51:34Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794082486/job/146543330851",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:41Z",
+            "completed_at": "2026-12-07T09:50:44Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:44Z",
+            "completed_at": "2026-12-07T09:50:48Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:48Z",
+            "completed_at": "2026-12-07T09:50:51Z"
+          },
+          {
+            "name": "Run python -m pip install -e \".[dev,image-geometry]\"",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:50:51Z",
+            "completed_at": "2026-12-07T09:51:00Z"
+          },
+          {
+            "name": "All unit tests including object task recovery and four-way attribution",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:00Z",
+            "completed_at": "2026-12-07T09:51:18Z"
+          },
+          {
+            "name": "Run python -m ruff check src tests",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:18Z",
+            "completed_at": "2026-12-07T09:51:19Z"
+          },
+          {
+            "name": "Retained-evidence verifier corruption and analytic self-checks",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:19Z",
+            "completed_at": "2026-12-07T09:51:25Z"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:25Z",
+            "completed_at": "2026-12-07T09:51:27Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:27Z",
+            "completed_at": "2026-12-07T09:51:31Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:31Z",
+            "completed_at": "2026-12-07T09:51:32Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-07T09:51:32Z",
+            "completed_at": "2026-12-07T09:51:32Z"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16048143789,
+        "name": "phase29-reviewed-evidence-19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "size_in_bytes": 32487242,
+        "digest": "sha256:9432167d42d35dee371d86fbf7bfeeebe3b98df315b4cf3e7fb8dc4025bc7042",
+        "expires_at": "2027-03-07T09:50:37Z",
+        "expired": false
+      },
+      {
+        "id": 16046414637,
+        "name": "phase29-unit-19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "size_in_bytes": 24199,
+        "digest": "sha256:4e2450bc4ae474e1f09ed2eefef50cd09b1c3311d0bd57a1407359d8b45992f4",
+        "expires_at": "2027-01-06T09:51:25Z",
+        "expired": false
+      }
+    ],
+    "unit_summary": [
+      "2026-12-07T09:51:18.8911709Z 1386 passed in 17.61s",
+      "2026-12-07T09:51:19.0201472Z All checks passed!"
+    ]
+  },
+  "reviewed_artifact": {
+    "id": 16048143789,
+    "bytes": 32487242,
+    "sha256": "9432167d42d35dee371d86fbf7bfeeebe3b98df315b4cf3e7fb8dc4025bc7042",
+    "matches_github_digest": true,
+    "all_zip_crcs_valid": true,
+    "file_count": 36,
+    "inventory": [
+      {
+        "path": "phase29-audits/correction_attribution.json",
+        "size_bytes": 332893,
+        "sha256": "083a433993940d80b83a5058eb79b51dec4588778285eafe019f97aa1e7b20bb"
+      },
+      {
+        "path": "phase29-audits/correction_attribution.md",
+        "size_bytes": 8237,
+        "sha256": "84c060cf29f2b92f258f7f4a9d0d2e27aac1e4d02c5ae732019b7e5e8a1c9c20"
+      },
+      {
+        "path": "phase29-audits/meshes.json",
+        "size_bytes": 22827,
+        "sha256": "c0e387666a3bb93354f2db6aadae4554eea60bf518db28196fbf538b056233d2"
+      },
+      {
+        "path": "phase29-audits/metrics.json",
+        "size_bytes": 4048125,
+        "sha256": "ade1427f216504def51ce4045c67a05fddf2f3ae55d219cd4609a22c13c403be"
+      },
+      {
+        "path": "phase29-audits/report.json",
+        "size_bytes": 51081,
+        "sha256": "a566bd6a8d9666d5f21c538641e99572ba194b1b65a73f3fc5417644dc0934c0"
+      },
+      {
+        "path": "phase29-audits/transport.json",
+        "size_bytes": 61108,
+        "sha256": "6dc02d20c752a07a431f0dc6ee5d7d5b1945fe403a6ae39a75c5463cb9132b56"
+      },
+      {
+        "path": "phase29-replay/evidence/exact_resume_process.json",
+        "size_bytes": 1086,
+        "sha256": "d947a49b3d847decdffdea4d0a6e3ba0a31590ef16c50c2f9c64a7e7627929cc"
+      },
+      {
+        "path": "phase29-replay/evidence/exact_resume_report.json",
+        "size_bytes": 350876,
+        "sha256": "220ca941b1b3fb038ae91747ac8badfc0ccc907cfda6c85c6f4584c0332bb171"
+      },
+      {
+        "path": "phase29-replay/evidence/exact_resume_state.json",
+        "size_bytes": 5386,
+        "sha256": "86e0ef82dd209e05412a5ecfe1d90ca3ac5c21646a54ade8b47853ac8993d88b"
+      },
+      {
+        "path": "phase29-replay/evidence/fresh_process.json",
+        "size_bytes": 1084,
+        "sha256": "02ef653cb0ee0a7ba9bcd466333a766b904e3992e99088f0817540c13e49e0fb"
+      },
+      {
+        "path": "phase29-replay/evidence/fresh_report.json",
+        "size_bytes": 350876,
+        "sha256": "220ca941b1b3fb038ae91747ac8badfc0ccc907cfda6c85c6f4584c0332bb171"
+      },
+      {
+        "path": "phase29-replay/evidence/fresh_state.json",
+        "size_bytes": 5386,
+        "sha256": "86e0ef82dd209e05412a5ecfe1d90ca3ac5c21646a54ade8b47853ac8993d88b"
+      },
+      {
+        "path": "phase29-replay/evidence/missing_raw_mesh_resume_process.json",
+        "size_bytes": 1084,
+        "sha256": "aab2b1fdc7e6f01b74ef7f3178cf32cee1c65e7473fc8901c53efc7cfbad7660"
+      },
+      {
+        "path": "phase29-replay/evidence/missing_raw_mesh_resume_report.json",
+        "size_bytes": 350876,
+        "sha256": "220ca941b1b3fb038ae91747ac8badfc0ccc907cfda6c85c6f4584c0332bb171"
+      },
+      {
+        "path": "phase29-replay/evidence/missing_raw_mesh_resume_state.json",
+        "size_bytes": 5387,
+        "sha256": "8f593a0cba06c044a9aa22cb84291f220a36d27e1d9465784e75b62ed1e66aae"
+      },
+      {
+        "path": "phase29-replay/inputs/baseline_evidence.json",
+        "size_bytes": 477,
+        "sha256": "603f006780e6229945f9028f8baaa27b9982270dced394658a93e21cb8e6906d"
+      },
+      {
+        "path": "phase29-replay/inputs/config.json",
+        "size_bytes": 149,
+        "sha256": "390e2d460cb5fd7f17cc471aff233329734ce25b162eab4caf191798a36fbc75"
+      },
+      {
+        "path": "phase29-replay/inputs/manifest.json",
+        "size_bytes": 1361,
+        "sha256": "00526fe2e4207660ac96e04c9b09ad164055b1f6bf344606945bd36547709fcb"
+      },
+      {
+        "path": "phase29-replay/inputs/metadata.json",
+        "size_bytes": 11399,
+        "sha256": "bacd3c776ea2638ec13c129862e463cf1e886e8d4b10fe468cec2f59fdc4caa2"
+      },
+      {
+        "path": "phase29-replay/inputs/predictions.npz",
+        "size_bytes": 14202368,
+        "sha256": "aa5bdc80966a546cd59c254dad1476ca2b40bc61b1138b7be079d61a08695e92"
+      },
+      {
+        "path": "phase29-replay/inputs/rgb_0.png",
+        "size_bytes": 389863,
+        "sha256": "9d22abf11a6821df02d996033ee089e0f3fdb227cb89012694a385b55ef7900e"
+      },
+      {
+        "path": "phase29-replay/inputs/rgb_1.png",
+        "size_bytes": 379373,
+        "sha256": "1e6277b343128dcb73152035ac78f015cd1d09771671c9ef75a438ec1c42cc05"
+      },
+      {
+        "path": "phase29-replay/inputs/rgb_2.png",
+        "size_bytes": 370832,
+        "sha256": "a8d7c91c22f26df725b4378b81264d5db0e52acd09b63fe8e0c3473a1998b646"
+      },
+      {
+        "path": "phase29-replay/inputs/rgb_3.png",
+        "size_bytes": 388767,
+        "sha256": "1719aeb47fb629b9e1fd33db469fbb3cf7995ae5ee95742c6ba6af4644beab19"
+      },
+      {
+        "path": "phase29-replay/pipeline/fusion.json",
+        "size_bytes": 2177,
+        "sha256": "08d803aeeafa2c53c18700db59d64aa10eb1bed2b19bd29ad7cd0089365a419a"
+      },
+      {
+        "path": "phase29-replay/pipeline/fusion.npz",
+        "size_bytes": 161145,
+        "sha256": "db2f0f5ebd7b261bbc67348d40d0480ce3d50189ddc76e969c7787b102850892"
+      },
+      {
+        "path": "phase29-replay/pipeline/mesh.json",
+        "size_bytes": 118720,
+        "sha256": "567f1775c0d6a0a2a3f4fb2a82de9a0e4867c91e1c3d524b797ca1135127890b"
+      },
+      {
+        "path": "phase29-replay/pipeline/mesh.npz",
+        "size_bytes": 483239,
+        "sha256": "4a58d7ea98bb64721384cf902c3127387476f41bfc68cba9546c9c008878ba76"
+      },
+      {
+        "path": "phase29-replay/pipeline/mesh.obj",
+        "size_bytes": 1934063,
+        "sha256": "5f30d24741696fb20f4c1865906c68ac434add1174454d2fc8493b89ef321856"
+      },
+      {
+        "path": "phase29-replay/pipeline/prediction.json",
+        "size_bytes": 13275,
+        "sha256": "9f6884ad055df520cf9ef6c5d1728df91c470da0c9a5008c30398bd053b0c6c1"
+      },
+      {
+        "path": "phase29-replay/pipeline/predictions.npz",
+        "size_bytes": 14205122,
+        "sha256": "c8ab4f63dc03fc161667efa9a38702ac7a766b6776bdf967a6fe306f438dc793"
+      },
+      {
+        "path": "phase29-replay/pipeline/raw_mesh.npz",
+        "size_bytes": 481935,
+        "sha256": "db27256cc4f037287d74884f058ec88286a7d322bef61d1a7eb8b3273f67619b"
+      },
+      {
+        "path": "phase29-replay/pipeline/report.json",
+        "size_bytes": 140572,
+        "sha256": "c5bbdc85419aa9d4ac809a7389d7211bc3788d98ca674012718dca2fecfeeb24"
+      },
+      {
+        "path": "phase29-replay/pipeline/state.json",
+        "size_bytes": 4481,
+        "sha256": "45497842742f6fd672a6e23ff5c4a4cc83ada350e8d573a6ff97f03bdda17e2f"
+      },
+      {
+        "path": "phase29-replay/replay_summary.json",
+        "size_bytes": 326403,
+        "sha256": "dd315773e40f1c309439089fe05839a1a093e2d4be669ef90208573b6cf9f4c2"
+      },
+      {
+        "path": "phase29-replay/source_provenance.json",
+        "size_bytes": 3159,
+        "sha256": "0e01b2d3e14f24d881249fe2a1934817ba1c67d4d4bdbadcc01314d16e447b3a"
+      }
+    ]
+  },
+  "verified_cloud_results": {
+    "unit_tests_passed": 1386,
+    "transport_files": 233,
+    "report_arithmetic_checks": 40577,
+    "dense_metric_checks": 86424,
+    "mesh_cases": 20,
+    "ordered_triangles_checked": 892368,
+    "raw_and_fan_open_mesh_cases": [
+      20,
+      20
+    ],
+    "attribution_rows": 40,
+    "old_report_max_rmse_difference_m": 2.220446049250313e-16,
+    "cloud_vs_workspace_diagnostic_max_numeric_differences": {
+      "rows": 2.498001805406602e-16,
+      "scene_summaries": 3.3306690738754696e-16,
+      "macro_summaries": 1.1102230246251565e-16,
+      "input_files": 0.0
+    },
+    "pipeline_output_hashes_checked_against_final_state": true,
+    "object_replay": {
+      "status": "passed",
+      "engine_sha256": "7164f0f8ef5f00caa2eaf7fbecc031ba0bd0caa9d5dcf372a8eb278edbb709e7",
+      "runtime": {
+        "implementation": "CPython",
+        "numpy": "2.2.6",
+        "pillow": "12.2.0",
+        "python": "3.12.16"
+      },
+      "runs": [
+        {
+          "step": "fresh",
+          "elapsed_seconds": 16.71970096700005,
+          "executed_stages": [
+            "prediction",
+            "fusion",
+            "mesh",
+            "report"
+          ],
+          "reused_stages": [],
+          "attempts": {
+            "fusion": 1,
+            "mesh": 1,
+            "prediction": 1,
+            "report": 1
+          }
+        },
+        {
+          "step": "exact_resume",
+          "elapsed_seconds": 0.26337812600002053,
+          "executed_stages": [],
+          "reused_stages": [
+            "prediction",
+            "fusion",
+            "mesh",
+            "report"
+          ],
+          "attempts": {
+            "fusion": 1,
+            "mesh": 1,
+            "prediction": 1,
+            "report": 1
+          }
+        },
+        {
+          "step": "missing_raw_mesh_resume",
+          "elapsed_seconds": 6.908768070999997,
+          "executed_stages": [
+            "mesh",
+            "report"
+          ],
+          "reused_stages": [
+            "prediction",
+            "fusion"
+          ],
+          "attempts": {
+            "fusion": 1,
+            "mesh": 2,
+            "prediction": 1,
+            "report": 2
+          }
+        }
+      ],
+      "observed_voxels": 15921,
+      "topology": {
+        "boundary_edge_count": 5130,
+        "degenerate_face_count": 0,
+        "duplicate_face_count": 0,
+        "face_count": 37832,
+        "inconsistent_winding_edge_count": 0,
+        "non_manifold_edge_count": 0,
+        "non_manifold_vertex_count": 0,
+        "vertex_count": 21431,
+        "watertight": false
+      },
+      "independent_mesh_array_checks": {
+        "ordered_triangle_coordinates_preserved": true,
+        "ordered_triangles_checked": 37832,
+        "raw_topology": {
+          "boundary_edge_count": 5130,
+          "face_count": 37832,
+          "non_manifold_edge_count": 0,
+          "vertex_count": 21304
+        },
+        "topology": {
+          "boundary_edge_count": 5130,
+          "face_count": 37832,
+          "non_manifold_edge_count": 0,
+          "vertex_count": 21431
+        }
+      },
+      "new_model_inference_executed": false,
+      "physical_scale_verified": false,
+      "printability_verified": false
+    }
+  },
+  "existing_full_ci": {
+    "run": {
+      "id": 47794208183,
+      "name": "CI",
+      "event": "pull_request",
+      "head_branch": "research/cloud-first-phase2-9",
+      "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+      "run_number": 74,
+      "status": "completed",
+      "conclusion": "success",
+      "path": ".github/workflows/ci.yml",
+      "run_started_at": "2026-12-07T09:51:22Z",
+      "created_at": "2026-12-07T09:51:22Z",
+      "updated_at": "2026-12-07T10:25:04Z",
+      "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183"
+    },
+    "jobs": [
+      {
+        "id": 146543759223,
+        "name": "python",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:39Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759223",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 10
+        }
+      },
+      {
+        "id": 146543759555,
+        "name": "native-python",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:49Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759555",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 12
+        }
+      },
+      {
+        "id": 146543759576,
+        "name": "consensus-benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:52:22Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759576",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146543759589,
+        "name": "model-contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:33Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759589",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146543759603,
+        "name": "cpp",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:34Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759603",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 7
+        }
+      },
+      {
+        "id": 146543759626,
+        "name": "geometry",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:39Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759626",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146543759628,
+        "name": "public-rgbd",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:52:34Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759628",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 12
+        }
+      },
+      {
+        "id": 146543759647,
+        "name": "cvrn-cpu",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:56Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759647",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 12
+        }
+      },
+      {
+        "id": 146543759668,
+        "name": "cpu-container",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:52:25Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759668",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 6
+        }
+      },
+      {
+        "id": 146543759715,
+        "name": "visibility-benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:25Z",
+        "completed_at": "2026-12-07T09:52:18Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759715",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146543759868,
+        "name": "synthetic-benchmark",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:24Z",
+        "completed_at": "2026-12-07T09:51:48Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543759868",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146543760157,
+        "name": "visibility",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:51:25Z",
+        "completed_at": "2026-12-07T09:51:50Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146543760157",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 9
+        }
+      },
+      {
+        "id": 146544431481,
+        "name": "mapanything-cpu",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:52:36Z",
+        "completed_at": "2026-12-07T09:55:33Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146544431481",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 17
+        }
+      },
+      {
+        "id": 146546109988,
+        "name": "mapanything-captured (structure_texture_far, tum-structure-texture-far-v1, 3f58c707f54c93b68fecd7...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:36Z",
+        "completed_at": "2026-12-07T10:02:50Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546109988",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110047,
+        "name": "mapanything-external (nostructure_notexture_far)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:35Z",
+        "completed_at": "2026-12-07T09:59:32Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110047",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 17
+        }
+      },
+      {
+        "id": 146546110048,
+        "name": "mapanything-metric (nostructure_texture_far, tum-nostructure-texture-far-v1, e4a921052d342fd52fac...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:02:21Z",
+        "completed_at": "2026-12-07T10:08:56Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110048",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110110,
+        "name": "mapanything-metric (structure_texture_far, tum-structure-texture-far-v1, 3f58c707f54c93b68fecd772...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:36Z",
+        "completed_at": "2026-12-07T10:02:19Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110110",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110113,
+        "name": "mapanything-captured (nostructure_texture_far, tum-nostructure-texture-far-v1, e4a921052d342fd52f...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:02:37Z",
+        "completed_at": "2026-12-07T10:09:48Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110113",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110116,
+        "name": "mapanything-captured (cabinet, tum-cabinet-v1, 2689527652c3443b373c2c016125210baba32192566cce76a1...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:37Z",
+        "completed_at": "2026-12-07T10:02:34Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110116",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110143,
+        "name": "mapanything-external (long_office_household)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:36Z",
+        "completed_at": "2026-12-07T10:00:15Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110143",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 17
+        }
+      },
+      {
+        "id": 146546110197,
+        "name": "mapanything-metric (cabinet, tum-cabinet-v1, 2689527652c3443b373c2c016125210baba32192566cce76a1d5...",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:35Z",
+        "completed_at": "2026-12-07T10:02:25Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110197",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110454,
+        "name": "mapanything-ablation (known_k_224_4v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:58:58Z",
+        "completed_at": "2026-12-07T10:01:19Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110454",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110476,
+        "name": "mapanything-ablation (known_k_518_2v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:04:29Z",
+        "completed_at": "2026-12-07T10:08:15Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110476",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110493,
+        "name": "mapanything-ablation (rgb_518_4v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:01:21Z",
+        "completed_at": "2026-12-07T10:05:31Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110493",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110537,
+        "name": "mapanything-ablation (known_k_518_4v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:05:33Z",
+        "completed_at": "2026-12-07T10:09:51Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110537",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110574,
+        "name": "mapanything-ablation (rgb_224_4v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:36Z",
+        "completed_at": "2026-12-07T09:58:56Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110574",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110587,
+        "name": "mapanything-ablation (rgb_224_2v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:55:35Z",
+        "completed_at": "2026-12-07T09:58:01Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110587",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110627,
+        "name": "mapanything-ablation (known_k_224_2v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T09:58:03Z",
+        "completed_at": "2026-12-07T10:01:10Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110627",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146546110703,
+        "name": "mapanything-ablation (rgb_518_2v)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:01:11Z",
+        "completed_at": "2026-12-07T10:04:26Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146546110703",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146554247998,
+        "name": "track-validation",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:50Z",
+        "completed_at": "2026-12-07T10:23:58Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554247998",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 24,
+          "skipped": 3
+        }
+      },
+      {
+        "id": 146554248003,
+        "name": "captured-summary",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:50Z",
+        "completed_at": "2026-12-07T10:11:05Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554248003",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 11
+        }
+      },
+      {
+        "id": 146554248036,
+        "name": "geometric-refinement",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:52Z",
+        "completed_at": "2026-12-07T10:19:54Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554248036",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 18
+        }
+      },
+      {
+        "id": 146554248145,
+        "name": "metric-summary",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:50Z",
+        "completed_at": "2026-12-07T10:12:33Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554248145",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 12
+        }
+      },
+      {
+        "id": 146554248209,
+        "name": "spatial-validation",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:51Z",
+        "completed_at": "2026-12-07T10:25:03Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554248209",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 29,
+          "skipped": 2
+        }
+      },
+      {
+        "id": 146554272992,
+        "name": "ablation-summary",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-07T10:09:53Z",
+        "completed_at": "2026-12-07T10:10:18Z",
+        "html_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47794208183/job/146554272992",
+        "head_sha": "19e09a3539972b69d51ffaed195b3d752a9cd3e1",
+        "run_attempt": 1,
+        "step_conclusion_counts": {
+          "success": 11
+        }
+      }
+    ],
+    "job_count": 35,
+    "successful_jobs": 35,
+    "job_listing_complete": true,
+    "artifacts": [
+      {
+        "id": 16051560150,
+        "name": "spatial-evidence-part-000-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314623697,
+        "digest": "sha256:acfb9b624265ddda2ad51c47f3c2be1c361b6b9f4f9ec41df8dfe332ba57e9e1",
+        "created_at": "2026-12-07T10:24:27Z",
+        "updated_at": "2026-12-07T10:24:27Z",
+        "expires_at": "2027-01-06T10:24:22Z",
+        "expired": false
+      },
+      {
+        "id": 16051475556,
+        "name": "spatial-evidence-part-005-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 54031462,
+        "digest": "sha256:3279516f6ac924821cac7bf4bc55b61137e994664b80244f38dd2f06bf8bb67c",
+        "created_at": "2026-12-07T10:24:58Z",
+        "updated_at": "2026-12-07T10:24:58Z",
+        "expires_at": "2027-01-06T10:24:56Z",
+        "expired": false
+      },
+      {
+        "id": 16051316135,
+        "name": "track-evidence-part-000-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314608328,
+        "digest": "sha256:b284728858be861a996a8878ac65411c27b8c3ba10935ad4cd95bc82be031f5c",
+        "created_at": "2026-12-07T10:23:33Z",
+        "updated_at": "2026-12-07T10:23:33Z",
+        "expires_at": "2027-01-06T10:23:27Z",
+        "expired": false
+      },
+      {
+        "id": 16051270919,
+        "name": "spatial-review-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 5732241,
+        "digest": "sha256:7c9b90f89a7e5abaf1390d5d72bd0057c4950055575555b3ba9e8326df7e1ece",
+        "created_at": "2026-12-07T10:24:21Z",
+        "updated_at": "2026-12-07T10:24:21Z",
+        "expires_at": "2027-01-06T10:24:19Z",
+        "expired": false
+      },
+      {
+        "id": 16050996656,
+        "name": "track-review-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 5272251,
+        "digest": "sha256:091228739545b632dabaf74b816e8da27d08256577ee3d262d4c72cc225b0467",
+        "created_at": "2026-12-07T10:23:27Z",
+        "updated_at": "2026-12-07T10:23:27Z",
+        "expires_at": "2027-01-06T10:23:25Z",
+        "expired": false
+      },
+      {
+        "id": 16050892281,
+        "name": "spatial-evidence-part-003-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314623697,
+        "digest": "sha256:4c5cf939761cd78233e069d716079926bcd0e6e88142e40fa85047b6b08c9fae",
+        "created_at": "2026-12-07T10:24:49Z",
+        "updated_at": "2026-12-07T10:24:49Z",
+        "expires_at": "2027-01-06T10:24:43Z",
+        "expired": false
+      },
+      {
+        "id": 16050487626,
+        "name": "geometric-summary-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 1024047139,
+        "digest": "sha256:cf213b760a4766fd17abcf6d0f3216b3cc9c0347b033119da4c20e7366dd1b77",
+        "created_at": "2026-12-07T10:19:50Z",
+        "updated_at": "2026-12-07T10:19:50Z",
+        "expires_at": "2027-01-06T10:19:20Z",
+        "expired": false
+      },
+      {
+        "id": 16050428620,
+        "name": "track-evidence-part-002-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314608328,
+        "digest": "sha256:717aaac22cb31e0c62d139722e4ec826bd097d3b0d6c69b914edc554bf1325ec",
+        "created_at": "2026-12-07T10:23:44Z",
+        "updated_at": "2026-12-07T10:23:44Z",
+        "expires_at": "2027-01-06T10:23:40Z",
+        "expired": false
+      },
+      {
+        "id": 16050339413,
+        "name": "spatial-evidence-part-001-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314623697,
+        "digest": "sha256:c49df0f5cdf2a26f550233cc4a0fda1894f0528f5f664389b2103f4a9598260b",
+        "created_at": "2026-12-07T10:24:33Z",
+        "updated_at": "2026-12-07T10:24:33Z",
+        "expires_at": "2027-01-06T10:24:28Z",
+        "expired": false
+      },
+      {
+        "id": 16050297961,
+        "name": "spatial-evidence-part-004-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314623697,
+        "digest": "sha256:92d48597870fa6a9a20a5f9f465cca8fc2901b3eb16ac3aa6062d54ad3defa1e",
+        "created_at": "2026-12-07T10:24:55Z",
+        "updated_at": "2026-12-07T10:24:55Z",
+        "expires_at": "2027-01-06T10:24:49Z",
+        "expired": false
+      },
+      {
+        "id": 16050204405,
+        "name": "track-evidence-part-004-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 93900643,
+        "digest": "sha256:64aeaf82136f0b1bff9346ad96d71ef80e32c0b53314c82215aa45abb409b618",
+        "created_at": "2026-12-07T10:23:52Z",
+        "updated_at": "2026-12-07T10:23:52Z",
+        "expires_at": "2027-01-06T10:23:50Z",
+        "expired": false
+      },
+      {
+        "id": 16050050404,
+        "name": "ablation-summary-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 48111,
+        "digest": "sha256:c7a47e03f44863577e845ccbecd817cb2f654f5ba4f36866a05eb6c3f5ff8e48",
+        "created_at": "2026-12-07T10:10:16Z",
+        "updated_at": "2026-12-07T10:10:16Z",
+        "expires_at": "2027-01-06T10:10:15Z",
+        "expired": false
+      },
+      {
+        "id": 16049978372,
+        "name": "track-evidence-part-001-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314608328,
+        "digest": "sha256:a3da3bfcdaf0e7e48d620e23788ec8b8127a7da33b52ded65321021385af1dd9",
+        "created_at": "2026-12-07T10:23:39Z",
+        "updated_at": "2026-12-07T10:23:39Z",
+        "expires_at": "2027-01-06T10:23:34Z",
+        "expired": false
+      },
+      {
+        "id": 16049956623,
+        "name": "metric-summary-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 375645,
+        "digest": "sha256:4482f9e0caace7600f1b6c44075efe9212c57da6e9b188f57304ea8e75405bed",
+        "created_at": "2026-12-07T10:12:31Z",
+        "updated_at": "2026-12-07T10:12:31Z",
+        "expires_at": "2027-01-06T10:12:30Z",
+        "expired": false
+      },
+      {
+        "id": 16049715221,
+        "name": "metric-cases-cabinet-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 62207011,
+        "digest": "sha256:c5708c390a0ad0ba2a0f4983c58300fe18864ae374bec545da731625046d72ff",
+        "created_at": "2026-12-07T10:02:21Z",
+        "updated_at": "2026-12-07T10:02:21Z",
+        "expires_at": "2027-01-06T10:02:19Z",
+        "expired": false
+      },
+      {
+        "id": 16049650348,
+        "name": "captured-cases-cabinet-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 62217920,
+        "digest": "sha256:1f3ef8208828b3eafe24701ef8b378756f96e7ca9c0b059cb9dfa50b864274fd",
+        "created_at": "2026-12-07T10:02:28Z",
+        "updated_at": "2026-12-07T10:02:28Z",
+        "expires_at": "2027-01-06T10:02:25Z",
+        "expired": false
+      },
+      {
+        "id": 16049510464,
+        "name": "external-cases-nostructure_notexture_far-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 32811646,
+        "digest": "sha256:332de5c8334edeac1b1e60e4187925fc881b5b91a42c3db7cd8fbf1a10e973aa",
+        "created_at": "2026-12-07T09:59:29Z",
+        "updated_at": "2026-12-07T09:59:29Z",
+        "expires_at": "2027-01-06T09:59:28Z",
+        "expired": false
+      },
+      {
+        "id": 16049441577,
+        "name": "mapanything-ablation-known_k_518_2v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 8070580,
+        "digest": "sha256:2567e3fb6c89672fb96f258bab88cf6d26563f54f864b54345c4833900159602",
+        "created_at": "2026-12-07T10:08:10Z",
+        "updated_at": "2026-12-07T10:08:10Z",
+        "expires_at": "2027-01-06T10:08:07Z",
+        "expired": false
+      },
+      {
+        "id": 16049405336,
+        "name": "external-cases-long_office_household-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 34874779,
+        "digest": "sha256:e18078787c697218e9b2527418f9321fd9a442e2f05210858d48d347fd19c112",
+        "created_at": "2026-12-07T10:00:09Z",
+        "updated_at": "2026-12-07T10:00:09Z",
+        "expires_at": "2027-01-06T10:00:06Z",
+        "expired": false
+      },
+      {
+        "id": 16049358890,
+        "name": "track-evidence-part-003-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314608328,
+        "digest": "sha256:a8e869ab57a8dc6a91f4e1fc475e4464fe5829c142b44f9c677f4c9b02ec45c4",
+        "created_at": "2026-12-07T10:23:49Z",
+        "updated_at": "2026-12-07T10:23:49Z",
+        "expires_at": "2027-01-06T10:23:45Z",
+        "expired": false
+      },
+      {
+        "id": 16049214962,
+        "name": "spatial-evidence-part-002-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 314623697,
+        "digest": "sha256:09f45d771ed14e65668c25f8c1b9b0820b376a09f8c1eceafbb987d3ef411020",
+        "created_at": "2026-12-07T10:24:42Z",
+        "updated_at": "2026-12-07T10:24:42Z",
+        "expires_at": "2027-01-06T10:24:34Z",
+        "expired": false
+      },
+      {
+        "id": 16049130090,
+        "name": "public-rgbd-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 923237,
+        "digest": "sha256:eecec92eb32492e81aded63c227eb4ae4bfbdee46730dcee0654f1732133ecfd",
+        "created_at": "2026-12-07T09:52:29Z",
+        "updated_at": "2026-12-07T09:52:29Z",
+        "expires_at": "2027-01-06T09:52:27Z",
+        "expired": false
+      },
+      {
+        "id": 16049121235,
+        "name": "captured-cases-structure_texture_far-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 54735878,
+        "digest": "sha256:cf37a2719ce30e47ad808bcfde9325cce5096d05cd38ab6e55bf6a275bdade59",
+        "created_at": "2026-12-07T10:02:44Z",
+        "updated_at": "2026-12-07T10:02:44Z",
+        "expires_at": "2027-01-06T10:02:41Z",
+        "expired": false
+      },
+      {
+        "id": 16049087331,
+        "name": "metric-cases-nostructure_texture_far-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 56177965,
+        "digest": "sha256:0f4aa8475e808d1a47763df0a93aae274404cb121b45c9a150c8399f44799b62",
+        "created_at": "2026-12-07T10:08:53Z",
+        "updated_at": "2026-12-07T10:08:53Z",
+        "expires_at": "2027-01-06T10:08:50Z",
+        "expired": false
+      },
+      {
+        "id": 16048957343,
+        "name": "mapanything-ablation-rgb_224_2v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 2644597,
+        "digest": "sha256:10b717123bad9f87ed65dadab925904b3a22583a84b1ac580374aaaf8080d016",
+        "created_at": "2026-12-07T09:57:58Z",
+        "updated_at": "2026-12-07T09:57:58Z",
+        "expires_at": "2027-01-06T09:57:57Z",
+        "expired": false
+      },
+      {
+        "id": 16048927855,
+        "name": "captured-cases-nostructure_texture_far-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 50746308,
+        "digest": "sha256:b921cc5cfd874da1ac04ec5f13de24984f0ea3f293321cdd63a27ea9c4443b09",
+        "created_at": "2026-12-07T10:09:42Z",
+        "updated_at": "2026-12-07T10:09:42Z",
+        "expires_at": "2027-01-06T10:09:38Z",
+        "expired": false
+      },
+      {
+        "id": 16048835183,
+        "name": "visibility-tests",
+        "size_in_bytes": 2493,
+        "digest": "sha256:052cdf943ae8513a578bfa6bf5356ef9f6f14a46afe23a71dd3617832005b183",
+        "created_at": "2026-12-07T09:51:47Z",
+        "updated_at": "2026-12-07T09:51:47Z",
+        "expires_at": "2026-12-21T09:51:46Z",
+        "expired": false
+      },
+      {
+        "id": 16048785411,
+        "name": "visibility-stress-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 865277,
+        "digest": "sha256:13300db566c5696829bfa3767da4421f580f00589f228dd1a6a71f91069b69e9",
+        "created_at": "2026-12-07T09:52:14Z",
+        "updated_at": "2026-12-07T09:52:14Z",
+        "expires_at": "2027-01-06T09:52:12Z",
+        "expired": false
+      },
+      {
+        "id": 16048578406,
+        "name": "mapanything-ablation-known_k_518_4v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 16074318,
+        "digest": "sha256:e7acb340a8b32b1d91a298c13f9063f0854e6b701d1c6bd699636d9d74271e01",
+        "created_at": "2026-12-07T10:09:45Z",
+        "updated_at": "2026-12-07T10:09:45Z",
+        "expires_at": "2027-01-06T10:09:30Z",
+        "expired": false
+      },
+      {
+        "id": 16048554286,
+        "name": "mapanything-ablation-known_k_224_2v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 2159888,
+        "digest": "sha256:22148ad8a7c41ca5d77955138fae0e67982a04942fbe40a6e5b45215289b9409",
+        "created_at": "2026-12-07T10:01:04Z",
+        "updated_at": "2026-12-07T10:01:04Z",
+        "expires_at": "2027-01-06T10:01:02Z",
+        "expired": false
+      },
+      {
+        "id": 16048404395,
+        "name": "mapanything-ablation-rgb_224_4v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 4382418,
+        "digest": "sha256:609e11d194901e41eff36183795c14cf053dfdad5ee324ff5f5d4f56b5172e0d",
+        "created_at": "2026-12-07T09:58:50Z",
+        "updated_at": "2026-12-07T09:58:50Z",
+        "expires_at": "2027-01-06T09:58:48Z",
+        "expired": false
+      },
+      {
+        "id": 16048333930,
+        "name": "captured-summary-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 125617,
+        "digest": "sha256:2715e5b5fc72bf9338b7dbdc7d219d2a542b3c1d9125e1055ca3d2d9e0244164",
+        "created_at": "2026-12-07T10:11:03Z",
+        "updated_at": "2026-12-07T10:11:03Z",
+        "expires_at": "2027-01-06T10:11:02Z",
+        "expired": false
+      },
+      {
+        "id": 16048134683,
+        "name": "mapanything-ablation-rgb_518_4v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 16279208,
+        "digest": "sha256:34f476637045397bf8115e96a18a1acc20def918201c172e1c8f4fed9027e27c",
+        "created_at": "2026-12-07T10:05:25Z",
+        "updated_at": "2026-12-07T10:05:25Z",
+        "expires_at": "2027-01-06T10:05:23Z",
+        "expired": false
+      },
+      {
+        "id": 16048108333,
+        "name": "mapanything-ablation-rgb_518_2v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 8179536,
+        "digest": "sha256:a227473b7ae2b05751fc5ce458f7b3a48d79a9be5699e7b5fa4eeb9fe393d5f8",
+        "created_at": "2026-12-07T10:04:22Z",
+        "updated_at": "2026-12-07T10:04:22Z",
+        "expires_at": "2027-01-06T10:04:21Z",
+        "expired": false
+      },
+      {
+        "id": 16048078200,
+        "name": "metric-cases-structure_texture_far-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 56775427,
+        "digest": "sha256:ba8a65a4ce046e18a1fc40903967390198d725fb6ec49498256ddf8d3b40b188",
+        "created_at": "2026-12-07T10:02:16Z",
+        "updated_at": "2026-12-07T10:02:16Z",
+        "expires_at": "2027-01-06T10:02:13Z",
+        "expired": false
+      },
+      {
+        "id": 16047979429,
+        "name": "model-contract-tests",
+        "size_in_bytes": 2230,
+        "digest": "sha256:783d9f89f0c0d13a95b8e16013e4ada91b8bf4983f523c2bb77d9963616773bc",
+        "created_at": "2026-12-07T09:51:31Z",
+        "updated_at": "2026-12-07T09:51:31Z",
+        "expires_at": "2026-12-21T09:51:30Z",
+        "expired": false
+      },
+      {
+        "id": 16047933133,
+        "name": "geometry-tests",
+        "size_in_bytes": 4522,
+        "digest": "sha256:00172a82393ad40c29f1c8a41ad2301ce465c5a4334e56f2b774511c2ba6461a",
+        "created_at": "2026-12-07T09:51:35Z",
+        "updated_at": "2026-12-07T09:51:35Z",
+        "expires_at": "2026-12-21T09:51:34Z",
+        "expired": false
+      },
+      {
+        "id": 16047889449,
+        "name": "mapanything-ablation-known_k_224_4v-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 3807782,
+        "digest": "sha256:87b1b051df56fbcbc6ac3d5fb9ddbc7edcb42293ff280d305275cd2736aee28a",
+        "created_at": "2026-12-07T10:01:16Z",
+        "updated_at": "2026-12-07T10:01:16Z",
+        "expires_at": "2027-01-06T10:01:15Z",
+        "expired": false
+      },
+      {
+        "id": 16047779862,
+        "name": "python-tests",
+        "size_in_bytes": 19062,
+        "digest": "sha256:2214ada91fc64c17ca5e312fdc713421e1e56fa782fb9095c1018c02e212014b",
+        "created_at": "2026-12-07T09:51:36Z",
+        "updated_at": "2026-12-07T09:51:36Z",
+        "expires_at": "2026-12-21T09:51:35Z",
+        "expired": false
+      },
+      {
+        "id": 16047762259,
+        "name": "consensus-stress-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 3204206,
+        "digest": "sha256:296bebf2f27fecbde92587095bf4883707285e4a06be2c10e58767579e775e50",
+        "created_at": "2026-12-07T09:52:20Z",
+        "updated_at": "2026-12-07T09:52:20Z",
+        "expires_at": "2027-01-06T09:52:18Z",
+        "expired": false
+      },
+      {
+        "id": 16047248454,
+        "name": "native-python-tests",
+        "size_in_bytes": 503,
+        "digest": "sha256:6a609177544ccc24edf84b9450f6107beb02966fe28c26c25f8857204d015cbe",
+        "created_at": "2026-12-07T09:51:47Z",
+        "updated_at": "2026-12-07T09:51:47Z",
+        "expires_at": "2026-12-21T09:51:46Z",
+        "expired": false
+      },
+      {
+        "id": 16046984484,
+        "name": "synthetic-geometry-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 173434,
+        "digest": "sha256:41adece083902f993112d57c91abcfc9496a2cd968afd4c0923c96380bb340ce",
+        "created_at": "2026-12-07T09:51:46Z",
+        "updated_at": "2026-12-07T09:51:46Z",
+        "expires_at": "2027-01-06T09:51:45Z",
+        "expired": false
+      },
+      {
+        "id": 16046853900,
+        "name": "mapanything-cpu-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 2564549,
+        "digest": "sha256:7c443a5726aa3c579fa208ada02c278c5828f9b453b4564b8bab8be9624dec92",
+        "created_at": "2026-12-07T09:54:44Z",
+        "updated_at": "2026-12-07T09:54:44Z",
+        "expires_at": "2027-01-06T09:54:43Z",
+        "expired": false
+      },
+      {
+        "id": 16046828718,
+        "name": "cvrn-cpu-4171b47a5356a1453ea741f98f1012156065cd86",
+        "size_in_bytes": 68478,
+        "digest": "sha256:52712dafca11794ebd4ac1df522f0da3962802f842dc1eeabe8d3eb982a698f9",
+        "created_at": "2026-12-07T09:51:53Z",
+        "updated_at": "2026-12-07T09:51:53Z",
+        "expires_at": "2027-01-06T09:51:52Z",
+        "expired": false
+      }
+    ],
+    "artifact_count": 44,
+    "artifact_listing_complete": true,
+    "total_artifact_bytes": 4495058158,
+    "artifact_payloads_downloaded_for_independent_audit": false,
+    "snapshot_retrieved_at_utc": "2026-12-07 10:25:53 UTC",
+    "source_snapshot_sha256": "8de9714c77313cbc8941cf2491b9f352e0bce5b11a5b841b034125536df642ca",
+    "note": "This unchanged historical CI verifies compatibility. Its complete job and artifact metadata are retained here; the 44 artifact payloads were not downloaded as a second independent study. Diagnostic metrics remain based on the byte-pinned Run73 source."
+  },
+  "interpretation": "The new workflow replays retained Run73 evidence; the separate existing CI reruns historical model experiments. Neither passing execution nor matching arrays establishes improved algorithm quality, complete-object reconstruction or printability.",
+  "binary_evidence_retention": "binary_evidence_retention.json",
+  "existing_full_ci_merge_checkout": {
+    "sha": "4171b47a5356a1453ea741f98f1012156065cd86",
+    "tree_sha": "f82604f5e9168a0ec6d26d83f3e2379dd531d1f1",
+    "parent_shas": [
+      "bad9c0cad0729788b60961c2f7c1fcf37133b7af",
+      "19e09a3539972b69d51ffaed195b3d752a9cd3e1"
+    ],
+    "matches_production_tree": true
+  }
+}

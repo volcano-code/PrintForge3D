@@ -1,0 +1,74 @@
+{
+  "schema_version": "printforge-binary-evidence-retention-v1",
+  "saved_date": "2026-12-07",
+  "scope": "Six exact Run73 transport ZIPs, its original review ZIP, and the exact Phase29 retained-evidence artifact ZIP.",
+  "retained_copy": {
+    "audience": "owner-private",
+    "save_receipts": "all eight succeeded",
+    "returned_sizes_match_sources": true,
+    "source_sha256_checked_before_upload": true,
+    "remote_round_trip_sha256_checked": false,
+    "private_access_identifiers_omitted_from_public_git": true
+  },
+  "files": [
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_000.zip",
+      "size_bytes": 314623697,
+      "sha256": "af4688ac118bac2853b524e9f50eec4280f4e66e85d8a5acc85775efca3ee4fd"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_001.zip",
+      "size_bytes": 314623697,
+      "sha256": "f9dea7832462fcfc4188ff9dea9437e05ceb5a6ee8cc515e35fed8db979245c7"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_002.zip",
+      "size_bytes": 314623697,
+      "sha256": "0c8ce378219c055a1f4f44e4397ad1ce8218e4572c8a2454d397dd196c17243d"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_003.zip",
+      "size_bytes": 314623697,
+      "sha256": "348543df96e31f97d3cee54184ae78fbc929bbca8ce1ebcd59d3b2b24ff40803"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_004.zip",
+      "size_bytes": 314623697,
+      "sha256": "c9608ac8c0cdc27bc46c9782464cd2a9941801480a3a99a2a68976e987588e77"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_part_005.zip",
+      "size_bytes": 54036141,
+      "sha256": "2c99d3cc8f73d78eb3db990c012ccb80e4921c975af3bc1c81206565bb7bc786"
+    },
+    {
+      "name": "PrintForge3D_Phase28_Run73_review.zip",
+      "size_bytes": 5732862,
+      "sha256": "a2de907823e94eaea8f7942d949673cb6209c75dfe5332b8d0ca1ac07429942e"
+    },
+    {
+      "name": "PrintForge3D_Phase29_Run47794082486_evidence.zip",
+      "size_bytes": 32487242,
+      "sha256": "9432167d42d35dee371d86fbf7bfeeebe3b98df315b4cf3e7fb8dc4025bc7042"
+    }
+  ],
+  "reassembled_run73_archive": {
+    "size_bytes": 1626849244,
+    "sha256": "74bacdb94b2726c03e12aa42782aa8fc1c29dfa3f222cf1b052954a302febdf2",
+    "files": 233,
+    "source_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47330137099"
+  },
+  "original_actions_expiration": {
+    "run73_transport": "2027-01-03T12:33:37Z to 2027-01-03T12:34:12Z",
+    "phase29_evidence": "2027-03-07T09:50:37Z"
+  },
+  "boundary": "Private retained copies preserve an owner recovery path beyond the original Actions artifact retention. They do not extend GitHub expiration, create a permanent public mirror, or grant CI automatic access after expiration.",
+  "reassembly_tool": "scripts/research/phase28/reassemble_artifact.py",
+  "reassembly_cli_arguments": [
+    "--parts",
+    "--archive",
+    "--output",
+    "--audit"
+  ],
+  "total_saved_bytes": 1665374730
+}

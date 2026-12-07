@@ -206,8 +206,14 @@ Review artifact ID: `15841209249`; ZIP SHA-256:
 The complete raw archive SHA-256 is
 `74bacdb94b2726c03e12aa42782aa8fc1c29dfa3f222cf1b052954a302febdf2`.
 GitHub lists the original artifacts as expiring on 2027-01-03 around 12:34 UTC.
-The 1.63 GB raw archive is not committed to Git; retain or export it before that
-date when long-term byte-for-byte reproduction is required.
+The 1.63 GB raw archive is not committed to Git. During the Phase 2.9 evidence
+closure on 2026-12-07, all six exact transport ZIPs and this original review ZIP
+were saved separately as owner-private retained files. The
+[binary retention record](phase29/binary_evidence_retention.json) records their
+names, sizes, source SHA256 values and successful save receipts without exposing
+private access identifiers. This preserves an owner recovery path; it does not
+extend Actions retention, publish a permanent public mirror or grant future CI
+automatic access after the original artifacts expire.
 
 The following commands run in a cloud executor on downloaded artifacts; they
 perform no model inference. Set `SPATIAL_ROOT` to the reassembled

@@ -25,7 +25,8 @@ The user's local GPU is not required.
   The original research workflow is retained; an additional workflow verifies
   retained evidence and task recovery without needing another model inference.
 
-See [OBJECT_PIPELINE.md](OBJECT_PIPELINE.md),
+See the [Phase 2.9 delivery and cloud verification](research/PHASE_2_9_RESULTS.md),
+[OBJECT_PIPELINE.md](OBJECT_PIPELINE.md),
 [Phase 2.8 results](research/PHASE_2_8_RESULTS.md), and
 [Phase 2.9 diagnostic results](research/PHASE_2_9_DIAGNOSTICS.md).
 Final validation counts and exact GitHub runs belong to the milestone result
