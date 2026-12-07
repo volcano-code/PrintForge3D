@@ -1,0 +1,152 @@
+name: Phase 2.9 retained evidence and object pipeline
+
+on:
+  push:
+    branches: [research/cloud-first-phase2-9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase29-retained-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  object-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev,image-geometry]"
+      - name: All unit tests including object task recovery and four-way attribution
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: python -m pytest -q tests/unit --junitxml=artifacts/phase29-unit.xml
+      - run: python -m ruff check src tests
+      - name: Retained-evidence verifier corruption and analytic self-checks
+        run: |
+          python -m pip install scipy==1.17.0
+          python scripts/research/phase28/reassemble_artifact.py --self-test
+          python -O scripts/research/phase28/verify_spatial_meshes.py --self-test
+          python -O scripts/research/phase28/verify_spatial_metrics.py --self-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase29-unit-${{ github.sha }}
+          path: artifacts/phase29-unit.xml
+          retention-days: 30
+
+  retained-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PRINTFORGE_SOURCE_SHA: ${{ github.sha }}
+      PRINTFORGE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[public-data]" numpy==2.2.6 scipy==1.17.0
+      - name: Download pinned Run 73 transport part 0
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-000-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/000/extracted
+      - name: Download pinned Run 73 transport part 1
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-001-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/001/extracted
+      - name: Download pinned Run 73 transport part 2
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-002-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/002/extracted
+      - name: Download pinned Run 73 transport part 3
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-003-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/003/extracted
+      - name: Download pinned Run 73 transport part 4
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-004-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/004/extracted
+      - name: Download pinned Run 73 transport part 5
+        uses: actions/download-artifact@v4
+        with:
+          name: spatial-evidence-part-005-59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          run-id: 47330137099
+          github-token: ${{ github.token }}
+          path: artifacts/phase28-parts/005/extracted
+      - name: Fetch original review ZIP and its GitHub metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/volcano-code/PrintForge3D/actions/artifacts/15841209249 > artifacts/phase28-artifact-metadata.json
+          gh api repos/volcano-code/PrintForge3D/actions/artifacts/15841209249/zip > artifacts/phase28-review.zip
+      - name: Verify source identities and every part, file hash and CRC
+        run: >-
+          python scripts/research/phase28/reassemble_artifact.py
+          --parts artifacts/phase28-parts --archive artifacts/phase28-full.zip
+          --output artifacts/phase28-spatial --audit artifacts/phase29-audits/transport.json
+      - name: Recompute spatial rule and macro arithmetic from retained report rows
+        run: >-
+          python scripts/research/phase28/verify_spatial_report.py
+          --review-zip artifacts/phase28-review.zip
+          --artifact-metadata artifacts/phase28-artifact-metadata.json
+          --output artifacts/phase29-audits/report.json
+      - name: Independently recompute all retained dense metrics and exact fallbacks
+        run: >-
+          python scripts/research/phase28/verify_spatial_metrics.py
+          --root artifacts/phase28-spatial --output artifacts/phase29-audits/metrics.json
+          --expected-source-commit bad9c0cad0729788b60961c2f7c1fcf37133b7af
+          --expected-checkout-commit 59636a0bd0d6acd28752a32c5a449c4e10fd034d
+          --expected-run-id 47330137099
+          --expected-package-sha256 aa113ad9eabea76c9091a483f41b7d50f0476f6d687a028d51d086c34427630f
+          --expected-protocol-sha256 ea8034ee6bc45946602e6ffcae2f741dcc8969dee0b82cd9e5bcc96d6725c2d8
+      - name: Independently check topology and ordered triangle preservation
+        run: >-
+          python -O scripts/research/phase28/verify_spatial_meshes.py
+          --root artifacts/phase28-spatial --output artifacts/phase29-audits/meshes.json
+          --expected-source-commit bad9c0cad0729788b60961c2f7c1fcf37133b7af
+          --expected-run-id 47330137099
+      - name: Attribute every fixed candidate without changing production selection
+        run: >-
+          python scripts/research/phase29/attribute_corrections.py
+          --root artifacts/phase28-spatial
+          --output artifacts/phase29-audits/correction_attribution.json
+      - name: Replay retained real predictions through resumable object tasks
+        run: >-
+          python scripts/research/phase29/replay_object_pipeline.py
+          --root artifacts/phase28-spatial --output artifacts/phase29-replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase29-reviewed-evidence-${{ github.sha }}
+          path: |
+            artifacts/phase29-audits/
+            artifacts/phase29-replay/
+          retention-days: 90

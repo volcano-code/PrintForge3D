@@ -4,7 +4,14 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.6:** A fixed four-view geometry study adds explicit pinhole reconstruction, hard first-pair poses, RGB landmark triangulation, additional-view PnP and per-view image-geometric depth calibration. A six-stage ladder on both baseline-calibrated and native metric predictions separates the effects of ray, pose and depth changes. The first pair uses reference-derived simulated measurements; sensor depth and later reference poses remain evaluation-only. All 30 previous CI jobs remain, plus one CPU geometry job retaining every stage, fallback, error decomposition and paired mesh. Consult the exact run for outcomes; physical scale, full surfaces and printability remain unverified.
+> **Project status — Phase 2.9:** The research branch adds resumable object tasks,
+> explicit input/scale provenance, real TSDF-to-mesh stages, and retained-output
+> four-way correction diagnostics. Phase 2.8 results are now archived with
+> independent numerical and mesh audits: the spatial rule does not qualify for
+> default promotion. Complete-object coverage, physical scale and printability
+> remain unverified. See [current status](docs/CLOUD_FIRST_STATUS.md),
+> [object task guide](docs/OBJECT_PIPELINE.md), and
+> [Phase 2.8 results](docs/research/PHASE_2_8_RESULTS.md).
 
 ## Goals
 
@@ -17,31 +24,21 @@ PrintForge3D is an eight-week engineering and research project targeting reliabl
 
 ## Pipeline direction
 
-```text
-Multi-view RGB + camera metadata
-              |
-              v
-     COLMAP SfM / MVS baseline
-              |                     Learned reconstruction (optional)
-              +-------------------------------+
-                              |
-                              v
-               Cross-view reliability estimates
-                              |
-                              v
-                 Uncertainty-aware fusion
-                              |
-                              v
-                 Surface / mesh extraction
-                              |
-                              v
-             Mesh validation and repair proposals
-                              |
-                              v
-        Printability checks -> STL / 3MF export
+```mermaid
+flowchart TD
+    I["RGB images and task manifest"] --> B{"Prediction source"}
+    B --> M["Pinned MapAnything CPU"]
+    B --> P["Retained prediction bundle"]
+    M --> V["Validated reconstruction batch"]
+    P --> V
+    V --> F["CPU TSDF fusion"]
+    F --> G["Raw mesh and optional vertex split"]
+    G --> R["OBJ and quality report"]
+    R -.-> N["Planned: complete-object and print validation"]
 ```
 
-The first implementation prioritizes a measurable COLMAP baseline. A neural rendering representation such as 3D Gaussian Splatting is not treated as a watertight solid model by itself.
+
+The existing COLMAP sparse runner remains available separately. The current object task connects the retained or learned reconstruction contract to the implemented CPU geometry path; the final validation node is planned work.
 
 ## Repository layout
 

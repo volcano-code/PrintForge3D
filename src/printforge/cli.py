@@ -146,12 +146,19 @@ def build_parser() -> argparse.ArgumentParser:
     external.add_argument("--family", choices=("known_k", "pose_metric"), required=True)
     for name in ("output", "cache", "source-dir", "torch-home", "hf-home"):
         external.add_argument(f"--{name}", type=Path, required=True)
+    from printforge.object_pipeline.cli import add_object_commands
+
+    add_object_commands(sub)
     return parser
 
 
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.command in {"object-validate", "object-run"}:
+        from printforge.object_pipeline.cli import run_object_command
+
+        return run_object_command(args, parser)
     if args.command == "mapanything-spatial-summary":
         from printforge.evaluation.spatial_summary import summarize_spatial
 
