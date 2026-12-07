@@ -1,6 +1,64 @@
-# Cloud-first status — Phase 2.6
+# Cloud-first status — Phase 2.9
+
+## Current branch and delivery boundary
+
+The active implementation is on `research/cloud-first-phase2-9`, stacked on
+Phase 2.8 source `bad9c0cad0729788b60961c2f7c1fcf37133b7af`. Research branches are
+not equivalent to `main`; this milestone does not merge or promote a correction
+policy. Development and verification use the cloud workspace and GitHub Actions.
+The user's local GPU is not required.
 
 ## Implemented in this milestone
+
+- A strict object input contract with content hashes, masks/calibration checks,
+  explicit RGB-only/measured-baseline/reference-assisted modes, and repeated
+  input verification.
+- A real `prediction → fusion → mesh → report` task runner with persistent stage
+  state, atomic writes, source/runtime/cache identities, failed-stage recovery,
+  exact artifact checks, raw/derived meshes and explicit quality limits.
+- `printforge object-validate` and `printforge object-run`, supporting explicit
+  retained NPZ inputs and lazy loading of the existing pinned CPU adapter.
+- Post-hoc four-way diagnosis of source, pose-only, depth-only and joint retained
+  candidates. Its protocol is separate from production acceptance, and no
+  reference-based candidate selection is introduced.
+- Phase 2.8.1 results and independent transport/report/dense-metric/mesh audits.
+  The original research workflow is retained; an additional workflow verifies
+  retained evidence and task recovery without needing another model inference.
+
+See [OBJECT_PIPELINE.md](OBJECT_PIPELINE.md),
+[Phase 2.8 results](research/PHASE_2_8_RESULTS.md), and
+[Phase 2.9 diagnostic results](research/PHASE_2_9_DIAGNOSTICS.md).
+Final validation counts and exact GitHub runs belong to the milestone result
+record and PR, not to this implementation inventory.
+
+## Phase 2.8 evidence and decision
+
+The completed Run 73 (`47330137099`) used production source `bad9c0ca` and
+35 successful jobs. Its report covered five scenes, 50 derived cases, 100
+comparisons and 40 view decisions. The subsequent independent audit checked
+233 exact retained files, 40,577 report arithmetic assertions, 86,424 metric
+assertions, and 892,368 ordered mesh triangles. These are distinct, overlapping
+checks, not additive tests or statistical samples.
+
+The fixed spatial rule reduces accepted decisions from 13 to 3. It still accepts
+the two known harmful structured-scene baseline anchor corrections, rejects
+8 additional beneficial candidates, and blocks 2 additional harmful candidates.
+It does not increase pose coverage. All 20 raw and fan-split meshes remain open.
+The results do not support promoting this rule to the default.
+
+## Current capability limits
+
+The retained real-data object-task smoke is a four-frame TUM scene integration
+replay, not a new complete-object dataset or an inference benchmark. Predicted
+metre units and supplied baseline alignment remain distinct from independently
+verified physical scale. The runner does not certify complete coverage, surface
+accuracy, watertight geometry or printable output. Its first mask path requires
+an explicitly declared original prediction pixel grid; general resize/crop mask
+mapping is not implemented. The initial optional CPU model command is bounded
+to 12 views. C++ acceleration, full-object data, a user-facing preview application,
+slicer integration and physical printing remain subsequent work.
+
+## Retained from Phase 2.6
 
 Phase 2.6 implements explicit calibrated pinhole geometry and RGB-supported
 metric refinement. The four-view study uses the same three captured scenes and

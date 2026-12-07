@@ -1,0 +1,1495 @@
+{
+  "passed": true,
+  "expected_provenance": {
+    "source_commit": "bad9c0cad0729788b60961c2f7c1fcf37133b7af",
+    "checkout_commit": "59636a0bd0d6acd28752a32c5a449c4e10fd034d",
+    "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47330137099",
+    "python_package_sha256": "aa113ad9eabea76c9091a483f41b7d50f0476f6d687a028d51d086c34427630f",
+    "working_tree_dirty": false
+  },
+  "expected_protocol_sha256": "ea8034ee6bc45946602e6ffcae2f741dcc8969dee0b82cd9e5bcc96d6725c2d8",
+  "verified_parts": [
+    {
+      "index": 0,
+      "file": "part-000/data.bin",
+      "offset": 0,
+      "size_bytes": 314572800,
+      "sha256": "d9384f58337c5e118e8cc320ba1dd8f7a2bff214db57a40785cd8d5c964f8dbe"
+    },
+    {
+      "index": 1,
+      "file": "part-001/data.bin",
+      "offset": 314572800,
+      "size_bytes": 314572800,
+      "sha256": "bb7fa0fb4edc7aaede3b2c42c1d102bae8634f65294e8f737a46d2ceb3800307"
+    },
+    {
+      "index": 2,
+      "file": "part-002/data.bin",
+      "offset": 629145600,
+      "size_bytes": 314572800,
+      "sha256": "5c44b7f6187c0bc1f828719458e17ff477dbc3cefe3b1231b14aebfb129dccff"
+    },
+    {
+      "index": 3,
+      "file": "part-003/data.bin",
+      "offset": 943718400,
+      "size_bytes": 314572800,
+      "sha256": "60a11c8f7d35c209d8812351a3908e78e93e4316d64ecf2e34b7daa21799f015"
+    },
+    {
+      "index": 4,
+      "file": "part-004/data.bin",
+      "offset": 1258291200,
+      "size_bytes": 314572800,
+      "sha256": "66ce0fc1949fbdfc5823117171e92fb000a7218198cd0511207684ff425a451e"
+    },
+    {
+      "index": 5,
+      "file": "part-005/data.bin",
+      "offset": 1572864000,
+      "size_bytes": 53985244,
+      "sha256": "176f76b20375354296e7f28807c0cf99dbec5746f0aa8465c0c1dae4fd343b77"
+    }
+  ],
+  "manifest_sha256": "05ab7e435d0043038162476cf669e6686b4764fcba5044803fdc741db2d6e7ee",
+  "manifest_bytes": 50649,
+  "archive": {
+    "format": "ZIP_STORED",
+    "size_bytes": 1626849244,
+    "sha256": "74bacdb94b2726c03e12aa42782aa8fc1c29dfa3f222cf1b052954a302febdf2",
+    "file_count": 233
+  },
+  "source_report": {
+    "sha256": "854ecc829683956e95b2bf6929b566609331156ec42dc70d328d3e5f488177f1",
+    "protocol_sha256": "ea8034ee6bc45946602e6ffcae2f741dcc8969dee0b82cd9e5bcc96d6725c2d8",
+    "provenance": {
+      "source_commit": "bad9c0cad0729788b60961c2f7c1fcf37133b7af",
+      "checkout_commit": "59636a0bd0d6acd28752a32c5a449c4e10fd034d",
+      "working_tree_dirty": false,
+      "github_run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/47330137099",
+      "python_package_sha256": "aa113ad9eabea76c9091a483f41b7d50f0476f6d687a028d51d086c34427630f",
+      "environment": {
+        "python": "3.12.16",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      }
+    },
+    "status": "completed",
+    "passed": true
+  },
+  "extraction": {
+    "file_count": 233,
+    "expanded_bytes": 1626801342,
+    "files": [
+      {
+        "path": "comparison.csv",
+        "size_bytes": 83359,
+        "sha256": "427cd8b663f5ab45e8f65273681ae6f4ce6a4a95557cd38b6a55a4f1461d47bc",
+        "crc32": "57bde9c4"
+      },
+      {
+        "path": "comparison.md",
+        "size_bytes": 12279,
+        "sha256": "61aeba6c2245e73aa64ba467b20182693eefaf0b54214f01c4bc3230df697f62",
+        "crc32": "9c24ec5c"
+      },
+      {
+        "path": "report.json",
+        "size_bytes": 52018712,
+        "sha256": "854ecc829683956e95b2bf6929b566609331156ec42dc70d328d3e5f488177f1",
+        "crc32": "048cbffa"
+      },
+      {
+        "path": "scenes/cabinet/baseline_hard_pair_518_4v/case.json",
+        "size_bytes": 21123,
+        "sha256": "606a4b32810ad75e396eaf103ea3a22fb06f0b190524c6da6b962c0e05fa1deb",
+        "crc32": "4ebe7569"
+      },
+      {
+        "path": "scenes/cabinet/baseline_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 1767513,
+        "sha256": "79430ac804163ec50ab8097fa943043748b0403dabd3a48298c8cd0f171895cf",
+        "crc32": "07d64c3f"
+      },
+      {
+        "path": "scenes/cabinet/baseline_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1733728,
+        "sha256": "2feb7b4040bdb04ecd43ad5f110b6355f2538de1085b1eb68a625a0cfe40ef34",
+        "crc32": "2a0580c1"
+      },
+      {
+        "path": "scenes/cabinet/baseline_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 27103750,
+        "sha256": "8b9190a932e3717a3f7390b755742aff641bd205e6d92db07f02759c005109c7",
+        "crc32": "29163437"
+      },
+      {
+        "path": "scenes/cabinet/baseline_learned_518_4v/case.json",
+        "size_bytes": 10945,
+        "sha256": "f30cd4d19218efc19cfc246b424ecb4389102b20d847e85df6880210923fd74e",
+        "crc32": "a6f70cc6"
+      },
+      {
+        "path": "scenes/cabinet/baseline_learned_518_4v/predictions.npz",
+        "size_bytes": 27201756,
+        "sha256": "2b1c58eef970b468457414d776c8d57f037bd461e79a3fbc2ab191c1cfe7fffb",
+        "crc32": "a75e79f8"
+      },
+      {
+        "path": "scenes/cabinet/baseline_source_evaluation.npz",
+        "size_bytes": 6622594,
+        "sha256": "22261cb011436743007160666b8c90f619641e7c7bc33df0a7f7cd8fd762608c",
+        "crc32": "a9ccb152"
+      },
+      {
+        "path": "scenes/cabinet/baseline_source_predictions.npz",
+        "size_bytes": 14202368,
+        "sha256": "aa5bdc80966a546cd59c254dad1476ca2b40bc61b1138b7be079d61a08695e92",
+        "crc32": "0ef99e88"
+      },
+      {
+        "path": "scenes/cabinet/baseline_source_report.json",
+        "size_bytes": 561079,
+        "sha256": "55f43d23272baf0a6701f7cea9aa20166c8552d52ef16bd6657ce05b41063d50",
+        "crc32": "e86d8ebf"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 56985,
+        "sha256": "46a572fcf35369dcba1490637a62198a604ded099c5a3ed332053f83d59749dd",
+        "crc32": "bd363ae5"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 27103750,
+        "sha256": "8b9190a932e3717a3f7390b755742aff641bd205e6d92db07f02759c005109c7",
+        "crc32": "29163437"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_guarded_518_4v/case.json",
+        "size_bytes": 56969,
+        "sha256": "c69355c4b54459693e2522bd6e390d3741af09a1beb571e39a90b43d13c5766a",
+        "crc32": "7d15abb4"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 27103750,
+        "sha256": "8b9190a932e3717a3f7390b755742aff641bd205e6d92db07f02759c005109c7",
+        "crc32": "29163437"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 93421,
+        "sha256": "6187c071023f9c974b4a6cc27bc2a0f2398cbc0ff81c153ad32f94ffa10884c2",
+        "crc32": "33b84ab4"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 1767513,
+        "sha256": "79430ac804163ec50ab8097fa943043748b0403dabd3a48298c8cd0f171895cf",
+        "crc32": "07d64c3f"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1733728,
+        "sha256": "2feb7b4040bdb04ecd43ad5f110b6355f2538de1085b1eb68a625a0cfe40ef34",
+        "crc32": "2a0580c1"
+      },
+      {
+        "path": "scenes/cabinet/baseline_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 27103750,
+        "sha256": "8b9190a932e3717a3f7390b755742aff641bd205e6d92db07f02759c005109c7",
+        "crc32": "29163437"
+      },
+      {
+        "path": "scenes/cabinet/inputs/groundtruth.txt",
+        "size_bytes": 264321,
+        "sha256": "9e226144820ebd28d34652ef4920e9a559511ac679ba2977b25bc3b709c222b3",
+        "crc32": "aebf441c"
+      },
+      {
+        "path": "scenes/cabinet/inputs/metric_inputs.json",
+        "size_bytes": 2969,
+        "sha256": "3cd2ef7851e3ada71f0008a5d73987baf1bfd5ba5a124d747f576fc6cd1ccd45",
+        "crc32": "81b65735"
+      },
+      {
+        "path": "scenes/cabinet/inputs/rgb_0.png",
+        "size_bytes": 389863,
+        "sha256": "9d22abf11a6821df02d996033ee089e0f3fdb227cb89012694a385b55ef7900e",
+        "crc32": "ad3548b4"
+      },
+      {
+        "path": "scenes/cabinet/inputs/rgb_1.png",
+        "size_bytes": 379373,
+        "sha256": "1e6277b343128dcb73152035ac78f015cd1d09771671c9ef75a438ec1c42cc05",
+        "crc32": "41946bba"
+      },
+      {
+        "path": "scenes/cabinet/inputs/rgb_2.png",
+        "size_bytes": 370832,
+        "sha256": "a8d7c91c22f26df725b4378b81264d5db0e52acd09b63fe8e0c3473a1998b646",
+        "crc32": "8524834e"
+      },
+      {
+        "path": "scenes/cabinet/inputs/rgb_3.png",
+        "size_bytes": 388767,
+        "sha256": "1719aeb47fb629b9e1fd33db469fbb3cf7995ae5ee95742c6ba6af4644beab19",
+        "crc32": "6d38ce6e"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_hard_pair_518_4v/case.json",
+        "size_bytes": 22292,
+        "sha256": "4b64b42e9390ae70972d082f3287b8126737afabbf3651106cb697e04a6ac316",
+        "crc32": "2aa7368d"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 1994838,
+        "sha256": "093d9b2ca0fbb4f98b8b9295930767424d1f09db8bd58829b5c53b14f6938177",
+        "crc32": "5ac3033d"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1960115,
+        "sha256": "9f316e986b0241fed7b7d90b7396bbbac8784bd8eaba71f9c5878c6a25890dd2",
+        "crc32": "bdd30677"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 23555019,
+        "sha256": "70a0f25f9e4d40cc048f2115865e01c25602ddb3b571867e2f3e21c91da5b7b8",
+        "crc32": "581c77bd"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_learned_518_4v/case.json",
+        "size_bytes": 12078,
+        "sha256": "848a2626860e702f8cc0b6c72eedd1c4f84f3a8063f56300367792300a4fbce5",
+        "crc32": "60ea82d2"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_learned_518_4v/predictions.npz",
+        "size_bytes": 15606313,
+        "sha256": "edaebf748a87921838b46de95759c7cbd8623d0eac24dc1ab32da3920387054a",
+        "crc32": "01c9cd55"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_source_evaluation.npz",
+        "size_bytes": 6622594,
+        "sha256": "22261cb011436743007160666b8c90f619641e7c7bc33df0a7f7cd8fd762608c",
+        "crc32": "a9ccb152"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_source_predictions.npz",
+        "size_bytes": 14161199,
+        "sha256": "697e411d1eea704333b37a08b830994218440ea08e52b92379ec4595573c1b17",
+        "crc32": "b581cac7"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_source_report.json",
+        "size_bytes": 517865,
+        "sha256": "fcd396b56a4c57f83f00699496a8c0da0c862399c614edb1301b2a62b2808f45",
+        "crc32": "e3c0036a"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 58155,
+        "sha256": "f61de5a18b46402cc428c3a81dfcd3056334e4559d495052adcb0d9e9e939e7a",
+        "crc32": "26430d7f"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 23555019,
+        "sha256": "70a0f25f9e4d40cc048f2115865e01c25602ddb3b571867e2f3e21c91da5b7b8",
+        "crc32": "581c77bd"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_guarded_518_4v/case.json",
+        "size_bytes": 58139,
+        "sha256": "9e122b1cc1aecc4021f8bc6bc79deeaf018c38a5ffaf33f72b2170beef08a38e",
+        "crc32": "93127136"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 23555019,
+        "sha256": "70a0f25f9e4d40cc048f2115865e01c25602ddb3b571867e2f3e21c91da5b7b8",
+        "crc32": "581c77bd"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 94589,
+        "sha256": "de2ae0c06acf42c7a9609945c1dd056584b4de53951a0b6d81c59a1efd39c15b",
+        "crc32": "65709635"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 1994838,
+        "sha256": "093d9b2ca0fbb4f98b8b9295930767424d1f09db8bd58829b5c53b14f6938177",
+        "crc32": "5ac3033d"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1960115,
+        "sha256": "9f316e986b0241fed7b7d90b7396bbbac8784bd8eaba71f9c5878c6a25890dd2",
+        "crc32": "bdd30677"
+      },
+      {
+        "path": "scenes/cabinet/native_metric_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 23555019,
+        "sha256": "70a0f25f9e4d40cc048f2115865e01c25602ddb3b571867e2f3e21c91da5b7b8",
+        "crc32": "581c77bd"
+      },
+      {
+        "path": "scenes/cabinet/scene.json",
+        "size_bytes": 3610490,
+        "sha256": "559250072ddee072e1f2d2ab8746c75772a5ffd52a04329693f7c9903dac2a21",
+        "crc32": "22e80f96"
+      },
+      {
+        "path": "scenes/cabinet/sparse_audit.json",
+        "size_bytes": 11458,
+        "sha256": "b11f573c91f2ca3d1f6769738157de830ae778dd3064cc01fa7ea39ba6858b41",
+        "crc32": "f5f872ae"
+      },
+      {
+        "path": "scenes/cabinet/sparse_geometry.npz",
+        "size_bytes": 3341,
+        "sha256": "170cbf15b359e91f8e3e5a04af03657b00f4d1c66171a6ad5a15b2b7d52d8278",
+        "crc32": "570a94d0"
+      },
+      {
+        "path": "scenes/cabinet/track_audit.json",
+        "size_bytes": 57634,
+        "sha256": "5746e11be45aeb7c2123e31a2fd4562886f6a5c05ee238c2682ce12699708a10",
+        "crc32": "c790ef85"
+      },
+      {
+        "path": "scenes/cabinet/track_geometry.npz",
+        "size_bytes": 3548,
+        "sha256": "d9b33e41cb5db04e34da3764b716ef5f68fd9bf02b9875d7644fe4db719e485f",
+        "crc32": "b5dd2d8a"
+      },
+      {
+        "path": "scenes/cabinet/track_reliability.json",
+        "size_bytes": 5186,
+        "sha256": "ad2c781fd17b00117d9e6db8434d35273e06bc1684faa95fa018573a73be42bc",
+        "crc32": "2cdf3558"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_hard_pair_518_4v/case.json",
+        "size_bytes": 21589,
+        "sha256": "ae08b4313c1ed9a298d7281bc19aa7876e26034463426e2547c3d2ae88198828",
+        "crc32": "fef47e19"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 2210355,
+        "sha256": "ee4170283265e5e2d160fa6e25b9820fde4d1e10d670f748a72c050c6df190f3",
+        "crc32": "debf94f0"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2180277,
+        "sha256": "01ef2cfa3470b465264ce0c220a9fba89144f3652917f6c575008c2d61f7292a",
+        "crc32": "220e3b77"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 25399142,
+        "sha256": "ad3ea6c6ad7ded75f2a3745e779cbe4fcbc03ee9e8ad310ff7b8441a87aa78d3",
+        "crc32": "f74bfb00"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_learned_518_4v/case.json",
+        "size_bytes": 11197,
+        "sha256": "076e8531e6b353ee86f82a450604afb8a4c14b67aed5661ff0f026317fb4bebb",
+        "crc32": "f93b075b"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_learned_518_4v/predictions.npz",
+        "size_bytes": 25440172,
+        "sha256": "986bc974c88fd60a222290d3388cb1cd0df9d34943ed8ecd8b1d4782e909ab99",
+        "crc32": "d2029b17"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_source_evaluation.npz",
+        "size_bytes": 5855637,
+        "sha256": "55dbfad89e02a90bb3d5eaf22a4b709fbc1b86a804e7fb977ed322a065e4082a",
+        "crc32": "4913ca23"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_source_predictions.npz",
+        "size_bytes": 13350831,
+        "sha256": "5b6a964a610af06d5ae9b8df7a5b3afd0867a1ca52dcf7688b38cd029990837f",
+        "crc32": "91880810"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_source_report.json",
+        "size_bytes": 103051,
+        "sha256": "4cf63ec458340c77f2bef46ed7aef9073ddc2a359e75e01783cef0f232c7386e",
+        "crc32": "80a57629"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 649354,
+        "sha256": "bb3e3605f86a0ff6cc038960548f6b60a62baeacd9773f6157784a9cb4ae7541",
+        "crc32": "4095935d"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 25395874,
+        "sha256": "48a09dc73fbdc5d71b89741182d5dc81aa74a10f5e8c088bca13b1b66b0adde0",
+        "crc32": "e64eee71"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_guarded_518_4v/case.json",
+        "size_bytes": 649327,
+        "sha256": "2216ceafea3f788047507ed2899131f7fa2ad1a0f42906832f35cf099d0ae9a2",
+        "crc32": "44809ff6"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 25396798,
+        "sha256": "a569db4dd1a8a67a669f8a777249db457c75fa589e61a1ce6d3233fe05bc1a73",
+        "crc32": "60de1899"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 96315,
+        "sha256": "d594a3af992af168cb2f0985444eb0cdc1de6f162c8d0e441c28b7a1aa57de02",
+        "crc32": "9bbd81ea"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 2210355,
+        "sha256": "ee4170283265e5e2d160fa6e25b9820fde4d1e10d670f748a72c050c6df190f3",
+        "crc32": "debf94f0"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2180277,
+        "sha256": "01ef2cfa3470b465264ce0c220a9fba89144f3652917f6c575008c2d61f7292a",
+        "crc32": "220e3b77"
+      },
+      {
+        "path": "scenes/long_office_household/baseline_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 25399142,
+        "sha256": "ad3ea6c6ad7ded75f2a3745e779cbe4fcbc03ee9e8ad310ff7b8441a87aa78d3",
+        "crc32": "f74bfb00"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/groundtruth.txt",
+        "size_bytes": 592911,
+        "sha256": "e255d5d9c5bab915132c7ac5ec4e23f9f1efe98f765b0c9b26ac74e40b02533f",
+        "crc32": "e2d9ab6b"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/metric_inputs.json",
+        "size_bytes": 2999,
+        "sha256": "67078a24ea6bf948aa8e55b7f170a9b8d3d0ddc6f7d4314319fe09c03aa0322c",
+        "crc32": "a2ddee55"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/rgb_0.png",
+        "size_bytes": 471180,
+        "sha256": "7503ce561dc0ed56f6729987d6ea0b20d0dbbaaab4bf94a0c5da0af8acfad6b8",
+        "crc32": "b9fc603a"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/rgb_1.png",
+        "size_bytes": 466190,
+        "sha256": "a55c645df3d230382c221d4d369d6fcd4a584e4c2de121fefd4f3f95de3b25ea",
+        "crc32": "0452c767"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/rgb_2.png",
+        "size_bytes": 505305,
+        "sha256": "b90f0e5e645c314b1cb1990a061bb92022fdc9af6552de434ce4cf1db40a6eee",
+        "crc32": "b6e6c63d"
+      },
+      {
+        "path": "scenes/long_office_household/inputs/rgb_3.png",
+        "size_bytes": 515085,
+        "sha256": "f35067b7544f444e24905bc193c5eed61327bea5992c9e014c0189a3f6520727",
+        "crc32": "693c2e7c"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_hard_pair_518_4v/case.json",
+        "size_bytes": 22697,
+        "sha256": "f180a1205ccd31e772adc0dc2acecb9e1613fc2066bba3651b0081b4be62b894",
+        "crc32": "9db15fd4"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 2057468,
+        "sha256": "1d0a1a09b95d84046c287de05214aa63d3ca45c158c496290734ad183b2d41fb",
+        "crc32": "d3ca8b14"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2036709,
+        "sha256": "997dd59b46f799ca9ff0944bf9a05a0db9aaa377c5da72fe413ec9a92845963f",
+        "crc32": "e548df14"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 22123794,
+        "sha256": "6c809f3b989e32187ddb800cb751b19aff2816cbffbea857d7684c5e6a1d4925",
+        "crc32": "279893da"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_learned_518_4v/case.json",
+        "size_bytes": 12271,
+        "sha256": "355d859802cba1a56536e6e1805c3291dcd55ed141bd441c3c655805440d4cf0",
+        "crc32": "0bf8e781"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_learned_518_4v/predictions.npz",
+        "size_bytes": 14627349,
+        "sha256": "3fe9a27f639bed1703620f1f0fdeff096e7c853b9905898b19af7c52465e3eb6",
+        "crc32": "beadc369"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_source_evaluation.npz",
+        "size_bytes": 5855637,
+        "sha256": "55dbfad89e02a90bb3d5eaf22a4b709fbc1b86a804e7fb977ed322a065e4082a",
+        "crc32": "4913ca23"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_source_predictions.npz",
+        "size_bytes": 13369658,
+        "sha256": "63609362fa52dfed99caa486eb2ef7657df364c6b7acd92773e73dbc820baebb",
+        "crc32": "aa5e3f29"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_source_report.json",
+        "size_bytes": 106399,
+        "sha256": "df3fa8d0734949bdeb2d187fd0b0b61918297d54af3d86d20e5f57d46240824f",
+        "crc32": "76bf9e4c"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 651361,
+        "sha256": "87a84255be43c96be462ee3c2278b1f52bfe527e798d46d16d36c6c670da27c6",
+        "crc32": "bbbc716e"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 24755008,
+        "sha256": "5f3024bfceca5298941738aae18c14c601de62ae9e86e78df6e1730772e100d2",
+        "crc32": "33146063"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_guarded_518_4v/case.json",
+        "size_bytes": 651331,
+        "sha256": "f1e7491bdbc225f78a49af559a3499058971976959077c33de092076bfe1b5c2",
+        "crc32": "fb9ecf75"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 24086669,
+        "sha256": "4d1749f2f95f666893dc9f509c3bd60fa273a86140bc23a3fc850277edeba562",
+        "crc32": "0b613751"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 97208,
+        "sha256": "451cd7fb396b991541dbf75da78d3fada6f624d854b2f86c84ab3d59900f5647",
+        "crc32": "56689830"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 2057468,
+        "sha256": "1d0a1a09b95d84046c287de05214aa63d3ca45c158c496290734ad183b2d41fb",
+        "crc32": "d3ca8b14"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2036709,
+        "sha256": "997dd59b46f799ca9ff0944bf9a05a0db9aaa377c5da72fe413ec9a92845963f",
+        "crc32": "e548df14"
+      },
+      {
+        "path": "scenes/long_office_household/native_metric_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 22123794,
+        "sha256": "6c809f3b989e32187ddb800cb751b19aff2816cbffbea857d7684c5e6a1d4925",
+        "crc32": "279893da"
+      },
+      {
+        "path": "scenes/long_office_household/scene.json",
+        "size_bytes": 9135975,
+        "sha256": "3fa434991b9225fd9eb9c1168057b5310221b02431d62c6118831946a4acb156",
+        "crc32": "ab66cd14"
+      },
+      {
+        "path": "scenes/long_office_household/sparse_audit.json",
+        "size_bytes": 27099,
+        "sha256": "97f09f75a8dfdae9ef5755830563b5be6a060512b527352aea51e5db5a854ef6",
+        "crc32": "7bce8e5d"
+      },
+      {
+        "path": "scenes/long_office_household/sparse_geometry.npz",
+        "size_bytes": 8141,
+        "sha256": "de46319edf2f78032025ca93e972e6b8755d4fed71e2e450e15c203067a500fc",
+        "crc32": "adeeadf4"
+      },
+      {
+        "path": "scenes/long_office_household/track_audit.json",
+        "size_bytes": 699794,
+        "sha256": "b937b4c798a6b5cff2f9191f2621f064e1e272bb860993c1aececce1710a7498",
+        "crc32": "7368d471"
+      },
+      {
+        "path": "scenes/long_office_household/track_geometry.npz",
+        "size_bytes": 8664,
+        "sha256": "ee1b2dd26125164890ecd5f02889253358a75c8b7cef49bc3ecf69f02525ccdb",
+        "crc32": "fe45132f"
+      },
+      {
+        "path": "scenes/long_office_household/track_reliability.json",
+        "size_bytes": 227710,
+        "sha256": "237f8fb886b31184b5399623f1ea23832a5a29add7a8a9aa1be769c7da368c65",
+        "crc32": "1289fca6"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_hard_pair_518_4v/case.json",
+        "size_bytes": 21683,
+        "sha256": "f026e0ac7cbd07bbb04f0e6e736e224dd4f818623206f60caa1d2e7ef0db15cd",
+        "crc32": "a115454e"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_hard_pair_518_4v/model_raw.obj",
+        "size_bytes": 512004,
+        "sha256": "6f9572df076f8d99293bbd8259505fb8c4c18e57a62403e544e700e57f04b32a",
+        "crc32": "40592ad9"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 512004,
+        "sha256": "6f9572df076f8d99293bbd8259505fb8c4c18e57a62403e544e700e57f04b32a",
+        "crc32": "40592ad9"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 26900669,
+        "sha256": "1ed891fe4d74c7b2eac4b27ba7012dfeae69b6d043a2b0c5e4a0d96e980d76d9",
+        "crc32": "fd426ee2"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_learned_518_4v/case.json",
+        "size_bytes": 11259,
+        "sha256": "07964d00ccb9c0230cfe6ecca832b462c325c57a12492be8478e5c4860e8214a",
+        "crc32": "e737addd"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_learned_518_4v/predictions.npz",
+        "size_bytes": 26990486,
+        "sha256": "15d32bd7ffc54a24c90178b8d6755ae88af161904f1780cd75b972b8aa50acce",
+        "crc32": "03c7579a"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_source_evaluation.npz",
+        "size_bytes": 4768319,
+        "sha256": "280a76cb04d8440a3942d466f46f90715d9897a1e5dd34299097279513251b6c",
+        "crc32": "719a7b10"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_source_predictions.npz",
+        "size_bytes": 14006604,
+        "sha256": "ac8af7d91455f3e8f79707c558ea296a706739ec36cd443d303092584e050141",
+        "crc32": "5ca12e34"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_source_report.json",
+        "size_bytes": 100296,
+        "sha256": "c945203ebededa9190542aa41e04750a1e5a86ce9e5f931238fbcca300dba591",
+        "crc32": "04f4815a"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 53412,
+        "sha256": "cfd45e4f8eb24aaa95108db5ecaf99ff4ae31c57f5391ec8af9cfd1a9b350d48",
+        "crc32": "fda12b73"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 26900669,
+        "sha256": "1ed891fe4d74c7b2eac4b27ba7012dfeae69b6d043a2b0c5e4a0d96e980d76d9",
+        "crc32": "fd426ee2"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_guarded_518_4v/case.json",
+        "size_bytes": 53396,
+        "sha256": "cea6bc18b5f2349327cdc24d092ea38be47c4a5edd8f7bdaef827cd346dc4721",
+        "crc32": "7d7a687e"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 26900669,
+        "sha256": "1ed891fe4d74c7b2eac4b27ba7012dfeae69b6d043a2b0c5e4a0d96e980d76d9",
+        "crc32": "fd426ee2"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 94212,
+        "sha256": "8a0d9e4289c55883ee8addb51d2d7d31aec75c21945b5a514eb4d092d5ed044d",
+        "crc32": "307e5a2a"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_spatial_guarded_518_4v/model_raw.obj",
+        "size_bytes": 512004,
+        "sha256": "6f9572df076f8d99293bbd8259505fb8c4c18e57a62403e544e700e57f04b32a",
+        "crc32": "40592ad9"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 512004,
+        "sha256": "6f9572df076f8d99293bbd8259505fb8c4c18e57a62403e544e700e57f04b32a",
+        "crc32": "40592ad9"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/baseline_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 26900669,
+        "sha256": "1ed891fe4d74c7b2eac4b27ba7012dfeae69b6d043a2b0c5e4a0d96e980d76d9",
+        "crc32": "fd426ee2"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/groundtruth.txt",
+        "size_bytes": 108092,
+        "sha256": "b033c1a8475dbdb874f0c7ede424326f540a69099fdb2050f279245895c0f3df",
+        "crc32": "06161c86"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/metric_inputs.json",
+        "size_bytes": 2999,
+        "sha256": "9c574b951e11f711025760a04e977d4d1487aa9fc6f059e289827b687a977019",
+        "crc32": "bd168753"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/rgb_0.png",
+        "size_bytes": 352614,
+        "sha256": "175ca9acdcab7a4a87c00647fd2a8aa18981119cc29921a14c1eb9d626a552b3",
+        "crc32": "a6d276dd"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/rgb_1.png",
+        "size_bytes": 348480,
+        "sha256": "6a7c03ebd3740c5e591f1810f158c53f66103a987c80796a98b4934f28588a36",
+        "crc32": "a763b809"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/rgb_2.png",
+        "size_bytes": 356825,
+        "sha256": "52f274937f97c2228baea931d26e58820497c966450c1e5a2c6953638f8e49da",
+        "crc32": "32a6d81b"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/inputs/rgb_3.png",
+        "size_bytes": 359531,
+        "sha256": "30079816be62bcc8a24b6b50405f2d419f45852dcf317d12b163da3d1f927c90",
+        "crc32": "b2bd1d1e"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_hard_pair_518_4v/case.json",
+        "size_bytes": 22774,
+        "sha256": "f50fc847493a433fad072b285300a0339cf55bbf01a554cf068f4930a9c6b2f8",
+        "crc32": "82f0a176"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_hard_pair_518_4v/model_raw.obj",
+        "size_bytes": 1300559,
+        "sha256": "d1afccf662709a8573e5af4464b50cd7063339016fdd9281621068d118a421bf",
+        "crc32": "61666233"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1300559,
+        "sha256": "d1afccf662709a8573e5af4464b50cd7063339016fdd9281621068d118a421bf",
+        "crc32": "61666233"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 23331164,
+        "sha256": "06f5c87e1a74ce26cf19b998cf47ff752e7017a51ddc63ed7d9b2a5676204a00",
+        "crc32": "9caa8b5f"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_learned_518_4v/case.json",
+        "size_bytes": 12312,
+        "sha256": "81dc63cda964b5f550026b5e072d3e300fbe787c2aaca8e895b95abbb0f45b4f",
+        "crc32": "1821e40c"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_learned_518_4v/predictions.npz",
+        "size_bytes": 15128891,
+        "sha256": "58793cf5f60523b80fdf126efabcae2e703902eec9a2d2a996d8c8c6ce6df50f",
+        "crc32": "e4f93e22"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_source_evaluation.npz",
+        "size_bytes": 4768319,
+        "sha256": "280a76cb04d8440a3942d466f46f90715d9897a1e5dd34299097279513251b6c",
+        "crc32": "719a7b10"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_source_predictions.npz",
+        "size_bytes": 13923053,
+        "sha256": "3c8a66296060ec321f25c41d08276f8804280ca1d1114257bb753e5cb3205239",
+        "crc32": "d509c71c"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_source_report.json",
+        "size_bytes": 104365,
+        "sha256": "a20d8e21d241b95328a0eb5d73cfc0d5ca6c2d6bca3401e8fc9d5e102145749c",
+        "crc32": "9bf5c06c"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 54498,
+        "sha256": "5969d4d8ba5251a31c8cc6d6e1511890fb6d9557ad178fb26937a10ee3809d8e",
+        "crc32": "6c9d8798"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 23331164,
+        "sha256": "06f5c87e1a74ce26cf19b998cf47ff752e7017a51ddc63ed7d9b2a5676204a00",
+        "crc32": "9caa8b5f"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_guarded_518_4v/case.json",
+        "size_bytes": 54482,
+        "sha256": "f8d1c9bb56571fb2c362236985a8c03987078954fe5649b9d09b558b599bde14",
+        "crc32": "02eca9f3"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 23331164,
+        "sha256": "06f5c87e1a74ce26cf19b998cf47ff752e7017a51ddc63ed7d9b2a5676204a00",
+        "crc32": "9caa8b5f"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 95303,
+        "sha256": "1e494168ed6da58aa1bc4dc218ebd76b7a8347ed2b6c883b7a3de8fffac31e0e",
+        "crc32": "ea43cac5"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_spatial_guarded_518_4v/model_raw.obj",
+        "size_bytes": 1300559,
+        "sha256": "d1afccf662709a8573e5af4464b50cd7063339016fdd9281621068d118a421bf",
+        "crc32": "61666233"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 1300559,
+        "sha256": "d1afccf662709a8573e5af4464b50cd7063339016fdd9281621068d118a421bf",
+        "crc32": "61666233"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/native_metric_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 23331164,
+        "sha256": "06f5c87e1a74ce26cf19b998cf47ff752e7017a51ddc63ed7d9b2a5676204a00",
+        "crc32": "9caa8b5f"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/scene.json",
+        "size_bytes": 2691510,
+        "sha256": "b2495b33668d280a44561f8da6fbd59d0e05e8ba5fa6a2ff077802543af86295",
+        "crc32": "bfaca9e8"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/sparse_audit.json",
+        "size_bytes": 11550,
+        "sha256": "28f93af06e33a2f9834cb7622cdc201fd27094336fe1aa473679ffd35d03004d",
+        "crc32": "e1ac9107"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/sparse_geometry.npz",
+        "size_bytes": 3281,
+        "sha256": "8299d75da6d13310c5e0082e0ccba383fab8409baa000c254fe2b93769eef815",
+        "crc32": "5342e09d"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/track_audit.json",
+        "size_bytes": 21146,
+        "sha256": "ac232980814b76bfd39b0c9cdb457829da327c818bed5fed93cf5310f2b6d7ee",
+        "crc32": "de9392f5"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/track_geometry.npz",
+        "size_bytes": 3469,
+        "sha256": "bab78019f87d549d2831fcc7bf8a7378a0d861977be6a9bcbd5f852ca318bafa",
+        "crc32": "b7d4ce19"
+      },
+      {
+        "path": "scenes/nostructure_notexture_far/track_reliability.json",
+        "size_bytes": 3231,
+        "sha256": "deb2906f5a810885393c7d719c9bbe24eefdc034a6a843257d54ec98775015b2",
+        "crc32": "ecf52809"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_hard_pair_518_4v/case.json",
+        "size_bytes": 21557,
+        "sha256": "6b85b228991de3a10270daca2f5388e433a7e4a4d35f1128d1c0c2d7c2f6db30",
+        "crc32": "020014f5"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 2642075,
+        "sha256": "37b64f0ae5a2cd5c3c3361dda8b1e43c8d6e626685dee2f3707d5b0f07da9e18",
+        "crc32": "12890d44"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2563209,
+        "sha256": "7988e315c0227783791affb34e0d4654d3830e1c9bb48dcf09543d8a852ba226",
+        "crc32": "a483bfca"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 26706722,
+        "sha256": "073fbe36c5090dcc3b2509ea186e47440caf13dd5dd7b564d0d56008db26b812",
+        "crc32": "c091e2b2"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_learned_518_4v/case.json",
+        "size_bytes": 11193,
+        "sha256": "623dc217a116fa5b16de34e52451e74ee78ddd6dc79e9b11e121baec810befb0",
+        "crc32": "7a07acb1"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_learned_518_4v/predictions.npz",
+        "size_bytes": 26763505,
+        "sha256": "4c52c7cf935aaf76db90c26d1b77c41f8776549c5b55f45202cc5a6c4c2ffb94",
+        "crc32": "f5853050"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_source_evaluation.npz",
+        "size_bytes": 4914364,
+        "sha256": "5b2c21ec1306a070eec9239d9d816640232a45922a0e752f4f10e0f06c8dd8c3",
+        "crc32": "6274413e"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_source_predictions.npz",
+        "size_bytes": 13810933,
+        "sha256": "c56eb6f47a0ef0866eb57197fcd4bd28ef17a2eb3a3eb778b2c391e5c9a2d211",
+        "crc32": "c0b984e3"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_source_report.json",
+        "size_bytes": 197831,
+        "sha256": "84cf4b45194fa294adf3b49bc2c0216bdcf4aa6c5711881e43c0de023e662596",
+        "crc32": "a001710e"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 393384,
+        "sha256": "64da3abc8fd7ee68a387d8b4bf39d6abeb9feec9dfc46c9cdefa868d95440222",
+        "crc32": "57b53432"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 26717624,
+        "sha256": "dce21ede8b27b2e493be049b6129b7731ea650e0a797e70f5ce2c03f44123c45",
+        "crc32": "c9fa957c"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_guarded_518_4v/case.json",
+        "size_bytes": 393368,
+        "sha256": "84d191a96635fcd6515702dcd043719c29e6b39734b4a1fff26ab9e753f582f1",
+        "crc32": "99c3f90e"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 26717624,
+        "sha256": "dce21ede8b27b2e493be049b6129b7731ea650e0a797e70f5ce2c03f44123c45",
+        "crc32": "c9fa957c"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 95144,
+        "sha256": "f8b35ca4e40e115886bdc5c3d38bd4b6f37c50e49511fd7e7eada11543bf4320",
+        "crc32": "cdf48658"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 2642075,
+        "sha256": "37b64f0ae5a2cd5c3c3361dda8b1e43c8d6e626685dee2f3707d5b0f07da9e18",
+        "crc32": "12890d44"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2563209,
+        "sha256": "7988e315c0227783791affb34e0d4654d3830e1c9bb48dcf09543d8a852ba226",
+        "crc32": "a483bfca"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/baseline_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 26706722,
+        "sha256": "073fbe36c5090dcc3b2509ea186e47440caf13dd5dd7b564d0d56008db26b812",
+        "crc32": "c091e2b2"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/groundtruth.txt",
+        "size_bytes": 105695,
+        "sha256": "29ea902ab62866c77f510b672c32dc1d71c94541836528cde48aae8845904d7e",
+        "crc32": "36c88d38"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/metric_inputs.json",
+        "size_bytes": 3000,
+        "sha256": "975910bf84fe8c07e363be10c85b46b9c955d755ad7372975adfa1ee66cea8fc",
+        "crc32": "8023690a"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/rgb_0.png",
+        "size_bytes": 452510,
+        "sha256": "b91f277208df9b2970691c08624c51a7303b92c0232a3365781b9b563e47660d",
+        "crc32": "2b2c2a31"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/rgb_1.png",
+        "size_bytes": 465481,
+        "sha256": "f885b4d20c649db6242933cc1990a9fb3d48d8bd43ccac6f286489e2ca892549",
+        "crc32": "4c919b17"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/rgb_2.png",
+        "size_bytes": 449890,
+        "sha256": "36d8b8f29c94acb4b78448b95375d99fd6077b9f81a36c227991387eaa3dce94",
+        "crc32": "e22e5b90"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/inputs/rgb_3.png",
+        "size_bytes": 414744,
+        "sha256": "e2767e49e56d554c75de9cb334487033569e363bc3d6abbfa688f897ca484805",
+        "crc32": "b33e3e89"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_hard_pair_518_4v/case.json",
+        "size_bytes": 22652,
+        "sha256": "3e3d707d612468416a3d7a7fab5d5ab66fbdae1b3526e8724f9e5893c0009366",
+        "crc32": "08d1f2f1"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 4981956,
+        "sha256": "7e3c4c95265c44fb5568d4cf4ebdeb401e89d4b948c7fb28f27b1a6f18232307",
+        "crc32": "d729859a"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 4851091,
+        "sha256": "0b09e3e046fd74250a9a5013d2b69f08b6f0886ff2787737854bb1fed5dbedb2",
+        "crc32": "9b327ad1"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 22871018,
+        "sha256": "d58fcb364e220d74c9e0a471fb36833d28d0ca5274596ea5cfea2739b091b5b2",
+        "crc32": "3434b3ed"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_learned_518_4v/case.json",
+        "size_bytes": 12252,
+        "sha256": "11dfb6258deb76a76dd030a5d75d4d0ff7d44f2e7b9b9a94f94e94b9272159b9",
+        "crc32": "02ca59e2"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_learned_518_4v/predictions.npz",
+        "size_bytes": 14784514,
+        "sha256": "987528bff66b1b9761f40bd50c5f43ee2a401c97e35a5565f9fdfe5762108043",
+        "crc32": "1e0867d0"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_source_evaluation.npz",
+        "size_bytes": 4914364,
+        "sha256": "5b2c21ec1306a070eec9239d9d816640232a45922a0e752f4f10e0f06c8dd8c3",
+        "crc32": "6274413e"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_source_predictions.npz",
+        "size_bytes": 13489194,
+        "sha256": "3a88af0a2a73919e6eba8cf0dbd6b208a2cc672a1cb40678d2d86716d27e1c0c",
+        "crc32": "fd4f08bc"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_source_report.json",
+        "size_bytes": 854971,
+        "sha256": "987d68b829c18ccddbb11f116f9893e61076c0f12b40147addc0a699863e8eae",
+        "crc32": "be7ed322"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 394575,
+        "sha256": "f92f5c657d0c093595af6bbd597c5bed77dee3df60b215a33298057354309724",
+        "crc32": "7bb881bc"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 24973035,
+        "sha256": "9555623df73c83b38b548afb6b46e100524c65168767dbc048254d85fd0dd2af",
+        "crc32": "46102769"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_guarded_518_4v/case.json",
+        "size_bytes": 394559,
+        "sha256": "97b4c56b3bc35b76dd8224d8bba0a4e979eb13cdb9912bd385978eef426cf2b0",
+        "crc32": "5f003379"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 24973035,
+        "sha256": "9555623df73c83b38b548afb6b46e100524c65168767dbc048254d85fd0dd2af",
+        "crc32": "46102769"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 96320,
+        "sha256": "630c949f0af5395bb0565d7438f419862c3603feb7ac74b788ddd3513273c37c",
+        "crc32": "92174978"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 4981956,
+        "sha256": "7e3c4c95265c44fb5568d4cf4ebdeb401e89d4b948c7fb28f27b1a6f18232307",
+        "crc32": "d729859a"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 4851091,
+        "sha256": "0b09e3e046fd74250a9a5013d2b69f08b6f0886ff2787737854bb1fed5dbedb2",
+        "crc32": "9b327ad1"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/native_metric_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 22871018,
+        "sha256": "d58fcb364e220d74c9e0a471fb36833d28d0ca5274596ea5cfea2739b091b5b2",
+        "crc32": "3434b3ed"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/scene.json",
+        "size_bytes": 8354519,
+        "sha256": "ea4781fe8a00569c1ded241dbe812c270a9affb655d60a1e30f0fbe036e14cb1",
+        "crc32": "59cc3438"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/sparse_audit.json",
+        "size_bytes": 19762,
+        "sha256": "b180b6a0ff902d4bc7d97cdcc3a03cdb77465fe8048beda7d2ed1736987fcef5",
+        "crc32": "90472695"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/sparse_geometry.npz",
+        "size_bytes": 5959,
+        "sha256": "6e908e2113347e51bd2b656650de149925e7a2279a5a60cc4683cddcedc722d6",
+        "crc32": "e65ee71c"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/track_audit.json",
+        "size_bytes": 727214,
+        "sha256": "55347574a6c2e5e6a27204178dbbc2551cae8ebdb2cb323c86652922347f6c50",
+        "crc32": "2e2beaae"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/track_geometry.npz",
+        "size_bytes": 6328,
+        "sha256": "89cef7c06703f783bc1f0fa7020a7c2c3826aa870cf258c36ad844f4a3c2f0c1",
+        "crc32": "9ba4b2ab"
+      },
+      {
+        "path": "scenes/nostructure_texture_far/track_reliability.json",
+        "size_bytes": 117115,
+        "sha256": "ff882f000705bb3e8a557c1f0ec99950e0b7220bdd3df113350e52534605c80e",
+        "crc32": "d6566777"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_hard_pair_518_4v/case.json",
+        "size_bytes": 21436,
+        "sha256": "9eb2b98fbcd5af31d3b4d395cdaeb8d99ba600b53f657543f4885b75a08dda0f",
+        "crc32": "bf30d8df"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 2420599,
+        "sha256": "a7dc5d0c09050d020681d9c38e6f31431e6f2a9d75e454cea6032ec0031be47f",
+        "crc32": "b7cf53a4"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2373274,
+        "sha256": "2703afc322812fccd5483c5fdcfbad2f5d16b4aa5fed557f36b8c7bc552e8a7a",
+        "crc32": "49cb39b6"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 26824290,
+        "sha256": "dfe7cf3159aaf416f4cbe697218ebb627f5e948bb9a84f02c59464d9a196f3d6",
+        "crc32": "3b10f264"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_learned_518_4v/case.json",
+        "size_bytes": 11106,
+        "sha256": "99086fa4a3d8691530ce429c6994f30aa2d98687e5ede334fda90601291b9d4c",
+        "crc32": "646c69ac"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_learned_518_4v/predictions.npz",
+        "size_bytes": 26863433,
+        "sha256": "afafd617e4df2b29ebb158757d7f00151c9daf80995023cb99460c236a3ba000",
+        "crc32": "da60d196"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_source_evaluation.npz",
+        "size_bytes": 5510974,
+        "sha256": "7aa71d17bc8523a837d5af903f5bfe2f56a992b79171640fae7215a2bb3d306a",
+        "crc32": "09b75506"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_source_predictions.npz",
+        "size_bytes": 13957123,
+        "sha256": "06b2b89be985dfda572381476dd25750a3b3d854f07ae3ad40ed00244edb4e58",
+        "crc32": "f28c249c"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_source_report.json",
+        "size_bytes": 317884,
+        "sha256": "7b349b11c89f592f0711417bbd3c21670732568542a80f66c2f3f06da71c4ffa",
+        "crc32": "2f7b15f3"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 1842101,
+        "sha256": "ef84105bfc81a4bf987d9482b46a70ceddefa9149aa76bce22734119ba081f7a",
+        "crc32": "d00e0fea"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 26825697,
+        "sha256": "0614b6972da5b36903f5f446bfce2b4fd79b81104a8bc8fe17dc197315f062fe",
+        "crc32": "e776c6c6"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_guarded_518_4v/case.json",
+        "size_bytes": 1842065,
+        "sha256": "0da400749550f4a07fa477623a3fca280bae48f9020b7ae966d99b45b8f09734",
+        "crc32": "0caa4fdb"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 26823979,
+        "sha256": "9097528c57c93345d38026d2931bf4da7f90797401d877b3c03873f4d0cf92d3",
+        "crc32": "d5c93680"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 102432,
+        "sha256": "d05c350cfa7ba05e9f26e6f9f8cb2ea2490cee45ab17a3a89144f96049fee876",
+        "crc32": "50aed686"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 2428137,
+        "sha256": "75ebe75d9520efb6d5ac73bc49fa429d6383ed7d21b3aa4fc00a9f4889085f87",
+        "crc32": "fa729de5"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2384577,
+        "sha256": "ceef77bf5ab07edf25971a3bc54f09e94236a75c1abad6dea1583c13b4fc6ffb",
+        "crc32": "43d51467"
+      },
+      {
+        "path": "scenes/structure_texture_far/baseline_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 26823979,
+        "sha256": "9097528c57c93345d38026d2931bf4da7f90797401d877b3c03873f4d0cf92d3",
+        "crc32": "d5c93680"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/groundtruth.txt",
+        "size_bytes": 216404,
+        "sha256": "9012614c9fcc6ac8b1e6908cd771893443d8da23740f73a620f29f88e479b17f",
+        "crc32": "4cec6fd9"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/metric_inputs.json",
+        "size_bytes": 2987,
+        "sha256": "224f0822feec611a1025bfd8825902da36d4ab40e1bc779058638a8a3bb0d2cb",
+        "crc32": "bcf35ac3"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/rgb_0.png",
+        "size_bytes": 473283,
+        "sha256": "00cfa1e78d345771bea84ca0194a4af84e757a30a539c564bd3b109471e36dc4",
+        "crc32": "944dad93"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/rgb_1.png",
+        "size_bytes": 474444,
+        "sha256": "7a8630a489f1ce0f325ed972782bf4352ce62696661ae8ff418a78acb473760f",
+        "crc32": "c86428f5"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/rgb_2.png",
+        "size_bytes": 492657,
+        "sha256": "ce10e650f41ad546c7009e3ecdc7e2cb753521aaef269bef2c9e99657de78738",
+        "crc32": "30272f0c"
+      },
+      {
+        "path": "scenes/structure_texture_far/inputs/rgb_3.png",
+        "size_bytes": 501004,
+        "sha256": "4148b5ad8a08a25819a504c4bd497beed081d32015d97b8edbbbd354ef9a90a4",
+        "crc32": "69aec3d0"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_hard_pair_518_4v/case.json",
+        "size_bytes": 22544,
+        "sha256": "af395b228605d0c3a656f35a9ded03117dbdf0b42e85c42c5eecaa6ecaa01738",
+        "crc32": "97e51f66"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_hard_pair_518_4v/model_raw.mesh.json",
+        "size_bytes": 2532545,
+        "sha256": "7aef3c88033fce2744d140f3d68bd1d29a47096c40aef00ebf24e719e95781a5",
+        "crc32": "c6d498a9"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_hard_pair_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2484263,
+        "sha256": "9f7dc03ebb850fb85bca963427c86844b076e3024b41bf62f35afde243a9e792",
+        "crc32": "3e559a19"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_hard_pair_518_4v/predictions.npz",
+        "size_bytes": 23351797,
+        "sha256": "43e95b9324a51e645c7bfa77347d927b362fdb56a4fb1a0d63e6b0e07ac44348",
+        "crc32": "586a9613"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_learned_518_4v/case.json",
+        "size_bytes": 12180,
+        "sha256": "b6171ffa71cdaa31032bf7bb9c2698f13eb41da38c7c9c758b502bd83a870024",
+        "crc32": "b9c7dc2b"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_learned_518_4v/predictions.npz",
+        "size_bytes": 15266076,
+        "sha256": "765df090e4ca7a0dbf9cb93d6646b87f311c1c8f11ed143f3180ef3521489ed5",
+        "crc32": "fae44582"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_source_evaluation.npz",
+        "size_bytes": 5510974,
+        "sha256": "7aa71d17bc8523a837d5af903f5bfe2f56a992b79171640fae7215a2bb3d306a",
+        "crc32": "09b75506"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_source_predictions.npz",
+        "size_bytes": 13932604,
+        "sha256": "f121135dfbe07816e9f83feacdc1cc0f901926cc1bc52f5c3a4f138b32260e6f",
+        "crc32": "68357ce8"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_source_report.json",
+        "size_bytes": 597806,
+        "sha256": "d31fabc7f7f44dcd9fb9fdb5857ddf8dc25339542be1d6b9dd9213b2eb6473e6",
+        "crc32": "41aa06a7"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_depth_candidate_518_4v/case.json",
+        "size_bytes": 1842950,
+        "sha256": "c10257cbc6e165450235f14c3c702065b0a8ed56e161ba503b700ab99a1efc5b",
+        "crc32": "0883972a"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_depth_candidate_518_4v/predictions.npz",
+        "size_bytes": 26896306,
+        "sha256": "b5e184a9d478c1d9ff16b9681ffa0d2a9c618973fd64d8fdf44b1712a7e55629",
+        "crc32": "bee788db"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_guarded_518_4v/case.json",
+        "size_bytes": 1842929,
+        "sha256": "a7845009b6bf1013fa180d52f368a6466ec613c866ce2eb3b27f7608b6850ab6",
+        "crc32": "349ac1db"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_guarded_518_4v/predictions.npz",
+        "size_bytes": 26176191,
+        "sha256": "a350378279c90d6af5f0063c7a72f41616c1f5e1b62a40cb513830308ec8b8a0",
+        "crc32": "a73f174c"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_spatial_guarded_518_4v/case.json",
+        "size_bytes": 103144,
+        "sha256": "8ccde142103f20b23825f26d0b9b2cb000108531f4e142f82e478e3453ca1ccc",
+        "crc32": "052ddc97"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_spatial_guarded_518_4v/model_raw.mesh.json",
+        "size_bytes": 3047315,
+        "sha256": "d7b306c7b6c9f344c65c6452419645815e36fa8000d0744a3f7ff0e912f21083",
+        "crc32": "e4ee5f9a"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_spatial_guarded_518_4v/model_vertex_fans.obj",
+        "size_bytes": 2988836,
+        "sha256": "4d2fdad44ede265d6de1ac4f54c836101ed4d6c4993b7e16711ea473e232bb08",
+        "crc32": "87dabb4a"
+      },
+      {
+        "path": "scenes/structure_texture_far/native_metric_track_spatial_guarded_518_4v/predictions.npz",
+        "size_bytes": 24081273,
+        "sha256": "9f357851fae8cab8f71b667400930da410987f8eee218e78340430bd9ee4f14d",
+        "crc32": "ba805ba1"
+      },
+      {
+        "path": "scenes/structure_texture_far/scene.json",
+        "size_bytes": 19455856,
+        "sha256": "29f8f1a16574b6bf520276cbca198ac120881614449416ed090729d87b925013",
+        "crc32": "57cc2270"
+      },
+      {
+        "path": "scenes/structure_texture_far/sparse_audit.json",
+        "size_bytes": 54646,
+        "sha256": "a8315a72db3988083e5f476f99cafaf5a66ddabf68393a5240b869c3742800aa",
+        "crc32": "e0ef2e32"
+      },
+      {
+        "path": "scenes/structure_texture_far/sparse_geometry.npz",
+        "size_bytes": 15376,
+        "sha256": "69b0020c51c70a8dbb39a3728bffc55d92ee72d953b8d2d1ed6173a46f14360a",
+        "crc32": "bbdca35a"
+      },
+      {
+        "path": "scenes/structure_texture_far/track_audit.json",
+        "size_bytes": 1428133,
+        "sha256": "d9605c444778cc5ef3e487396d9a335975b7da9db9d1c5a013f0c438e93c5205",
+        "crc32": "744b21d8"
+      },
+      {
+        "path": "scenes/structure_texture_far/track_geometry.npz",
+        "size_bytes": 15936,
+        "sha256": "30a874c74b3218a314cbea98f48b2187343297882616f003ac4fedafce65f013",
+        "crc32": "17d2452e"
+      },
+      {
+        "path": "scenes/structure_texture_far/track_reliability.json",
+        "size_bytes": 591128,
+        "sha256": "cdd9233681fab1b712592d2e8db967039e851c53cf016bf597a17ce0a2a9fd27",
+        "crc32": "da6c9f0d"
+      }
+    ],
+    "exact_file_inventory_verified": true,
+    "all_crcs_verified": true
+  },
+  "all_manifest_bytes_identical": true,
+  "archive_sha256_verified": true,
+  "source_report_sha256_verified": true,
+  "elapsed_seconds": 9.85889803200007,
+  "execution_record": {
+    "original_sha256": "6e82cbd310b7b93122867b7ae97a868be3baec1aa1fcafaaba96d874c7e799a1",
+    "workspace_paths_omitted": true
+  },
+  "verifier_sha256": "e04569d4cdc9591df3d24160f895f2f10cbbec39c8bda87a5085011ac6c0ffea"
+}
