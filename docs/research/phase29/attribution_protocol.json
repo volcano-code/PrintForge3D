@@ -1,0 +1,78 @@
+{
+  "protocol_version": "printforge-correction-attribution-v1",
+  "purpose": "Fixed post-hoc four-way diagnosis of the retained Phase 2.8 candidates; not a new correction or acceptance policy.",
+  "protocol_frozen_before_raw_attribution_execution": true,
+  "historical_phase27_phase28_outcomes_already_known": true,
+  "new_blind_generalization_claim": false,
+  "scenes": ["cabinet", "structure_texture_far", "nostructure_texture_far", "long_office_household", "nostructure_notexture_far"],
+  "scene_groups": {
+    "regression": ["cabinet", "structure_texture_far", "nostructure_texture_far"],
+    "external": ["long_office_household", "nostructure_notexture_far"]
+  },
+  "families": ["baseline", "native_metric"],
+  "view_indices": [0, 1, 2, 3],
+  "view_domains": {"anchors": [0, 1], "later": [2, 3], "all_views": [0, 1, 2, 3]},
+  "expected_rows": 40,
+  "source_stage": "hard_pair",
+  "candidate_stage": "track_depth_candidate",
+  "variants": {
+    "source": {"camera_shape": "source", "pose": "source"},
+    "pose_only": {"camera_shape": "source", "pose": "candidate"},
+    "depth_only": {"camera_shape": "candidate", "pose": "source"},
+    "joint": {"camera_shape": "candidate", "pose": "candidate"}
+  },
+  "camera_shape_definition": "For each retained world pointmap independently: p_camera = (p_world - camera_translation) @ camera_rotation, using that batch's own retained pose. No regenerated pointmap replaces stored evidence.",
+  "anchor_frame": {
+    "source_origin": "hard_pair view 0 world_from_camera, fixed for all four variants and all views within one family/scene",
+    "reference_origin": "retained depth-time reference view 0 world_from_camera, fixed for all variants",
+    "row_vector_transform": "p_anchor = p_camera @ (R_origin.T @ R_view).T + R_origin.T @ (t_view - t_origin)",
+    "candidate_origin_recomputed": false,
+    "reference_fitted_alignment": false,
+    "rotation_orthogonalization": false
+  },
+  "domain": {
+    "raw_pixel_ids": "Sorted intersection of the two families' original sensor pixel IDs for each view.",
+    "source_validity": "Boolean masks and finite positive camera-Z depth/points from the two original learned source bundles; their intersection is frozen before examining candidate validity.",
+    "reference_validity": "Finite sensor depth with 0 < depth <= 5 metres and finite positive-Z reference XYZ; every retained sensor-valid point must be representable.",
+    "reference_max_depth_m": 5.0,
+    "candidate_dependent_filtering": false,
+    "invalid_candidate_action": "Fail, including lost source-valid observations outside the paired evaluation domain.",
+    "record_per_family_source_counts_and_common_domain_exclusions": true,
+    "paired_id_hash": "SHA256 of sorted selected raw pixel IDs encoded as little-endian signed int64.",
+    "source_mask_hash": "SHA256 of uint8 source-common mask in common-ID order before reference validity.",
+    "comparison_target": "Existing Phase 2.8 acceptance_evaluation source/candidate camera and anchor RMSE on the identical domain. Domain disagreement is an explicit error, not a silent resampling."
+  },
+  "invariants": {
+    "masks_unchanged": "Exact equality between original learned, hard_pair and candidate for each family/view.",
+    "confidence_unchanged": "Exact equality between hard_pair and candidate; finite values within [0,1].",
+    "intrinsics_unchanged": "Exact equality between hard_pair and candidate.",
+    "all_source_valid_candidate_geometry_retained": true,
+    "projective_consistency": "Independently compare own-camera pointmap with original processed-grid K inverse rays multiplied by stored depth; record maxima and fail outside the fixed numerical tolerance.",
+    "pose_rigidity_absolute_tolerance": 0.000001,
+    "projective_absolute_tolerance_m": 0.00000001,
+    "projective_relative_tolerance": 0.000001,
+    "reference_metric_absolute_tolerance_m": 0.000000001,
+    "reference_metric_relative_tolerance": 0.000000001,
+    "depth_factor": "Report median, minimum and maximum candidate/source depth ratio on the unchanged source-valid support; do not use sensor depth to fit it."
+  },
+  "metrics": {
+    "camera": ["mean_xyz_error_m", "mse_m2", "rmse_m"],
+    "anchor": ["mean_xyz_error_m", "mse_m2", "rmse_m"],
+    "pose_delta": ["camera_centre_distance_m", "relative_rotation_degrees"],
+    "interaction_m2": "MSE(joint) - MSE(pose_only) - MSE(depth_only) + MSE(source)",
+    "interaction_interpretation": "Signed algebraic interaction of two counterfactual replacements, in square metres. It is not a causal percentage or an additive RMSE contribution."
+  },
+  "aggregation": {
+    "within_scene": "Pool fixed paired observations within selected view domain, then compute mean error, MSE and RMSE.",
+    "across_scenes": "Equal arithmetic scene means within each frozen scene group, family and view domain; macro RMSE is the mean of scene RMSE, not sqrt(macro MSE).",
+    "scene_groups": ["all", "regression", "external"],
+    "retain_identity_candidates_failures_and_fallbacks": true
+  },
+  "prohibitions": [
+    "No model inference, retraining, matcher or threshold change.",
+    "No production candidate generation or acceptance modification.",
+    "No selecting rows after observing dense outcomes.",
+    "No per-variant pose, scale, ICP or Sim3 fit.",
+    "No claims of physical-scale verification, complete-object ground truth or printability."
+  ]
+}
