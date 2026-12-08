@@ -1,0 +1,62 @@
+name: Phase 3.0 retained HTML browser review
+
+on:
+  push:
+    branches: [research/cloud-first-phase3-0-review-check]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  browser-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PIP_NO_CACHE_DIR: "1"
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install verification libraries only
+        run: python -m pip install --no-cache-dir playwright==1.62.0 numpy==2.2.6 Pillow==12.2.0
+      - name: Download the exact completed object artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: phase30-object-evidence-baa8c21df262c3b31af6d0ceb8198f51df6bbb7e
+          run-id: 48009025244
+          github-token: ${{ github.token }}
+          path: artifacts/object
+      - name: Exercise the original page in a preinstalled browser
+        run: >-
+          python scripts/research/phase30/verify_review_browser.py
+          --artifact-root artifacts/object
+          --output artifacts/phase30-review-check
+      - name: Preserve prerequisite failures
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("artifacts/phase30-review-check")
+          report = root / "browser_validation.json"
+          if not report.exists():
+              root.mkdir(parents=True, exist_ok=True)
+              report.write_text(json.dumps({
+                  "schema_version": "printforge-phase30-browser-review-v1",
+                  "status": "failed",
+                  "browser_execution_performed": False,
+                  "browser_download_performed": False,
+                  "error": "Prerequisite step failed before browser verification; see job logs."
+              }, indent=2) + "\n")
+          PY
+      - name: Retain browser evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase30-browser-review-${{ github.sha }}
+          path: artifacts/phase30-review-check
+          if-no-files-found: warn
+          retention-days: 90
