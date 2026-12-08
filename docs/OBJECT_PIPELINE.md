@@ -7,9 +7,11 @@ extractor, and topology checks. It does not apply the Phase 2.7/2.8 experimental
 correction rules or select candidates using reference depth.
 
 The command-line path supports retained predictions and the existing pinned
-MapAnything CPU adapter. The retained real-data smoke uses four TUM cabinet
-images and historical model outputs. That smoke checks integration and recovery;
-it is not a complete-object reconstruction experiment or a new inference run.
+MapAnything CPU adapter. Phase 2.9 used four TUM cabinet images and historical
+model outputs to check integration and recovery. Phase 3.0 adds an original-mask
+mapping for the actual pinned model preprocessing and a frozen eight-view CO3D
+object experiment. See [the object study protocol](MASKED_OBJECT_PROTOCOL.md) for
+its input provenance, execution commands and interpretation limits.
 
 ## Input manifest
 
@@ -45,11 +47,26 @@ together before submitting a task.
 
 An optional `mask` points to a grayscale binary foreground image on that same
 original pixel grid. It may use 0/1 or 0/255 and must contain foreground pixels.
-Applying it also requires prediction metadata `"pixel_grid": "original"` and
-matching dimensions. This is an explicit grid declaration plus a size check;
-there is no independent verification of a caller's claimed image transform.
-The current MapAnything command rejects source masks before loading weights,
-because its adapter does not expose a verified original-mask crop mapping.
+For MapAnything, the CLI automatically records the original-to-model pixel map
+when any view has a mask. The adapter traces integer source-pixel IDs through the
+actual pinned upstream resize/crop operation and checks that the traced RGB and
+processed intrinsics exactly match the inputs passed to inference. This includes
+the different odd-margin crop rounding in the RGB and known-intrinsics paths.
+All views retain ordered, byte-bound mapping records, including any unmasked view.
+
+Fusion samples each binary mask with the recorded nearest-neighbour indices and
+intersects it with the model's validity mask. It never turns an invalid model
+pixel valid, fills an empty mask, or changes the raw prediction bundle. The audit
+records counts and checksums before and after intersection. Later depth and TSDF
+filters may remove more samples. An empty intersection is a recorded outcome.
+
+Consumers validate mapping structure, indices, input identity and checksums;
+these checks do not independently attest to a producer's transform. The fixed
+Phase 3.0 study additionally derives its transform independently. Retained legacy
+predictions without mapping records may use masks only with the explicit metadata
+`"pixel_grid": "original"` and matching dimensions. That legacy declaration is
+not an independently verified transform. An invalid supplied mapping always
+fails; it cannot silently fall back to an identity mapping.
 
 ### Scale provenance
 
@@ -144,14 +161,18 @@ It uses the existing exact source/checkpoint/runtime pins. Optional
 `--model-config` supplies the adapter's preprocessing fields: `resolution`,
 `norm_type`, `resize_mode`, `size`, `mask_edges`. The default is the existing
 518 mapping; a fixed size must contain dimensions divisible by the 14-pixel
-patch size. Unsupported options and unsupported source-mask mapping fail before
-preparing model assets.
+patch size. Unsupported options fail before preparing model assets. Mapping
+capture is an internal CLI choice based on mask presence, not a user-supplied
+model option. Direct adapter users can opt in with `record_pixel_mapping=True`;
+its default remains false to preserve existing research paths.
 
 Model construction is lazy. A valid prediction cache does not import Torch,
 load weights or call the model runtime downloader. A cold model task can still
 download the pinned checkpoint through the existing runtime preparation path.
-This stage's real-data verification reuses retained model arrays; it does not
-claim that this new command has independently repeated foundation-model inference.
+The [frozen object study](MASKED_OBJECT_PROTOCOL.md) exercises a fresh model call,
+an exact resume and recovery after removal of a mesh artifact. The latter two
+invocations deliberately use unavailable runtime directories, so an unexpected
+model-cache miss fails instead of downloading or invoking the model again.
 
 ## Fusion and mesh controls
 
@@ -196,7 +217,11 @@ Files and state are atomically replaced. The operating-system lock prevents
 concurrent writers and releases when a process exits. A missing or changed
 artifact reruns its stage and all downstream stages. A retry of a failed task
 keeps completed, matching upstream stages. Changing a fusion-only setting keeps
-raw predictions; changing model inputs or implementation identity invalidates
+raw predictions; changing an existing mask's contents keeps prediction and
+invalidates fusion and downstream stages. Adding the first mask or removing the
+last mask changes whether the adapter records pixel mappings and therefore
+conservatively invalidates prediction as well. Changing ordered image IDs/paths,
+image bytes, calibration, preprocessing or implementation identity invalidates
 the affected computation. Engine identity includes the relevant source files,
 model-lock JSON and Python/NumPy/Pillow versions.
 
@@ -216,9 +241,10 @@ an eventual slicer/export workflow must carry an explicit unit conversion.
 The report separately keeps `physical_scale_verified`,
 `whole_object_coverage_verified`, `surface_accuracy_verified`, and
 `printability_verified` false. A passed software smoke cannot establish those
-properties. Full-object public data, independently checked scale, reliable
-foreground/crop mappings, a complete-object reconstruction benchmark, and
-slicer/physical print validation remain later milestones.
+properties. The public object case and explicit foreground/crop mapping provide
+an inspectable input-to-mesh experiment. Independently checked scale, complete
+surface accuracy/coverage, generalization across objects, and slicer/physical
+print validation remain later milestones.
 
 ## Reproduce the retained real-data smoke
 

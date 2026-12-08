@@ -4,14 +4,15 @@
 
 PrintForge3D is an eight-week engineering and research project targeting reliable geometry reconstruction from multi-view RGB images, geometry-preserving mesh repair, and 3D-printability analysis.
 
-> **Project status — Phase 2.9:** The research branch adds resumable object tasks,
-> explicit input/scale provenance, real TSDF-to-mesh stages, and retained-output
-> four-way correction diagnostics. Phase 2.8 results are now archived with
-> independent numerical and mesh audits: the spatial rule does not qualify for
-> default promotion. Complete-object coverage, physical scale and printability
-> remain unverified. See [current status](docs/CLOUD_FIRST_STATUS.md),
+> **Project status — Phase 3.0:** The research branch adds traced original-mask
+> alignment to actual model preprocessing, a frozen eight-view public object
+> experiment, cold CLI inference with recovery checks, independent foreground
+> and mesh auditing, and an offline view of the actual output arrays. The
+> Phase 2.7/2.8 correction policies remain experimental. Complete-object coverage,
+> physical scale and printability remain unverified. See
+> [current status](docs/CLOUD_FIRST_STATUS.md),
 > [object task guide](docs/OBJECT_PIPELINE.md), and
-> [Phase 2.8 results](docs/research/PHASE_2_8_RESULTS.md).
+> [masked object protocol](docs/MASKED_OBJECT_PROTOCOL.md).
 
 ## Goals
 
@@ -38,7 +39,7 @@ flowchart TD
 ```
 
 
-The existing COLMAP sparse runner remains available separately. The current object task connects the retained or learned reconstruction contract to the implemented CPU geometry path; the final validation node is planned work.
+The existing COLMAP sparse runner remains available separately. The current object task connects the retained or learned reconstruction contract to the implemented CPU geometry path. Masked inputs retain original-to-model pixel mappings; the final coverage and physical print validation node remains planned work.
 
 ## Repository layout
 
@@ -101,6 +102,7 @@ See [synthetic benchmark](docs/SYNTHETIC_BENCHMARK.md),
 [RGB geometric refinement protocol](docs/GEOMETRIC_REFINEMENT_PROTOCOL.md),
 [cross-view tracks and heldout RGB validation](docs/TRACK_VALIDATION_PROTOCOL.md),
 [spatial evidence and external-scene validation](docs/SPATIAL_VALIDATION_PROTOCOL.md),
+[masked public object experiment](docs/MASKED_OBJECT_PROTOCOL.md),
 [CVRN CPU baseline](docs/CVRN_CPU_BASELINE.md),
 [cloud status](docs/CLOUD_FIRST_STATUS.md), and [CI architecture](docs/CI_ARCHITECTURE.md).
 

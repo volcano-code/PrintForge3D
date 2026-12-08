@@ -409,29 +409,94 @@ def _prepare_object_batch(batch, job):
     import numpy as np
 
     has_masks = any(view.mask is not None for view in job.views)
-    if has_masks and batch.metadata.get("pixel_grid") != "original":
-        raise ValueError("object masks require explicit prediction metadata pixel_grid='original'; "
-                         "equal image dimensions alone do not prove an identity pixel transform")
+    mappings = None
+    if has_masks:
+        if "pixel_mappings" in batch.metadata:
+            from printforge.foundation_models.pixel_mapping import validate_pixel_mapping
+
+            declared = batch.metadata["pixel_mappings"]
+            if not isinstance(declared, (tuple, list)) or len(declared) != len(job.views):
+                raise ValueError("pixel_mappings must contain one ordered mapping per input view")
+            # A supplied mapping always takes priority over a pixel-grid label.
+            # Validate the complete list, including any view without an object mask,
+            # so malformed/reordered entries cannot fall back to identity alignment.
+            mappings = [validate_pixel_mapping(
+                mapping, source_index=index, source_sha256=source.image.sha256,
+                source_size_wh=(source.image.width, source.image.height),
+                output_size_wh=(view.width, view.height),
+            ) for index, (mapping, view, source) in enumerate(
+                zip(declared, batch.views, job.views, strict=True)
+            )]
+        elif batch.metadata.get("pixel_grid") != "original":
+            raise ValueError(
+                "object masks require verified pixel_mappings or explicit prediction metadata "
+                "pixel_grid='original'; equal image dimensions alone do not prove an "
+                "identity pixel transform"
+            )
     views, mask_counts = [], []
-    for view, source in zip(batch.views, job.views, strict=True):
+    for index, (view, source) in enumerate(zip(batch.views, job.views, strict=True)):
         if source.mask is not None:
             from PIL import Image
 
-            if (view.width, view.height) != (source.image.width, source.image.height):
+            source_size = (source.image.width, source.image.height)
+            output_size = (view.width, view.height)
+            if mappings is None and output_size != source_size:
                 raise ValueError("object masks require the original prediction pixel grid; "
                                  "unknown model resize/crop transforms are not supported")
             with Image.open(source.mask.path) as image:
-                mask = np.asarray(image) != 0
+                source_mask = np.array(image)
+            mapping = None if mappings is None else mappings[index]
+            if mapping is None:
+                mask = source_mask != 0
+                sampled_source_foreground = int(mask.sum())
+                sampled_source_pixels = int(mask.size)
+            else:
+                from printforge.foundation_models.pixel_mapping import apply_pixel_mapping
+
+                mask = apply_pixel_mapping(
+                    source_mask, mapping, source_index=index,
+                    source_sha256=source.image.sha256,
+                    source_size_wh=source_size, output_size_wh=output_size,
+                )
+                unique_y = np.unique(mapping["source_y"])
+                unique_x = np.unique(mapping["source_x"])
+                sampled_source_foreground = int(np.count_nonzero(
+                    source_mask[np.ix_(unique_y, unique_x)]
+                ))
+                sampled_source_pixels = int(len(unique_y) * len(unique_x))
             prior = np.ones(mask.shape, dtype=bool) if view.valid_mask is None else np.asarray(
                 view.valid_mask
             )
             if not np.all((prior == 0) | (prior == 1)):
                 raise ValueError("prediction valid_mask must contain only boolean or 0/1 values")
-            retained = mask & prior.astype(bool)
+            prior = prior.astype(bool)
+            retained = mask & prior
             view = replace(view, valid_mask=retained)
-            mask_counts.append({"image_id": view.image_id,
-                                "source_foreground_pixels": int(mask.sum()),
-                                "retained_valid_pixels": int(retained.sum())})
+            mask_counts.append({
+                "image_id": view.image_id, "source_index": index,
+                "source_image_sha256": source.image.sha256,
+                "source_mask_sha256": source.mask.sha256,
+                "source_size_wh": source_size, "output_size_wh": output_size,
+                "alignment": ("validated_pixel_mapping" if mapping is not None
+                              else "declared_original_grid"),
+                "mapping_sha256": None if mapping is None else mapping["mapping_sha256"],
+                "source_foreground_pixels": int(np.count_nonzero(source_mask)),
+                "sampled_source_pixels": sampled_source_pixels,
+                "sampled_source_foreground_pixels": sampled_source_foreground,
+                "mapped_foreground_pixels": int(mask.sum()),
+                "model_valid_pixels": int(prior.sum()),
+                "retained_valid_pixels": int(retained.sum()),
+                "model_invalid_foreground_pixels": int((mask & ~prior).sum()),
+                "excluded_model_valid_pixels": int((prior & ~mask).sum()),
+                "mapped_foreground_sha256": hashlib.sha256(
+                    mask.astype(np.uint8).tobytes(order="C")
+                ).hexdigest(),
+                "retained_valid_sha256": hashlib.sha256(
+                    retained.astype(np.uint8).tobytes(order="C")
+                ).hexdigest(),
+                "empty_after_mapping": not bool(mask.any()),
+                "empty_after_model_intersection": not bool(retained.any()),
+            })
         views.append(view)
     metadata = dict(batch.metadata)
     metadata["metric_scale_verified"] = False
@@ -439,12 +504,21 @@ def _prepare_object_batch(batch, job):
              "metric_scale_verified": False, "independent_scale_validation": "not_performed",
              "reference_assisted_benchmark": job.mode == "reference_assisted_benchmark",
              "mask_alignment": {
-                 "pixel_grid": "original" if has_masks else None,
+                 "pixel_grid": batch.metadata.get("pixel_grid") if has_masks else None,
                  "identity_transform_source": (
-                     "prediction_metadata_declaration" if has_masks else None
+                     "prediction_metadata_declaration" if has_masks and mappings is None else None
                  ),
                  "original_dimensions_checked": has_masks,
+                 "prediction_dimensions_checked": has_masks,
+                 "recorded_mapping_identity_checked": mappings is not None,
+                 "validated_pixel_mappings": mappings,
+                 "verification_scope": (
+                     "record_schema_bounds_input_identity_and_checksums"
+                     if mappings is not None else
+                     "declared_identity_and_dimensions" if has_masks else None
+                 ),
                  "independent_transform_verification": False,
+                 "raw_predictions_mutated": False,
              }}
     if job.scale is not None:
         by_id = {view.image_id: view for view in views}
