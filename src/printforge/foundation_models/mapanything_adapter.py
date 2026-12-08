@@ -351,14 +351,21 @@ class MapAnythingAdapter:
             ) from exc
 
         options = dict(config or {})
-        unknown = set(options) - {"resolution", "norm_type", "resize_mode", "size", "mask_edges"}
+        unknown = set(options) - {
+            "resolution", "norm_type", "resize_mode", "size", "mask_edges", "record_pixel_mapping",
+        }
         if unknown:
             raise ValueError(f"unknown MapAnything configuration keys: {sorted(unknown)}")
+        record_pixel_mapping = options.get("record_pixel_mapping", False)
+        if not isinstance(record_pixel_mapping, bool):
+            raise ValueError("record_pixel_mapping must be boolean")
         resolution = _positive_integer(options.get("resolution", self.resolution), "resolution")
         norm_type = str(options.get("norm_type", "dinov2"))
         if norm_type != self.model.encoder.data_norm_type:
             raise ValueError("norm_type must match the model encoder normalization")
         resize_mode = options.get("resize_mode", "fixed_mapping")
+        if not isinstance(resize_mode, str):
+            raise ValueError("resize_mode must be a string")
         size = options.get("size")
         if resize_mode == "fixed_mapping":
             if resolution != 518 or self.patch_size != 14:
@@ -422,6 +429,24 @@ class MapAnythingAdapter:
                 pose, metric = _processed_pose_prior(view, poses[index], pose_scale_is_metric)
                 processed_poses.append(pose)
                 processed_metric_flags.append(metric)
+        mapping_metadata = {}
+        if record_pixel_mapping:
+            from printforge.foundation_models.pixel_mapping import (
+                record_mapanything_pixel_mappings,
+            )
+
+            mappings = record_mapanything_pixel_mappings(
+                paths, views, input_sha256=input_hashes, preprocessing=preprocessing,
+                preprocessing_function=(
+                    "load_images" if cameras is None and poses is None else "preprocess_inputs"
+                ),
+                camera_intrinsics=cameras,
+            )
+            if tuple(_file_sha256(path) for path in paths) != input_hashes:
+                raise ValueError("image bytes changed during pixel mapping preprocessing")
+            mapping_metadata = {
+                "pixel_grid": "mapanything-preprocessed", "pixel_mappings": mappings,
+            }
         use_amp = self.device.split(":", 1)[0] == "cuda"
 
         pose_metadata = {} if poses is None else {"pose_conditioning": {
@@ -507,6 +532,8 @@ class MapAnythingAdapter:
                 )
             )
 
+        if record_pixel_mapping and tuple(_file_sha256(path) for path in paths) != input_hashes:
+            raise ValueError("image bytes changed during mapped model inference")
         return ReconstructionBatch(
             backend="mapanything",
             coordinate_frame=CoordinateFrame.WORLD,
@@ -554,5 +581,6 @@ class MapAnythingAdapter:
                 "memory_efficient_inference": self.memory_efficient,
                 "minibatch_size": self.minibatch_size,
                 **pose_metadata,
+                **mapping_metadata,
             },
         )

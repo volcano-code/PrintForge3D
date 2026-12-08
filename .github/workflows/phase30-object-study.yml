@@ -1,0 +1,129 @@
+name: Phase 3.0 masked object cold inference
+
+on:
+  push:
+    branches: [research/cloud-first-phase3-0]
+
+permissions:
+  contents: read
+
+jobs:
+  object-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,image-geometry]" scipy==1.17.0
+      - name: Full unit suite and lint
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+        run: |
+          mkdir -p artifacts/phase30-checks
+          python -m pytest -q tests/unit --junitxml=artifacts/phase30-checks/unit.xml
+          ruff check src tests scripts/research/phase30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase30-unit-${{ github.sha }}
+          path: artifacts/phase30-checks/
+          retention-days: 90
+
+  masked-object-cpu:
+    needs: object-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      XFORMERS_DISABLED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "180"
+      HF_HUB_ETAG_TIMEOUT: "30"
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      PRINTFORGE_SOURCE_SHA: ${{ github.sha }}
+      PRINTFORGE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/map-anything
+          ref: 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+          path: artifacts/dependencies/map-anything
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: facebookresearch/dinov2
+          ref: 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+          path: artifacts/torch/hub/facebookresearch_dinov2_main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/printforge-hf/hub
+          key: mapanything-apache-fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/phase30-co3d-cache
+          key: co3d-toyplane-abc6f274-f93b61e9
+      - name: Install the existing pinned CPU runtime
+        run: |
+          python -m pip install torch==2.9.1+cpu torchvision==0.24.1+cpu torchaudio==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,public-data]" -e artifacts/dependencies/map-anything -c requirements/mapanything-cpu.txt
+          mkdir -p artifacts/phase30-checks
+          python -m pip freeze > artifacts/phase30-checks/model-environment.txt
+          python -m pip check
+      - name: Exercise the actual upstream pixel transforms before model inference
+        run: |
+          python -c "import torch; from mapanything.utils.image import load_images, preprocess_inputs"
+          python -m pytest -q tests/integration/test_object_preprocessing.py tests/integration/test_ablation_preprocessing.py tests/integration/test_metric_pose_preprocessing.py --junitxml=artifacts/phase30-checks/preprocessing.xml
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = ET.parse(Path("artifacts/phase30-checks/preprocessing.xml")).getroot()
+          suites = list(root.iter("testsuite"))
+          if not suites or sum(int(s.get("skipped", "0")) for s in suites):
+              raise SystemExit("Real upstream preprocessing checks must not be skipped")
+          PY
+      - name: Prepare the frozen known-frame object inputs
+        run: >-
+          python -m printforge.datasets.co3d_object
+          --protocol docs/research/phase30/object_protocol.json
+          --cache artifacts/phase30-co3d-cache
+          --output artifacts/phase30-inputs
+      - name: Cold model invocation, exact resume and mesh-only recovery
+        run: >-
+          python scripts/research/phase30/run_object_study.py
+          --inputs artifacts/phase30-inputs
+          --protocol docs/research/phase30/object_protocol.json
+          --output artifacts/phase30-study
+          --source-dir artifacts/dependencies/map-anything
+          --torch-home artifacts/torch
+          --hf-home "${{ runner.temp }}/printforge-hf"
+      - name: Independently recompute foreground and mesh evidence
+        run: >-
+          python scripts/research/phase30/audit_object_study.py
+          --inputs artifacts/phase30-inputs
+          --pipeline artifacts/phase30-study/task
+          --protocol docs/research/phase30/object_protocol.json
+          --output artifacts/phase30-study/independent_audit.json
+      - name: Build a self-contained review from the actual input and mesh arrays
+        run: >-
+          python scripts/research/phase30/render_review.py
+          --inputs artifacts/phase30-inputs
+          --pipeline artifacts/phase30-study/task
+          --output artifacts/phase30-study/review.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase30-object-evidence-${{ github.sha }}
+          path: |
+            artifacts/phase30-inputs/
+            artifacts/phase30-study/
+            artifacts/phase30-checks/
+          if-no-files-found: error
+          retention-days: 90

@@ -148,14 +148,13 @@ def run_object_command(args, parser: argparse.ArgumentParser) -> int:
                 raise ValueError("mapanything requires --source-dir, --torch-home and --hf-home")
             if len(job.views) > 12:
                 raise ValueError("the initial CPU object runner supports at most 12 model views")
-            if any(view.mask is not None for view in job.views):
-                raise ValueError(
-                    "the pinned model backend has no verified input-mask crop mapping; "
-                    "use predictions on an explicitly declared original pixel grid"
-                )
             options = _model_options(
                 {} if args.model_config is None else _read_object(args.model_config)
             )
+            if any(view.mask is not None for view in job.views):
+                # Capture the actual upstream pixel mapping before applying source
+                # masks. This effective option is part of the prediction cache key.
+                options = {**options, "record_pixel_mapping": True}
             adapter = _LazyPinnedCPU(args.source_dir, args.torch_home, args.hf_home)
             result = run_object_job(job, args.output, config=config, adapter=adapter,
                                     adapter_config=options, adapter_identity=adapter.identity)

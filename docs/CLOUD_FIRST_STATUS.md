@@ -1,14 +1,38 @@
-# Cloud-first status — Phase 2.9
+# Cloud-first status — Phase 3.0
 
 ## Current branch and delivery boundary
 
-The active implementation is on `research/cloud-first-phase2-9`, stacked on
-Phase 2.8 source `bad9c0cad0729788b60961c2f7c1fcf37133b7af`. Research branches are
+The active implementation is on `research/cloud-first-phase3-0`, stacked on
+Phase 2.9 evidence `04405edd756e0f25690109e9a02bfc9fba4cba06`. Its input protocol
+was published separately in `3a091025a39a048d3a09d2c1c9b9bf7806a924d9` before
+model inference on this case. Research branches are
 not equivalent to `main`; this milestone does not merge or promote a correction
 policy. Development and verification use the cloud workspace and GitHub Actions.
 The user's local GPU is not required.
 
 ## Implemented in this milestone
+
+- Byte-pinned CO3D toyplane inputs, with eight fixed known frames, original RGB
+  and soft masks, binary foreground, estimated intrinsics, license and explicit
+  provenance. Hidden placeholder annotations are excluded; reserved rows remain
+  metadata only.
+- Opt-in MapAnything original-pixel traces through actual upstream resizing and
+  cropping, checked against normalized RGB and processed intrinsics. The object
+  CLI enables them for masked jobs; existing study defaults stay unchanged.
+- Strict foreground/model-valid intersection, complete per-view mask audit and
+  raw prediction retention. Existing mask changes invalidate fusion while
+  preserving prediction; changing whether mappings are required is conservative.
+- A fresh eight-view CPU object CLI study, exact resume and mesh-only recovery,
+  per-command logs/resource accounting and fixed failure preservation.
+- Independent fixed-case transform/foreground/triangle checks and a self-contained
+  interactive HTML view built from the actual input and mesh arrays.
+
+See [the frozen object protocol](MASKED_OBJECT_PROTOCOL.md) and
+[the task guide](OBJECT_PIPELINE.md). Execution results, exact counts and cloud
+run identities belong to the result record; the implementation inventory alone
+is not a claim of successful inference or reconstruction quality.
+
+## Retained from Phase 2.9
 
 - A strict object input contract with content hashes, masks/calibration checks,
   explicit RGB-only/measured-baseline/reference-assisted modes, and repeated
@@ -49,15 +73,16 @@ The results do not support promoting this rule to the default.
 
 ## Current capability limits
 
-The retained real-data object-task smoke is a four-frame TUM scene integration
-replay, not a new complete-object dataset or an inference benchmark. Predicted
-metre units and supplied baseline alignment remain distinct from independently
-verified physical scale. The runner does not certify complete coverage, surface
-accuracy, watertight geometry or printable output. Its first mask path requires
-an explicitly declared original prediction pixel grid; general resize/crop mask
-mapping is not implemented. The initial optional CPU model command is bounded
-to 12 views. C++ acceleration, full-object data, a user-facing preview application,
-slicer integration and physical printing remain subsequent work.
+The previous four-frame TUM task remains an integration replay. The new eight-view
+CO3D toyplane study is one public object with estimated SfM intrinsics and unknown
+training overlap. It has no independently verified physical scale or complete
+reference surface. The runner does not certify complete coverage, surface
+accuracy, watertight geometry or printable output. New masked model tasks use
+byte-bound upstream mappings; legacy retained bundles may still rely on an
+explicit original-grid declaration. The optional CPU model command is bounded to
+12 views; the frozen study uses eight. C++ acceleration, broader object quality
+evaluation, a hosted application, slicer integration and physical printing remain
+subsequent work. The offline mesh review does not certify these properties.
 
 ## Retained from Phase 2.6
 

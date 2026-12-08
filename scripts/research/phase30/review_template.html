@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrintForge3D · 对象重建审阅</title>
+<style>
+:root{color-scheme:light;font-family:Inter,"Noto Sans SC",system-ui,sans-serif;color:#203338;background:#edf2f1}
+*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:0 auto;padding:32px 28px 40px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:#417267;font-weight:700}h1{font-size:32px;margin:8px 0 10px;letter-spacing:-.03em}
+.sub{color:#5b6d70;line-height:1.7;margin:0}.top{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.badge{font-size:13px;border:1px solid #dec795;background:#fff6df;color:#77571d;padding:9px 13px;border-radius:30px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;margin-top:26px}.panel{background:#fff;border:1px solid #dce5e2;border-radius:15px;overflow:hidden}
+.toolbar{display:flex;gap:14px;align-items:center;padding:15px 17px;flex-wrap:wrap;border-bottom:1px solid #e5edeb}
+select,button{font:inherit;font-size:13px;border:1px solid #cfdcd7;background:#fff;border-radius:7px;padding:8px 11px;color:#284c43}
+button{cursor:pointer}button:hover{background:#edf5f1}label{font-size:13px;color:#526b64;display:flex;align-items:center;gap:5px}
+#view{width:100%;height:550px;display:block;background:radial-gradient(ellipse at 50% 42%,#fbfdfc,#e7eeeb);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}.viewer-note{padding:12px 18px;font-size:12px;color:#667a73;border-top:1px solid #e5edeb}
+.side{padding:22px}.side h2{font-size:16px;margin:0 0 20px}.stat{padding:13px 0;border-bottom:1px solid #e9efed}
+.stat span{font-size:12px;color:#647871;display:block}.stat strong{font-size:24px;display:block;margin:4px 0;font-weight:600}
+.stat small{font-size:12px;color:#738079}.note{font-size:12px;line-height:1.8;color:#6a7166;background:#faf7ee;padding:12px;border-radius:8px;margin-top:17px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 14px;gap:15px}h2{font-size:19px;margin:0}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.photo{background:white;border:1px solid #dce5e2;border-radius:10px;overflow:hidden}
+.photo img{display:block;width:100%;aspect-ratio:1284/719;object-fit:contain;background:#eff3f1}.photo p{margin:0;padding:10px 12px;font-size:12px;color:#4d655d}
+details{margin-top:24px;font-size:12px;color:#5e726c}summary{cursor:pointer}pre{max-height:260px;overflow:auto;background:#fff;padding:16px;border-radius:8px;white-space:pre-wrap}
+footer{margin-top:24px;font-size:12px;color:#708078;line-height:1.8}a{color:#2c7261}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.side h2,.note{grid-column:1/-1}.photos{grid-template-columns:repeat(2,1fr)}#view{height:440px}.top{align-items:flex-start;flex-direction:column}main{padding:24px 16px}}
+</style></head><body><main>
+<header class="top"><div><div class="eyebrow">PRINTFORGE3D / OBJECT REVIEW</div>
+<h1>对象重建审阅</h1><p class="sub" id="subtitle"></p></div><div class="badge">实物尺度与打印性尚未验证</div></header>
+<div class="layout"><section class="panel">
+<div class="toolbar"><select id="mesh"><option value="derived">顶点拆分网格</option><option value="raw">原始网格</option></select>
+<label><input id="wire" type="checkbox">线框</label><button id="reset">重置视角</button><button id="download" title="按当前数组导出，可能包含开放或非流形几何">下载审阅用 OBJ</button></div>
+<canvas id="view" aria-label="实际网格的交互式三维视图"></canvas>
+<div class="viewer-note" id="view-note">拖动旋转 · 滚轮缩放 · 显示实际顶点与三角形，无纹理、无补洞</div></section>
+<aside class="panel side"><h2>网格与质量记录</h2>
+<div class="stat"><span>三角形</span><strong id="faces"></strong></div>
+<div class="stat"><span>顶点</span><strong id="vertices"></strong></div>
+<div class="stat"><span>开放边界边</span><strong id="boundary"></strong><small id="closed"></small></div>
+<div class="stat"><span>模型估计包围盒尺寸 / m</span><strong id="dims" style="font-size:16px"></strong><small>采用模型声明的米制坐标，未做独立尺寸验证</small></div>
+<div class="note">任务完成表示各处理阶段已执行。表面准确度、完整对象覆盖和可打印性需要另行验收。顶点拆分保留原三角形坐标。</div>
+</aside></div>
+<div class="section-head"><h2>实际输入视角</h2><label><input id="overlay" type="checkbox" checked>叠加用于融合的前景标注</label></div>
+<section class="photos" id="photos"></section>
+<details><summary>来源与可复现记录</summary><pre id="provenance"></pre></details>
+<footer>数据来源：<a href="https://github.com/facebookresearch/co3d">CO3D · Meta / 作者公开数据</a>，
+CC BY-NC 4.0。原始图像与标注保持留存；此页缩略图添加了前景显示叠层。已知相机内参来自 SfM 标注，
+参考位姿、参考深度和点云未输入重建模型。该页面无需网络脚本，网格来自本次任务的实际产物。</footer>
+</main><script type="application/json" id="review-data">__PAYLOAD__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("review-data").textContent);
+const el=id=>document.getElementById(id), canvas=el("view"), ctx=canvas.getContext("2d");
+let yaw=.55,pitch=-.35,zoom=1,active="derived",drag=null,pending=false;
+el("subtitle").textContent=data.object_id+" · "+data.photos.length+" 个固定输入视角";
+el("provenance").textContent=JSON.stringify({quality:data.verified,source:data.metadata,meshes:Object.fromEntries(Object.entries(data.meshes).map(([k,m])=>[k,{sha256:m.sha256,vertices:m.vertices.length,faces:m.faces.length}]))},null,2);
+data.photos.forEach(p=>{const card=document.createElement("article");card.className="photo";const img=new Image();img.alt=p.id+"，绿色为前景标注";img.src=p.overlay;const label=document.createElement("p");label.textContent=p.id;card.append(img,label);el("photos").append(card);});
+el("overlay").onchange=()=>{el("photos").querySelectorAll("img").forEach((img,i)=>{img.src=data.photos[i][el("overlay").checked?"overlay":"rgb"];});};
+function current(){const m=data.meshes[active],v=m.vertices;if(!v.length)return {...m,center:[0,0,0],span:1,dims:[0,0,0]};
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];v.forEach(p=>p.forEach((x,k)=>{lo[k]=Math.min(lo[k],x);hi[k]=Math.max(hi[k],x);}));
+ const dims=hi.map((x,k)=>x-lo[k]);return {...m,center:hi.map((x,k)=>(x+lo[k])/2),span:Math.max(...dims,1e-9),dims};}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw();});}}
+function draw(){const m=current(),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ el("faces").textContent=m.faces.length.toLocaleString();el("vertices").textContent=m.vertices.length.toLocaleString();
+ const t=active==="raw"?data.raw_topology:data.topology;el("boundary").textContent=t.boundary_edge_count.toLocaleString();el("closed").textContent=t.watertight?"拓扑记录：封闭；其他质量仍待验收":"拓扑记录：未通过封闭流形检查";
+ el("dims").textContent=m.dims.map(x=>x.toPrecision(4)).join(" × ");
+ if(!m.faces.length){ctx.fillStyle="#667a73";ctx.font="18px sans-serif";ctx.fillText("未生成可显示的三角网格",w*.25,h*.5);return;}
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=.72*Math.min(w,h)*zoom/m.span;
+ const projected=m.vertices.map(p=>{const x=p[0]-m.center[0],y=p[1]-m.center[1],z=p[2]-m.center[2],xx=cy*x+sy*z,zz=-sy*x+cy*z;return [w/2+scale*xx,h/2-scale*(cp*y-sp*zz),sp*y+cp*zz];});
+ const order=m.faces.map((f,i)=>[i,(projected[f[0]][2]+projected[f[1]][2]+projected[f[2]][2])/3]).sort((a,b)=>a[1]-b[1]);
+ order.forEach(([i])=>{const f=m.faces[i],a=projected[f[0]],b=projected[f[1]],c=projected[f[2]];
+  const u=[b[0]-a[0],b[1]-a[1],(b[2]-a[2])*scale],v=[c[0]-a[0],c[1]-a[1],(c[2]-a[2])*scale];
+  const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1;
+  const light=.35+.65*Math.abs((n[0]*.3-n[1]*.4+n[2]*.866)/len);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();
+  ctx.fillStyle="rgb("+[50,143,118].map(x=>Math.round(x*light+22)).join(",")+")";ctx.fill();
+  if(el("wire").checked){ctx.strokeStyle="rgba(20,55,44,.35)";ctx.lineWidth=.6;ctx.stroke();}
+ });}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);schedule();}
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];schedule();}};
+canvas.onpointerup=()=>{drag=null;};canvas.onpointercancel=()=>{drag=null;};
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.15,Math.min(8,zoom*Math.exp(-e.deltaY*.001)));schedule();},{passive:false});
+el("mesh").onchange=()=>{active=el("mesh").value;schedule();};el("wire").onchange=schedule;
+el("reset").onclick=()=>{yaw=.55;pitch=-.35;zoom=1;schedule();};
+el("download").onclick=()=>{const m=data.meshes[active],lines=["# PrintForge3D: model-declared metre coordinates; physical scale unverified"];
+ m.vertices.forEach(v=>lines.push("v "+v.join(" ")));m.faces.forEach(f=>lines.push("f "+f.map(i=>i+1).join(" ")));
+ const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/plain"})),a=document.createElement("a");a.href=url;a.download="printforge-"+active+".obj";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+new ResizeObserver(resize).observe(canvas);resize();
+</script></body></html>
+

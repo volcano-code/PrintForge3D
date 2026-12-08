@@ -138,18 +138,44 @@ def test_cli_invalid_model_options_fail_before_runtime_or_task_creation(plane, t
     assert not any(path.exists() for path in runtimes)
 
 
-def test_cli_mask_with_model_backend_fails_before_runtime_or_task_creation(plane, tmp_path):
+@pytest.mark.parametrize("with_mask", [False, True])
+def test_cli_enables_model_mapping_only_when_source_masks_require_it(
+    plane, tmp_path, monkeypatch, capsys, with_mask,
+):
+    from printforge.cli import build_parser
+    from printforge.object_pipeline import cli, runner
+
     inputs, output, _ = plane
-    mask = np.zeros((9, 9), dtype=np.uint8)
-    mask[1:8, 1:8] = 255
-    Image.fromarray(mask).save(inputs / "mask.png")
-    manifest = smoke.read_json(inputs / "manifest.json")
-    manifest["views"][0]["mask"] = "mask.png"
-    smoke.write_json(inputs / "manifest.json", manifest)
+    if with_mask:
+        mask = np.zeros((9, 9), dtype=np.uint8)
+        mask[1:8, 1:8] = 255
+        Image.fromarray(mask).save(inputs / "mask.png")
+        manifest = smoke.read_json(inputs / "manifest.json")
+        manifest["views"][0]["mask"] = "mask.png"
+        smoke.write_json(inputs / "manifest.json", manifest)
     command, runtimes = model_command(plane, tmp_path)
-    result = smoke.invoke_cli(command)
-    assert result["returncode"] == 2
-    assert "no verified input-mask crop mapping" in result["stderr"]
+    model_options = {"resize_mode": "fixed_size", "size": [28, 14], "mask_edges": False}
+    smoke.write_json(inputs / "model.json", model_options)
+    command.extend(["--model-config", str(inputs / "model.json")])
+    captured = []
+
+    def capture_task(job, destination, **kwargs):
+        # Inspect command routing only. Numerical execution and cache recovery
+        # are covered by the real runner tests, without a model download.
+        captured.append(kwargs)
+        assert destination == output
+        assert (job.views[0].mask is not None) is with_mask
+        assert isinstance(kwargs["adapter"], cli._LazyPinnedCPU)
+        return {"status": "completed", "physical_scale_verified": False,
+                "printability_verified": False, "usable_mesh": False}
+
+    monkeypatch.setattr(runner, "run_object_job", capture_task)
+    parser = build_parser()
+    assert cli.run_object_command(parser.parse_args(command[3:]), parser) == 0
+    assert len(captured) == 1
+    expected = {**model_options, "record_pixel_mapping": True} if with_mask else model_options
+    assert captured[0]["adapter_config"] == expected
+    assert json.loads(capsys.readouterr().out)["printability_verified"] is False
     assert not output.exists()
     assert not any(path.exists() for path in runtimes)
 
