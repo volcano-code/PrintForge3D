@@ -1,0 +1,510 @@
+{
+  "audited_at_utc": "2026-12-08T07:27:05.903239+00:00",
+  "auditor_sha256": "2706e26cef741ab39966e87a794dbc75d384253aff20069eb8b4c11cd79b924f",
+  "correctness_passed": true,
+  "input_checks": {
+    "archive_declarations_match_protocol": true,
+    "archive_zip_bytes_rechecked": false,
+    "binary_threshold_recomputed": true,
+    "pixel_intrinsics_recomputed": true,
+    "reference_poses_depth_or_geometry_used": false,
+    "selected_file_size_sha256_verified": true,
+    "source_metadata_sha256_against_protocol": true
+  },
+  "input_provenance_sha256": "bae155939983eb83c1ac73590e07c5fca35f5e47bfc2e36ac9e8789122f9e45f",
+  "job_fingerprint": "6aa37902486366157049f1f605b18fb5ea9c7d12782a065bae7726d102e36f04",
+  "limitations": [
+    "One public object integration case, not new blind generalization",
+    "Estimated SfM intrinsics are input priors; no known independent 3D surface or physical scale",
+    "Binary source masks are labels with unmeasured error",
+    "Camera/view count is not full-object surface coverage",
+    "Watertightness and printability are not certified by software success"
+  ],
+  "mask_views": [
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 144423,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 2533,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-1",
+        "invalid_depth_samples": 220,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9338,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 282
+      },
+      "image_id": "co3d-581_86168_170640-1",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 5055,
+      "mapped_foreground_sha256": "c03f855751e883aedf694396b5ae73a3525803e6fda2f4ef45f939cf6ce98c3b",
+      "mapping_sha256": "bf8525143f97d6b3e6dadffbce4c23fdbce022695c0c9ee175c70156ca5721d5",
+      "model_invalid_foreground_pixels": 607,
+      "model_valid_pixels": 148871,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 4448,
+      "retained_valid_sha256": "28cbe551bc21172637c7eda2ee48cea570a9c0b5519406e79263ff80b8d5dc71",
+      "sampled_source_foreground_pixels": 5055,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 30310,
+      "source_image_sha256": "32c4ca701d684f9f58a0c68e6a08b6adef0c7e6530bbc232798d5b2265cb3016",
+      "source_index": 0,
+      "source_mask_sha256": "1f219f84cf77ef3ac46763154468e2a7691a23008d2d1e7bfe53891d507624cb",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 145281,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 2605,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-23",
+        "invalid_depth_samples": 177,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9355,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 265
+      },
+      "image_id": "co3d-581_86168_170640-23",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 4816,
+      "mapped_foreground_sha256": "ebfdb85759febbb2f77507cb03ec2159e6140ea6b29c1c950fed143bd2c03425",
+      "mapping_sha256": "2f4b6df4d019cbf49d8a5db7ed2bfeb429e924f3be68c305f21ccab265e5c28f",
+      "model_invalid_foreground_pixels": 623,
+      "model_valid_pixels": 149474,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 4193,
+      "retained_valid_sha256": "54f6b7a949cb0f4e368d130e2966dc6785cae49aa6f5126526cbdd7cc6c7484a",
+      "sampled_source_foreground_pixels": 4816,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 28815,
+      "source_image_sha256": "8c0c06f5f6edcc64c27ea91766e6179adc4cb0e727a7d104942201a93b59003d",
+      "source_index": 1,
+      "source_mask_sha256": "802989e5cb0fe5031395c8c50daa12700b5069702d2b02404c7e7d54c719947f",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 146780,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 2896,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-51",
+        "invalid_depth_samples": 139,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9406,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 214
+      },
+      "image_id": "co3d-581_86168_170640-51",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 4053,
+      "mapped_foreground_sha256": "967d017e1a1e8a7d14b36c7a2be3fa3c4544f4dce561647c6a7346dda9aecd47",
+      "mapping_sha256": "a3a0c94b0a155107ebea0faaea4a4909180767a7e5289374a90148a994133c96",
+      "model_invalid_foreground_pixels": 609,
+      "model_valid_pixels": 150224,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 3444,
+      "retained_valid_sha256": "fe7278d5dc76774ff3373d9a3f8ccdddf0ddc6d161d59bc9c0ae08b8d76858db",
+      "sampled_source_foreground_pixels": 4053,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 24339,
+      "source_image_sha256": "cc08043dc876ca0359259400177f2b36cbd8d078934d4cbb08860da88bc1eddf",
+      "source_index": 2,
+      "source_mask_sha256": "535d0d025b868933204df444d7ac10478b500811613fa160ad4eefc63777928d",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 146728,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 4509,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-74",
+        "invalid_depth_samples": 161,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9432,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 188
+      },
+      "image_id": "co3d-581_86168_170640-74",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 3471,
+      "mapped_foreground_sha256": "b885e81b3549b2688d19270262635a0490f6d140ba5038de4364a4986bd7b719",
+      "mapping_sha256": "47d1bae4a754e2b821ff7aa567619499ea767cea539eed777a35e246cb4f6f42",
+      "model_invalid_foreground_pixels": 394,
+      "model_valid_pixels": 149805,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 3077,
+      "retained_valid_sha256": "d2422feea0b14ac9b43a6722442363d402e40c2e0518673fdc8e4e9524a5dde5",
+      "sampled_source_foreground_pixels": 3471,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 20807,
+      "source_image_sha256": "ed4bba60bebeba995505b12affe99285894dd9bb3776daf05338f037585a02bc",
+      "source_index": 3,
+      "source_mask_sha256": "7d11f3cf0c70602e28fff0a2a5f717231c827690fafef45a5a02e91aabc778ce",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 144666,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 3753,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-102",
+        "invalid_depth_samples": 213,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9354,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 254
+      },
+      "image_id": "co3d-581_86168_170640-102",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 4903,
+      "mapped_foreground_sha256": "cba30248aa48a41bc7fb33819eecf42f449a6ef97c0aa0d902d27ded7950cf67",
+      "mapping_sha256": "95d5d7d09750beb3b92f2fc2bd0703af651c667d6265a04fe79c2b13fb6cdbdd",
+      "model_invalid_foreground_pixels": 623,
+      "model_valid_pixels": 148946,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 4280,
+      "retained_valid_sha256": "d837ef8815a1f9032c5933c1a01539b37dfa88197cb60e7179833f3acd3229a1",
+      "sampled_source_foreground_pixels": 4903,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 29310,
+      "source_image_sha256": "5228cfbeaf3f44b107e4a84dba41c5ee3a35633cc716bf48364523a027f3afa2",
+      "source_index": 4,
+      "source_mask_sha256": "f0732332d61add831734f36a3d02076792584f336100926e1c82d8360567d124",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 145972,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 3055,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-124",
+        "invalid_depth_samples": 151,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9376,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 244
+      },
+      "image_id": "co3d-581_86168_170640-124",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 4556,
+      "mapped_foreground_sha256": "db0d12aa3533ea138ba012bab75624ce4aa5400a47e93846fb89d4cea2cdd919",
+      "mapping_sha256": "41114a47b78b40911f3cf18e646c5fa2540dc411c3ca228e38459b535b7369d7",
+      "model_invalid_foreground_pixels": 586,
+      "model_valid_pixels": 149942,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 3970,
+      "retained_valid_sha256": "11fd1bd8f686914c5880fe99c494d7a0ee1b27889d49b94f6652e5148db07a2c",
+      "sampled_source_foreground_pixels": 4556,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 27227,
+      "source_image_sha256": "2c81651146ec4ece0a10ab1db63c8fce43550a2911b4f3fad1a5257aaedca184",
+      "source_index": 5,
+      "source_mask_sha256": "d23cd6ef6a61aaf301c1dcec401c3bc3339d1f888c6486e66c27e943ce658d93",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 144669,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 3580,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-152",
+        "invalid_depth_samples": 229,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9363,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 257
+      },
+      "image_id": "co3d-581_86168_170640-152",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 4580,
+      "mapped_foreground_sha256": "e919b6ba524c73426da240169896bb699e63610e3d3f8a363507c175ab00185d",
+      "mapping_sha256": "deb5cd7b232e6325b14dac9f8a9039b7d4454d4a34eec69b308bcc392e3f13cf",
+      "model_invalid_foreground_pixels": 415,
+      "model_valid_pixels": 148834,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 4165,
+      "retained_valid_sha256": "d660f40edcc32b68696d695cd9fbdbf2477d284b0909d65cc34b32a058187565",
+      "sampled_source_foreground_pixels": 4580,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 27382,
+      "source_image_sha256": "4ce8908807be73b484235798ca24d0e607f851122f96e98b684af1c2adc7a2fb",
+      "source_index": 6,
+      "source_mask_sha256": "874cfc9f612d5a83a81c22e110a04f8ff9a4c44a5e26298f8cb2dcf27813ca5a",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    },
+    {
+      "alignment": "validated_pixel_mapping",
+      "empty_after_mapping": false,
+      "empty_after_model_intersection": false,
+      "excluded_model_valid_pixels": 143799,
+      "finite_pointmap_pixels": 152292,
+      "fusion_input": {
+        "depth_limit_samples": 1102,
+        "fusion_size": [
+          130,
+          74
+        ],
+        "image_id": "co3d-581_86168_170640-175",
+        "invalid_depth_samples": 169,
+        "sampled_pixels": 9620,
+        "source_depth_convention": "camera_z",
+        "source_masked_samples": 9252,
+        "source_size": [
+          518,
+          294
+        ],
+        "valid_pixels": 368
+      },
+      "image_id": "co3d-581_86168_170640-175",
+      "independent_fixed_crop_verified": true,
+      "mapped_foreground_pixels": 6628,
+      "mapped_foreground_sha256": "9ef21015fae551613485a3d03d7d6ead38c3025a83e155343cad12203301e46b",
+      "mapping_sha256": "685536697a6330dea4ceec52a0cd4cc5bab53dabcb3fb4cb276106727e119e58",
+      "model_invalid_foreground_pixels": 709,
+      "model_valid_pixels": 149718,
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "retained_valid_pixels": 5919,
+      "retained_valid_sha256": "1249a462cd30f1db135806b275a82a090fc7b9b0df628b7255e29a017c9730f2",
+      "sampled_source_foreground_pixels": 6628,
+      "sampled_source_pixels": 152292,
+      "source_foreground_pixels": 39672,
+      "source_image_sha256": "b917e4a36343f91541f13470bb68009176fa69c69aaea675426a9d8683571a12",
+      "source_index": 7,
+      "source_mask_sha256": "b212c299dc1cfaac0935ed952885ca28d4985686cd67e9b5095bb9ae58ed4e23",
+      "source_size_wh": [
+        1284,
+        719
+      ]
+    }
+  ],
+  "mesh": {
+    "added_vertices": 81,
+    "derived": {
+      "boundary_edge_count": 25368,
+      "degenerate_face_count": 0,
+      "duplicate_face_count": 0,
+      "face_count": 240454,
+      "inconsistent_winding_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 0,
+      "vertex_count": 131417,
+      "watertight": false
+    },
+    "geometry_or_holes_repaired": false,
+    "ordered_triangle_coordinates_identical": true,
+    "ordered_triangle_coordinates_sha256": "75f9152916df135c476008ca9f39a0e5a4089efba73ac5120fe26d6a55e9de45",
+    "raw": {
+      "boundary_edge_count": 25368,
+      "degenerate_face_count": 0,
+      "duplicate_face_count": 0,
+      "face_count": 240454,
+      "inconsistent_winding_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 81,
+      "vertex_count": 131336,
+      "watertight": false
+    }
+  },
+  "protocol_sha256": "17f3dccc396ed68090ded719afee6fae4f41baf58d64ae495b1a0181cd181c53",
+  "quality": {
+    "empty_fusion_support_views": [],
+    "empty_intersection_views": [],
+    "empty_mapped_views": [],
+    "empty_surface": false,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "obj_exported": true,
+    "observed_voxels": 97001,
+    "open_boundary_edges": 25368,
+    "physical_scale_verified": false,
+    "printability_verified": false,
+    "quality_defects_do_not_fail_software_correctness": true,
+    "surface_accuracy_verified": false,
+    "whole_object_coverage_verified": false
+  },
+  "runtime": {
+    "Pillow": "12.2.0",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "torch_loaded": false
+  },
+  "schema_version": "printforge-object-study-audit-v1",
+  "stage_artifacts": {
+    "fusion": {
+      "fusion.json": {
+        "sha256": "175963d094b638b8adcadcdf004400d2248f0bfd52d5029e39c26c3951d68bb3",
+        "size_bytes": 49745
+      },
+      "fusion.npz": {
+        "sha256": "a4e6b025d0c52e2f7731bff6893efa0d9b36159a781afd5164e1ac152aca0030",
+        "size_bytes": 934023
+      }
+    },
+    "mesh": {
+      "mesh.json": {
+        "sha256": "436a2f107df99ecdef0f5b99f99477f279e45af714065b6e4b2db0c7c451d0c7",
+        "size_bytes": 810045
+      },
+      "mesh.npz": {
+        "sha256": "c3c404998065b274ed53cf907315c1fdbb0510317e9676d688a6e7118c85e7cc",
+        "size_bytes": 2885313
+      },
+      "mesh.obj": {
+        "sha256": "5fc48bf37c31f4d8c5afc3bec4a7ed11b9553270c3c50b1cb28816a4bdce5907",
+        "size_bytes": 12716945
+      },
+      "raw_mesh.npz": {
+        "sha256": "1a4b66ce8c97302b7058ca7e588a8b62a75e35d6fb5c4f612ffd84a1f8a94dff",
+        "size_bytes": 2883991
+      }
+    },
+    "prediction": {
+      "prediction.json": {
+        "sha256": "c17cabd0999a3699ddf9026dfc5f2632c2421be989e136bbab3f52721c5cf4b9",
+        "size_bytes": 48966
+      },
+      "predictions.npz": {
+        "sha256": "c9d62521c099e6425525b49c873d6dcc58f5728e293532ce8b880b934235d400",
+        "size_bytes": 25470955
+      }
+    },
+    "report": {
+      "report.json": {
+        "sha256": "ad7d382c4b723897a6c929901a5f22671e304cd62bd99b00cd589ff8ba5a8399",
+        "size_bytes": 917821
+      }
+    }
+  },
+  "status": "passed",
+  "study_id": "phase30-co3d-toyplane-v1",
+  "verification_scope": {
+    "mask_operation": "independent axis lookup and strict AND with raw model validity",
+    "mesh": "independent topology and ordered coordinates; accuracy remains unverified",
+    "nearest_transform": "independent formula for frozen 1284x719 known-K to 518x294 only",
+    "normalized_rgb_tensor": "producer exact-match claim retained; not reexecuted here",
+    "prediction_snapshot": "raw NPZ verified; cross-run equality belongs to study runner",
+    "reference_geometry_used": false,
+    "tsdf_integration_recomputed": false
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "printforge-phase30-browser-evidence-review-v1",
+  "status": "passed",
+  "run_id": 48014388026,
+  "run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/48014388026",
+  "validation_source_commit": "0abcdec247b2d13e4b2cb8f08ee2c889e53bbc91",
+  "validation_source_tree": "10a59a9c4d917c792ce3c1b288439ad7a33fffa9",
+  "production_source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "original_model_run_id": 48009025244,
+  "artifact_id": 16146987866,
+  "archive_size_bytes": 10102655,
+  "archive_sha256": "a39514ee79fb3d5f3cc8ba57db9b1cfb09b2cfaba39d12ba4e7e1cecea60617a",
+  "file_count": 23,
+  "expanded_bytes": 26115061,
+  "all_zip_member_crc_and_size_sha_checks_passed": true,
+  "browser_validation_file_sha256": "de5de43da3348714b525437cbf887981fa260721284d091e4dcd741f96d32247",
+  "browser": {
+    "executable": "/usr/bin/google-chrome",
+    "version": "158.0.8127.88",
+    "headless": true,
+    "gpu_disabled": true,
+    "fresh_contexts": true,
+    "user_session_used": false,
+    "http_origin": "http://127.0.0.1:44915",
+    "served_html_sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "playwright": "1.62.0",
+    "numpy": "2.2.6",
+    "Pillow": "12.2.0"
+  },
+  "original_seven_file_identities_rechecked": true,
+  "viewports": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "original_photo_source_hashes_match": true,
+      "all_eight_images_decoded_and_toggled": true,
+      "canvas_pixels_and_hash_relations_rechecked": true,
+      "mesh_counts_match_npz": true,
+      "no_horizontal_overflow": true,
+      "console_error_count": 0,
+      "page_error_count": 0,
+      "request_failure_count": 0,
+      "external_page_request_count": 0,
+      "observed_http_requests": 1,
+      "screenshot_file": "desktop.png"
+    },
+    {
+      "name": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "original_photo_source_hashes_match": true,
+      "all_eight_images_decoded_and_toggled": true,
+      "canvas_pixels_and_hash_relations_rechecked": true,
+      "mesh_counts_match_npz": true,
+      "no_horizontal_overflow": true,
+      "console_error_count": 0,
+      "page_error_count": 0,
+      "request_failure_count": 0,
+      "external_page_request_count": 0,
+      "observed_http_requests": 1,
+      "screenshot_file": "narrow.png"
+    }
+  ],
+  "research_obj_downloads": {
+    "raw": {
+      "file": "printforge-raw.obj",
+      "size_bytes": 11203128,
+      "sha256": "92b222490bf15fb0c1d0f308c696cd47a2869551ee6a70195447fea8eddd1699",
+      "vertex_count": 131336,
+      "face_count": 240454,
+      "vertex_values_exact_equal": true,
+      "face_indices_exact_equal": true,
+      "numeric_tolerance": 0,
+      "one_based_obj_indices_converted_to_zero_based": true,
+      "printability_verified": false,
+      "downloaded_bytes_and_values_independently_rechecked": true,
+      "npz_file": "raw_mesh.npz"
+    },
+    "derived": {
+      "file": "printforge-derived.obj",
+      "size_bytes": 11206497,
+      "sha256": "81f73b23286760888b750ebfc649866d4c3cff6ad7d08fd95674434a2cd5532a",
+      "vertex_count": 131417,
+      "face_count": 240454,
+      "vertex_values_exact_equal": true,
+      "face_indices_exact_equal": true,
+      "numeric_tolerance": 0,
+      "one_based_obj_indices_converted_to_zero_based": true,
+      "printability_verified": false,
+      "downloaded_bytes_and_values_independently_rechecked": true,
+      "npz_file": "mesh.npz"
+    }
+  },
+  "browser_run_elapsed_seconds": 25.286136,
+  "timing_scope": "Whole verification-script interval, not a rendering or model-inference performance benchmark.",
+  "browser_downloaded": false,
+  "new_model_inference_executed": false,
+  "geometry_quality_claims_changed": false,
+  "limitations": [
+    "Two fixed viewport sizes with one preinstalled headless Chrome version; not every browser or device.",
+    "Research OBJ numerical roundtrip does not establish surface accuracy, closedness, scale or printability.",
+    "Screenshots are retained for visual inspection, not used as geometry-quality evidence."
+  ]
+}

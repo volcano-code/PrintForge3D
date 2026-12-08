@@ -1,0 +1,191 @@
+{
+  "schema_version": "printforge-phase30-browser-evidence-review-v1",
+  "status": "passed",
+  "run_id": 48015679618,
+  "run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/48015679618",
+  "validation_source_commit": "8c127d03ecf776e197348d8d6e8258830c070f12",
+  "validation_source_tree": "69bd987d84261962ba4940518eef459185b49ecf",
+  "production_source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "original_model_run_id": 48009025244,
+  "artifact_id": 16147316670,
+  "archive_size_bytes": 10257058,
+  "archive_sha256": "d75fc54b76679b7f13e1a326d8c1198384b7bae1525c937f8cdf5325629a3964",
+  "file_count": 23,
+  "expanded_bytes": 26270461,
+  "all_zip_member_crc_and_size_sha_checks_passed": true,
+  "browser_validation_file_sha256": "d794453aae9f2005f0b1c31464befab06d87bc8e51a34f5e7c3c9eca439d914e",
+  "browser": {
+    "executable": "/usr/bin/google-chrome",
+    "version": "158.0.8127.88",
+    "headless": true,
+    "gpu_disabled": true,
+    "fresh_contexts": true,
+    "user_session_used": false,
+    "http_origin": "http://127.0.0.1:42441",
+    "served_html_sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "playwright": "1.62.0",
+    "numpy": "2.2.6",
+    "Pillow": "12.2.0"
+  },
+  "font_environment": {
+    "source": "official Ubuntu fonts-noto-cjk package",
+    "probes": [
+      {
+        "command": [
+          "dpkg-query",
+          "-W",
+          "-f=${Package}\t${Version}\n",
+          "fonts-noto-cjk"
+        ],
+        "exit_code": 0,
+        "stdout": "fonts-noto-cjk\t1:20230817+repack1-3\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "fc-match",
+          ":lang=zh-cn"
+        ],
+        "exit_code": 0,
+        "stdout": "NotoSansCJK-Regular.ttc: \"Noto Sans CJK SC\" \"Regular\"\n",
+        "stderr": ""
+      }
+    ],
+    "status": "passed"
+  },
+  "original_seven_file_identities_rechecked": true,
+  "viewports": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "cjk_title_rendering": {
+        "selector": "h1",
+        "text": "对象重建审阅",
+        "chinese_codepoint_count": 6,
+        "method": "Chrome CDP CSS.getPlatformFontsForNode",
+        "status": "passed",
+        "platform_fonts": [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ],
+        "noto_sans_cjk_glyph_count": 6,
+        "other_font_glyph_count": 0
+      },
+      "original_photo_source_hashes_match_prior_verified_html": true,
+      "all_eight_images_decoded_and_toggled": true,
+      "canvas_pixels_and_hash_relations_rechecked": true,
+      "mesh_counts_match_npz": true,
+      "no_horizontal_overflow": true,
+      "console_error_count": 0,
+      "page_error_count": 0,
+      "request_failure_count": 0,
+      "external_page_request_count": 0,
+      "observed_http_requests": 1,
+      "screenshot": {
+        "file": "desktop.png",
+        "size_bytes": 1241591,
+        "sha256": "cefe247beff23da55a1de369c6df6d5164be0260918befdbbe92610a4c5691f4",
+        "role": "visual review, not numeric proof"
+      }
+    },
+    {
+      "name": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "cjk_title_rendering": {
+        "selector": "h1",
+        "text": "对象重建审阅",
+        "chinese_codepoint_count": 6,
+        "method": "Chrome CDP CSS.getPlatformFontsForNode",
+        "status": "passed",
+        "platform_fonts": [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ],
+        "noto_sans_cjk_glyph_count": 6,
+        "other_font_glyph_count": 0
+      },
+      "original_photo_source_hashes_match_prior_verified_html": true,
+      "all_eight_images_decoded_and_toggled": true,
+      "canvas_pixels_and_hash_relations_rechecked": true,
+      "mesh_counts_match_npz": true,
+      "no_horizontal_overflow": true,
+      "console_error_count": 0,
+      "page_error_count": 0,
+      "request_failure_count": 0,
+      "external_page_request_count": 0,
+      "observed_http_requests": 1,
+      "screenshot": {
+        "file": "narrow.png",
+        "size_bytes": 508802,
+        "sha256": "ed7f546b4047ba1fb78d807ffae14bd0e47a312c6560f0b17c267271a7bbb759",
+        "role": "visual review, not numeric proof"
+      }
+    }
+  ],
+  "research_obj_downloads": {
+    "raw": {
+      "file": "printforge-raw.obj",
+      "size_bytes": 11203128,
+      "sha256": "92b222490bf15fb0c1d0f308c696cd47a2869551ee6a70195447fea8eddd1699",
+      "vertex_count": 131336,
+      "face_count": 240454,
+      "vertex_values_exact_equal": true,
+      "face_indices_exact_equal": true,
+      "numeric_tolerance": 0,
+      "one_based_obj_indices_converted_to_zero_based": true,
+      "printability_verified": false,
+      "downloaded_bytes_identical_to_independently_reparsed_initial_obj": true,
+      "original_npz_identity_unchanged": true,
+      "npz_file": "raw_mesh.npz"
+    },
+    "derived": {
+      "file": "printforge-derived.obj",
+      "size_bytes": 11206497,
+      "sha256": "81f73b23286760888b750ebfc649866d4c3cff6ad7d08fd95674434a2cd5532a",
+      "vertex_count": 131417,
+      "face_count": 240454,
+      "vertex_values_exact_equal": true,
+      "face_indices_exact_equal": true,
+      "numeric_tolerance": 0,
+      "one_based_obj_indices_converted_to_zero_based": true,
+      "printability_verified": false,
+      "downloaded_bytes_identical_to_independently_reparsed_initial_obj": true,
+      "original_npz_identity_unchanged": true,
+      "npz_file": "mesh.npz"
+    }
+  },
+  "browser_run_elapsed_seconds": 28.094906,
+  "timing_scope": "Whole verification-script interval, not a rendering or model-inference performance benchmark.",
+  "browser_downloaded": false,
+  "new_model_inference_executed": false,
+  "geometry_quality_claims_changed": false,
+  "initial_browser_run_id": 48014388026,
+  "initial_run_evidence_preserved": true,
+  "initial_visual_font_failure": "Initial run passed interaction checks, but root visual inspection observed missing Chinese glyphs; this run adds Ubuntu CJK fonts and actual Chrome glyph evidence.",
+  "manual_visual_review": "Separate root screenshot inspection; not asserted by this programmatic receipt.",
+  "limitations": [
+    "Two fixed viewport sizes with one preinstalled headless Chrome version; not every browser or device.",
+    "Actual-font glyph assertion covers the six Chinese h1 characters; broader text/appearance requires visual inspection.",
+    "Research OBJ numerical roundtrip does not establish surface accuracy, closedness, scale or printability."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "printforge-phase30-local-validation-v1",
+  "production_source": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "production_tree": "8a100e928be7ad09bb40b5ebf068eeca09e4081c",
+  "test_records": [
+    {
+      "file": "full-unit.xml",
+      "bytes": 223674,
+      "sha256": "aa2bab1b13121bb21ac7cdfa0392b7c37a896ed0210c7741e10d1fddc9097205",
+      "tests": 1538,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_suite_seconds": 20.969
+    },
+    {
+      "file": "preprocessing.xml",
+      "bytes": 8825,
+      "sha256": "bb4414a4c7461efb9de923ef23541389d51a96ba2c79b8ebfebd22d29c1921a4",
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_suite_seconds": 1.843
+    }
+  ],
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "gpu_used": false,
+  "full_model_inference_in_this_preflight": false,
+  "notes": [
+    "Unit and preprocessing sets are different checks; do not sum overlapping check groups.",
+    "Actual upstream preprocessing environment and source-file hashes are recorded in preprocessing-summary.json.",
+    "Final production GitHub run independently executes the full unit suite and all three upstream integration suites."
+  ]
+}

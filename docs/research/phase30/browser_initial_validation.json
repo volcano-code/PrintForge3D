@@ -1,0 +1,821 @@
+{
+  "schema_version": "printforge-phase30-browser-review-v1",
+  "status": "passed",
+  "started_at_utc": "2026-12-08T07:52:36.954369+00:00",
+  "viewports": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "passed",
+      "console": [],
+      "page_errors": [],
+      "request_failures": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:44915/review.html",
+          "type": "document",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:44915/review.html",
+          "status": 200
+        }
+      ],
+      "blocked_external_requests": [],
+      "checks": {
+        "baseline_canvas": {
+          "file": "desktop-baseline-canvas.png",
+          "size_bytes": 149244,
+          "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+          "rgba_sha256": "65a589605be0bd7ba20d8e5913d617149ebbe8e3e9727333f3eaa53a5167c6b1",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 42375,
+          "stable_identical_animation_frames": 3
+        },
+        "derived_counts": {
+          "vertices": 131417,
+          "faces": 240454
+        },
+        "initial_photos": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "f362ab0a92627bcb40ffaf30433f516808e2a148598a09d7b24dd0229ebc8063",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "4f5da8ac070e15b041cb3fcc9b96783a414a64613cb122850f5896f297727413",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "0e07163531141edaae33b123fb74e2fbfeb1a15cc99dce5f63322cc6e4d0cfdc",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8c83a33ef5ee75025a06ccc2990ba5f8c74659ca58b57f90d1c7499e5197664a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "ce78720aae5b8711871a84b4a8b9914a35c339f4ba0cf0aa19e86e637f009f57",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "e2312154c6ce887a80e7b573f105b2af1ec4fbcd855c72bd251f8e3dc6a0a002",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "fed0d57ce1127a7c42ce5e54903f4e976a4422a08e128a1042f26d70aa955eff",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "2a2d947c9253729fc89e506435c667ae8be9e83be077b1b26f2ab0548836904b",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "no_horizontal_overflow": {
+          "viewport": 1440,
+          "document": 1440,
+          "body": 1440,
+          "passed": true
+        },
+        "raw_canvas": {
+          "file": "desktop-raw-canvas.png",
+          "size_bytes": 149244,
+          "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+          "rgba_sha256": "65a589605be0bd7ba20d8e5913d617149ebbe8e3e9727333f3eaa53a5167c6b1",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 42375,
+          "stable_identical_animation_frames": 3
+        },
+        "raw_counts": {
+          "vertices": 131336,
+          "faces": 240454
+        },
+        "derived_counts_after_switch": {
+          "vertices": 131417,
+          "faces": 240454
+        },
+        "wireframe": {
+          "file": "desktop-wire-canvas.png",
+          "size_bytes": 152892,
+          "sha256": "149676e71eb163b259677beffc8c3544d1c4da51eff15849a013d6054bb940ae",
+          "rgba_sha256": "cd57ad5a2dadc1d545d86cd71648fb73f57552a64d7b7dcdce32024586295d87",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 43559,
+          "stable_identical_animation_frames": 3
+        },
+        "drag": {
+          "file": "desktop-drag-canvas.png",
+          "size_bytes": 143663,
+          "sha256": "4efdd1347d089443846d4abace88f0764f6895aead24d8ee93cf81e64970ce8b",
+          "rgba_sha256": "2bb3115463a3388c877706404047632bf041ee7f92dc077091cbd2f7b71976c4",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 40006,
+          "stable_identical_animation_frames": 3
+        },
+        "wheel_zoom": {
+          "file": "desktop-zoom-canvas.png",
+          "size_bytes": 193432,
+          "sha256": "1b374cb26d6cd31a619c2256a5ee556d640d38a6e6aa0e9dfccac7ed6063d078",
+          "rgba_sha256": "83ea9004c6deb06fcfe0b3f7cca19b9530c33d34ae48b2553fd6db9191bbebee",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 56893,
+          "stable_identical_animation_frames": 3
+        },
+        "reset": {
+          "file": "desktop-reset-canvas.png",
+          "size_bytes": 149244,
+          "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+          "rgba_sha256": "65a589605be0bd7ba20d8e5913d617149ebbe8e3e9727333f3eaa53a5167c6b1",
+          "size_wh": [
+            959,
+            550
+          ],
+          "nontransparent_pixels": 42375,
+          "stable_identical_animation_frames": 3
+        },
+        "photos_without_overlay": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "25895d935f96451e56c2a504312ea3c03c92aa50bc439333202fe5bad9666aa2",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "5b0690de0e86d9d036c89a2d9b2b12140d2c2aa7b2d874fe3ba56cef5c9e79e2",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "e36074997d56c19c347eb6b18707db21e12998afb6ae6b08a9b0a385742031b8",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8d5e6d16922250923a9c9869c559aac2b6a4880ee5212a8401b7f70e02005a51",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "f2555724eb81959458bf0067065547a1c7aa05bd21021a31db0e680623dea18a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "af4d1ea39707792a283360f479e6179e63a54f950fe3c569c5f77a2e42e55062",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "370a36a9587828f04699a2fb217fd1895c44a235604584d9826b6e852052d3ef",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "f53ea3ce2b5f6e711348285c2e24f2bc960ae1ff8eea2493f019b63d4d46c549",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "photos_overlay_restored": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "f362ab0a92627bcb40ffaf30433f516808e2a148598a09d7b24dd0229ebc8063",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "4f5da8ac070e15b041cb3fcc9b96783a414a64613cb122850f5896f297727413",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "0e07163531141edaae33b123fb74e2fbfeb1a15cc99dce5f63322cc6e4d0cfdc",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8c83a33ef5ee75025a06ccc2990ba5f8c74659ca58b57f90d1c7499e5197664a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "ce78720aae5b8711871a84b4a8b9914a35c339f4ba0cf0aa19e86e637f009f57",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "e2312154c6ce887a80e7b573f105b2af1ec4fbcd855c72bd251f8e3dc6a0a002",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "fed0d57ce1127a7c42ce5e54903f4e976a4422a08e128a1042f26d70aa955eff",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "2a2d947c9253729fc89e506435c667ae8be9e83be077b1b26f2ab0548836904b",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "research_obj_downloads": {
+          "raw": {
+            "file": "printforge-raw.obj",
+            "size_bytes": 11203128,
+            "sha256": "92b222490bf15fb0c1d0f308c696cd47a2869551ee6a70195447fea8eddd1699",
+            "vertex_count": 131336,
+            "face_count": 240454,
+            "vertex_values_exact_equal": true,
+            "face_indices_exact_equal": true,
+            "numeric_tolerance": 0,
+            "one_based_obj_indices_converted_to_zero_based": true,
+            "printability_verified": false
+          },
+          "derived": {
+            "file": "printforge-derived.obj",
+            "size_bytes": 11206497,
+            "sha256": "81f73b23286760888b750ebfc649866d4c3cff6ad7d08fd95674434a2cd5532a",
+            "vertex_count": 131417,
+            "face_count": 240454,
+            "vertex_values_exact_equal": true,
+            "face_indices_exact_equal": true,
+            "numeric_tolerance": 0,
+            "one_based_obj_indices_converted_to_zero_based": true,
+            "printability_verified": false
+          }
+        }
+      },
+      "screenshot": {
+        "file": "desktop.png",
+        "size_bytes": 1165603,
+        "sha256": "437c0f08236516039591227248d88cefefe8cbb634b20d13fcc481d578db77a5",
+        "role": "visual review, not numeric proof"
+      }
+    },
+    {
+      "name": "narrow",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "passed",
+      "console": [],
+      "page_errors": [],
+      "request_failures": [],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:44915/review.html",
+          "type": "document",
+          "method": "GET"
+        }
+      ],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:44915/review.html",
+          "status": 200
+        }
+      ],
+      "blocked_external_requests": [],
+      "checks": {
+        "baseline_canvas": {
+          "file": "narrow-baseline-canvas.png",
+          "size_bytes": 66530,
+          "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+          "rgba_sha256": "573bb7f644e9eb38de409967b3d1463048dd235af7878c9e91a86ab74f6aa9f1",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 18117,
+          "stable_identical_animation_frames": 3
+        },
+        "derived_counts": {
+          "vertices": 131417,
+          "faces": 240454
+        },
+        "initial_photos": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "f362ab0a92627bcb40ffaf30433f516808e2a148598a09d7b24dd0229ebc8063",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "4f5da8ac070e15b041cb3fcc9b96783a414a64613cb122850f5896f297727413",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "0e07163531141edaae33b123fb74e2fbfeb1a15cc99dce5f63322cc6e4d0cfdc",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8c83a33ef5ee75025a06ccc2990ba5f8c74659ca58b57f90d1c7499e5197664a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "ce78720aae5b8711871a84b4a8b9914a35c339f4ba0cf0aa19e86e637f009f57",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "e2312154c6ce887a80e7b573f105b2af1ec4fbcd855c72bd251f8e3dc6a0a002",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "fed0d57ce1127a7c42ce5e54903f4e976a4422a08e128a1042f26d70aa955eff",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "2a2d947c9253729fc89e506435c667ae8be9e83be077b1b26f2ab0548836904b",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "no_horizontal_overflow": {
+          "viewport": 390,
+          "document": 390,
+          "body": 390,
+          "passed": true
+        },
+        "raw_canvas": {
+          "file": "narrow-raw-canvas.png",
+          "size_bytes": 66530,
+          "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+          "rgba_sha256": "573bb7f644e9eb38de409967b3d1463048dd235af7878c9e91a86ab74f6aa9f1",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 18117,
+          "stable_identical_animation_frames": 3
+        },
+        "raw_counts": {
+          "vertices": 131336,
+          "faces": 240454
+        },
+        "derived_counts_after_switch": {
+          "vertices": 131417,
+          "faces": 240454
+        },
+        "wireframe": {
+          "file": "narrow-wire-canvas.png",
+          "size_bytes": 64643,
+          "sha256": "db9f9136da2c8b3c4bada29179e7c49fd6e56ad1ebf633488400d47e8dcd5a85",
+          "rgba_sha256": "f322617e061ca5d8626465dde7c2a28e0829cd65cff7ba3d25ea0c290f12573c",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 18817,
+          "stable_identical_animation_frames": 3
+        },
+        "drag": {
+          "file": "narrow-drag-canvas.png",
+          "size_bytes": 63939,
+          "sha256": "17acd29a26cec16f6d16d790e3997e6186f232c7f168b1bf5e346eab2e2be36e",
+          "rgba_sha256": "b43a0baea1790c7b57da31da1139f3b8181b4dbc1bedc5c6636b7f997e6b0c72",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 17113,
+          "stable_identical_animation_frames": 3
+        },
+        "wheel_zoom": {
+          "file": "narrow-zoom-canvas.png",
+          "size_bytes": 86414,
+          "sha256": "3ba2dcc7b99bfec2423475a7c8ad47686d2b5ac6785409b5d05fbaf6dfefa8d0",
+          "rgba_sha256": "bdff85dde89980df13473f2a776b239b7622b53cb3cf2fe4922d0b8db523a8bd",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 24315,
+          "stable_identical_animation_frames": 3
+        },
+        "reset": {
+          "file": "narrow-reset-canvas.png",
+          "size_bytes": 66530,
+          "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+          "rgba_sha256": "573bb7f644e9eb38de409967b3d1463048dd235af7878c9e91a86ab74f6aa9f1",
+          "size_wh": [
+            356,
+            440
+          ],
+          "nontransparent_pixels": 18117,
+          "stable_identical_animation_frames": 3
+        },
+        "photos_without_overlay": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "25895d935f96451e56c2a504312ea3c03c92aa50bc439333202fe5bad9666aa2",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "5b0690de0e86d9d036c89a2d9b2b12140d2c2aa7b2d874fe3ba56cef5c9e79e2",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "e36074997d56c19c347eb6b18707db21e12998afb6ae6b08a9b0a385742031b8",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8d5e6d16922250923a9c9869c559aac2b6a4880ee5212a8401b7f70e02005a51",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "f2555724eb81959458bf0067065547a1c7aa05bd21021a31db0e680623dea18a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "af4d1ea39707792a283360f479e6179e63a54f950fe3c569c5f77a2e42e55062",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "370a36a9587828f04699a2fb217fd1895c44a235604584d9826b6e852052d3ef",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "f53ea3ce2b5f6e711348285c2e24f2bc960ae1ff8eea2493f019b63d4d46c549",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "photos_overlay_restored": [
+          {
+            "image_id": "co3d-581_86168_170640-1",
+            "source_sha256": "f362ab0a92627bcb40ffaf30433f516808e2a148598a09d7b24dd0229ebc8063",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-23",
+            "source_sha256": "4f5da8ac070e15b041cb3fcc9b96783a414a64613cb122850f5896f297727413",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-51",
+            "source_sha256": "0e07163531141edaae33b123fb74e2fbfeb1a15cc99dce5f63322cc6e4d0cfdc",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-74",
+            "source_sha256": "8c83a33ef5ee75025a06ccc2990ba5f8c74659ca58b57f90d1c7499e5197664a",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-102",
+            "source_sha256": "ce78720aae5b8711871a84b4a8b9914a35c339f4ba0cf0aa19e86e637f009f57",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-124",
+            "source_sha256": "e2312154c6ce887a80e7b573f105b2af1ec4fbcd855c72bd251f8e3dc6a0a002",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-152",
+            "source_sha256": "fed0d57ce1127a7c42ce5e54903f4e976a4422a08e128a1042f26d70aa955eff",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          },
+          {
+            "image_id": "co3d-581_86168_170640-175",
+            "source_sha256": "2a2d947c9253729fc89e506435c667ae8be9e83be077b1b26f2ab0548836904b",
+            "complete": true,
+            "size_wh": [
+              360,
+              202
+            ]
+          }
+        ],
+        "research_obj_downloads": {
+          "scope": "verified in desktop context"
+        }
+      },
+      "screenshot": {
+        "file": "narrow.png",
+        "size_bytes": 431204,
+        "sha256": "b4e35720324c6ec150c0f381460e0b009d44e95f716051821713f20bdb7265fb",
+        "role": "visual review, not numeric proof"
+      }
+    }
+  ],
+  "browser_execution_performed": true,
+  "browser_download_performed": false,
+  "script": {
+    "file": "verify_review_browser.py",
+    "size_bytes": 22353,
+    "sha256": "4d52cabb81babf3faa20516732b3dbf024c34605a74f1d6101c577c24905062d"
+  },
+  "validation_source_sha": "0abcdec247b2d13e4b2cb8f08ee2c889e53bbc91",
+  "validation_run_id": "48014388026",
+  "limitations": [
+    "One exact retained HTML and two fixed viewports",
+    "Browser checks do not establish geometry quality or printability",
+    "Research OBJ download is separate from pipeline export acceptance"
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "playwright": "1.62.0",
+    "numpy": "2.2.6",
+    "Pillow": "12.2.0"
+  },
+  "retained_artifact": {
+    "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+    "source_tree": "8a100e928be7ad09bb40b5ebf068eeca09e4081c",
+    "run_id": "48009025244",
+    "run_attempt": 1,
+    "files": {
+      "phase30-study/review.html": {
+        "file": "review.html",
+        "size_bytes": 25693127,
+        "sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+      },
+      "phase30-study/study_summary.json": {
+        "file": "study_summary.json",
+        "size_bytes": 55854,
+        "sha256": "118896c543626464c67d694626f304faf164c6f223f215bc6dca7d3bcef59048"
+      },
+      "phase30-study/task/report.json": {
+        "file": "report.json",
+        "size_bytes": 917821,
+        "sha256": "ad7d382c4b723897a6c929901a5f22671e304cd62bd99b00cd589ff8ba5a8399"
+      },
+      "phase30-study/task/raw_mesh.npz": {
+        "file": "raw_mesh.npz",
+        "size_bytes": 2883991,
+        "sha256": "1a4b66ce8c97302b7058ca7e588a8b62a75e35d6fb5c4f612ffd84a1f8a94dff"
+      },
+      "phase30-study/task/mesh.npz": {
+        "file": "mesh.npz",
+        "size_bytes": 2885313,
+        "sha256": "c3c404998065b274ed53cf907315c1fdbb0510317e9676d688a6e7118c85e7cc"
+      },
+      "phase30-inputs/job.json": {
+        "file": "job.json",
+        "size_bytes": 3214,
+        "sha256": "1180d1a8cbc9477ff49c2c4287fe7f63cb025e1d8b6d42d243aa01194558758c"
+      },
+      "phase30-study/protocol.json": {
+        "file": "protocol.json",
+        "size_bytes": 6997,
+        "sha256": "17f3dccc396ed68090ded719afee6fae4f41baf58d64ae495b1a0181cd181c53"
+      }
+    },
+    "html_npz_arrays_exact_equal": true,
+    "original_html_modified": false,
+    "new_model_inference_executed": false
+  },
+  "browser_discovery": {
+    "download_attempted": false,
+    "candidates": [
+      {
+        "name": "google-chrome",
+        "path": "/usr/bin/google-chrome",
+        "exit_code": 0,
+        "stdout": "Google Chrome 158.0.8127.88 \n",
+        "stderr": "",
+        "launcher_file": {
+          "file": "google-chrome",
+          "size_bytes": 1034,
+          "sha256": "aea09d69ce7f24d5901f6bfb15dd44d0c856e793e0a498f8d8393ec7d2c308ec"
+        }
+      }
+    ]
+  },
+  "browser": {
+    "executable": "/usr/bin/google-chrome",
+    "version": "158.0.8127.88",
+    "headless": true,
+    "gpu_disabled": true,
+    "fresh_contexts": true,
+    "user_session_used": false,
+    "http_origin": "http://127.0.0.1:44915",
+    "served_html_sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+  },
+  "finished_at_utc": "2026-12-08T07:53:02.240505+00:00"
+}

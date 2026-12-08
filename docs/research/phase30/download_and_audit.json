@@ -1,0 +1,196 @@
+{
+  "schema_version": "printforge-phase30-cloud-receipt-v1",
+  "status": "passed",
+  "run_id": 48009025244,
+  "run_url": "https://github.com/volcano-code/PrintForge3D/actions/runs/48009025244",
+  "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "source_tree": "8a100e928be7ad09bb40b5ebf068eeca09e4081c",
+  "artifacts": [
+    {
+      "passed": true,
+      "artifact_id": 16143643746,
+      "artifact_name": "phase30-unit-baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+      "github_artifact_url": "https://api.github.com/repos/volcano-code/PrintForge3D/actions/artifacts/16143643746",
+      "run_id": 48009025244,
+      "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+      "archive_file": "unit.zip",
+      "archive_size_bytes": 26979,
+      "archive_sha256": "b192cc9b4ef94ed61301cc63a441c6b30b7ea608bb7a051f148f7b8799a8642f",
+      "github_size_and_digest_match": true,
+      "zip_safe_paths": true,
+      "all_extracted_file_crc_verified": true,
+      "file_count": 1,
+      "expanded_bytes": 223675,
+      "extracted_root": "unit",
+      "github_expires_at": "2027-03-08T07:15:12Z"
+    },
+    {
+      "passed": true,
+      "artifact_id": 16145535639,
+      "artifact_name": "phase30-object-evidence-baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+      "github_artifact_url": "https://api.github.com/repos/volcano-code/PrintForge3D/actions/artifacts/16145535639",
+      "run_id": 48009025244,
+      "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+      "archive_file": "object.zip",
+      "archive_size_bytes": 47172743,
+      "archive_sha256": "a1e1363afbe9438ad12525da96bbfbca5f23498b0f49205fc4a11ac918a2896d",
+      "github_size_and_digest_match": true,
+      "zip_safe_paths": true,
+      "all_extracted_file_crc_verified": true,
+      "file_count": 73,
+      "expanded_bytes": 76758776,
+      "extracted_root": "object",
+      "github_expires_at": "2027-03-08T07:15:12Z"
+    }
+  ],
+  "tests": {
+    "unit": {
+      "tests": 1538,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_time_seconds": 33.627
+    },
+    "cloud_preprocessing": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_time_seconds": 3.666
+    }
+  },
+  "offline_audit": {
+    "command": [
+      "/workspace/scratch/4eec34392659/PrintForge3D/.venv/bin/python",
+      "scripts/research/phase30/audit_object_study.py",
+      "--inputs",
+      "artifacts/phase30-cloud/object/phase30-inputs",
+      "--pipeline",
+      "artifacts/phase30-cloud/object/phase30-study/task",
+      "--protocol",
+      "docs/research/phase30/object_protocol.json",
+      "--output",
+      "artifacts/phase30-cloud/offline-independent-audit.json"
+    ],
+    "script_sha256": "2706e26cef741ab39966e87a794dbc75d384253aff20069eb8b4c11cd79b924f",
+    "cloud_file": "object/phase30-study/independent_audit.json",
+    "cloud_sha256": "6006d231dc052c2e934c2f93a5e0fc71fed0364360d78d92e526c61ea217bc84",
+    "offline_file": "offline-independent-audit.json",
+    "offline_sha256": "0eb24da9aca91321bd4271cd161bfa1813c6685f6d8f99818c520842dbf5a8a1",
+    "cloud_and_offline_substantive_results_equal": true,
+    "differences": [
+      {
+        "path": "/audited_at_utc",
+        "cloud": "2026-12-08T07:23:01.256460+00:00",
+        "offline": "2026-12-08T07:27:05.903239+00:00"
+      }
+    ],
+    "runtime": {
+      "Pillow": "12.2.0",
+      "numpy": "2.2.6",
+      "python": "3.12.16",
+      "torch_loaded": false
+    },
+    "verification_scope": {
+      "mask_operation": "independent axis lookup and strict AND with raw model validity",
+      "mesh": "independent topology and ordered coordinates; accuracy remains unverified",
+      "nearest_transform": "independent formula for frozen 1284x719 known-K to 518x294 only",
+      "normalized_rgb_tensor": "producer exact-match claim retained; not reexecuted here",
+      "prediction_snapshot": "raw NPZ verified; cross-run equality belongs to study runner",
+      "reference_geometry_used": false,
+      "tsdf_integration_recomputed": false
+    }
+  },
+  "resume_summary": [
+    {
+      "step": "fresh",
+      "elapsed_seconds": 268.461304326,
+      "peak_process_rss_bytes": 10307989504,
+      "returncode": 0,
+      "executed_stages": [
+        "prediction",
+        "fusion",
+        "mesh",
+        "report"
+      ],
+      "reused_stages": [],
+      "runtime_directories_deliberately_absent": false
+    },
+    {
+      "step": "exact_resume",
+      "elapsed_seconds": 0.3513926440000432,
+      "peak_process_rss_bytes": 58138624,
+      "returncode": 0,
+      "executed_stages": [],
+      "reused_stages": [
+        "prediction",
+        "fusion",
+        "mesh",
+        "report"
+      ],
+      "runtime_directories_deliberately_absent": true
+    },
+    {
+      "step": "missing_raw_mesh_resume",
+      "elapsed_seconds": 38.60253002500002,
+      "peak_process_rss_bytes": 727707648,
+      "returncode": 0,
+      "executed_stages": [
+        "mesh",
+        "report"
+      ],
+      "reused_stages": [
+        "prediction",
+        "fusion"
+      ],
+      "runtime_directories_deliberately_absent": true
+    }
+  ],
+  "all_nine_final_artifacts_equal_across_three_invocations": true,
+  "final_artifact_bytes_match_every_run_summary": true,
+  "quality": {
+    "empty_fusion_support_views": [],
+    "empty_intersection_views": [],
+    "empty_mapped_views": [],
+    "empty_surface": false,
+    "non_manifold_edges": 0,
+    "non_manifold_vertices": 0,
+    "obj_exported": true,
+    "observed_voxels": 97001,
+    "open_boundary_edges": 25368,
+    "physical_scale_verified": false,
+    "printability_verified": false,
+    "quality_defects_do_not_fail_software_correctness": true,
+    "surface_accuracy_verified": false,
+    "whole_object_coverage_verified": false
+  },
+  "mesh": {
+    "added_vertices": 81,
+    "derived": {
+      "boundary_edge_count": 25368,
+      "degenerate_face_count": 0,
+      "duplicate_face_count": 0,
+      "face_count": 240454,
+      "inconsistent_winding_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 0,
+      "vertex_count": 131417,
+      "watertight": false
+    },
+    "geometry_or_holes_repaired": false,
+    "ordered_triangle_coordinates_identical": true,
+    "ordered_triangle_coordinates_sha256": "75f9152916df135c476008ca9f39a0e5a4089efba73ac5120fe26d6a55e9de45",
+    "raw": {
+      "boundary_edge_count": 25368,
+      "degenerate_face_count": 0,
+      "duplicate_face_count": 0,
+      "face_count": 240454,
+      "inconsistent_winding_edge_count": 0,
+      "non_manifold_edge_count": 0,
+      "non_manifold_vertex_count": 81,
+      "vertex_count": 131336,
+      "watertight": false
+    }
+  },
+  "retention_notice": "GitHub Actions artifact URLs remain subject to the stored expiry and owner retention/deletion; a downloaded copy does not extend public GitHub availability."
+}

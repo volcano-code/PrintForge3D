@@ -27,10 +27,22 @@ The user's local GPU is not required.
 - Independent fixed-case transform/foreground/triangle checks and a self-contained
   interactive HTML view built from the actual input and mesh arrays.
 
-See [the frozen object protocol](MASKED_OBJECT_PROTOCOL.md) and
-[the task guide](OBJECT_PIPELINE.md). Execution results, exact counts and cloud
-run identities belong to the result record; the implementation inventory alone
-is not a claim of successful inference or reconstruction quality.
+The dedicated [GitHub object run](https://github.com/volcano-code/PrintForge3D/actions/runs/48009025244)
+completed both jobs, including 1,538 unit tests and 50 actual upstream checks
+with zero skips, fresh model invocation, exact resume, mesh recovery and audit.
+The downloaded arrays passed the independent audit again. The actual mesh has
+240,454 triangles and 25,368 boundary edges; fan splitting removes 81 indexed
+nonmanifold vertices without changing triangle coordinates. The fresh CLI took
+268.46 s with 9.60 GiB peak-process RSS. This is an engineering delivery with
+open geometry, not a printability or physical-scale validation. All 35 existing
+CI jobs passed. The exact HTML also passed the separate cloud Chrome check at
+desktop and narrow viewports, including actual Chinese glyphs, interaction,
+image switching and numerically exact research OBJ downloads. Visual inspection
+confirmed readable Chinese after fixing the runner's missing-font environment.
+
+See [the complete results and verification boundaries](research/PHASE_3_0_RESULTS.md),
+[the frozen object protocol](MASKED_OBJECT_PROTOCOL.md) and
+[the task guide](OBJECT_PIPELINE.md).
 
 ## Retained from Phase 2.9
 

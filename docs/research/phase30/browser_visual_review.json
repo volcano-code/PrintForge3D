@@ -1,0 +1,30 @@
+{
+  "actual_browser_title_font_check": {
+    "both_viewports_passed": true,
+    "method": "Chrome CDP CSS.getPlatformFontsForNode",
+    "noto_sans_cjk_sc_glyph_count": 6,
+    "other_font_glyph_count": 0,
+    "title": "对象重建审阅"
+  },
+  "automated_interactions_passed": true,
+  "final_evidence_screenshots": {
+    "desktop.png": "cefe247beff23da55a1de369c6df6d5164be0260918befdbbe92610a4c5691f4",
+    "narrow.png": "ed7f546b4047ba1fb78d807ffae14bd0e47a312c6560f0b17c267271a7bbb759"
+  },
+  "final_html_sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca",
+  "final_root_visual_observation": "Both full-page screenshots were opened and visually inspected. Chinese headings, controls, mesh/quality labels, explanatory text and source/license notes are readable. No missing-glyph boxes observed. Desktop keeps mesh and quality side by side; narrow view stacks them and wraps controls and captions without visible horizontal clipping. The actual fragmented/open geometry remains visible; this inspection does not certify reconstruction quality or printability.",
+  "final_run_id": 48015679618,
+  "final_validation_source": "8c127d03ecf776e197348d8d6e8258830c070f12",
+  "font_complete_validation_status": "passed",
+  "initial_evidence_screenshots": {
+    "desktop.png": "437c0f08236516039591227248d88cefefe8cbb634b20d13fcc481d578db77a5",
+    "narrow.png": "b4e35720324c6ec150c0f381460e0b009d44e95f716051821713f20bdb7265fb"
+  },
+  "initial_root_visual_observation": "Chinese glyphs render as missing-glyph boxes in desktop and narrow screenshots because the runner lacks a CJK font. This is a test-environment issue requiring a font-complete rerun.",
+  "initial_run_id": 48014388026,
+  "initial_validation_source": "0abcdec247b2d13e4b2cb8f08ee2c889e53bbc91",
+  "new_model_inference_required": false,
+  "original_html_changed": false,
+  "schema_version": "printforge-phase30-browser-visual-review-v2",
+  "visual_scope": "Two full-page screenshots, one headless Chrome version; does not establish all browser/device combinations or quantitative geometry accuracy."
+}

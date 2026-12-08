@@ -1,0 +1,44 @@
+{
+  "browser_validation_source_commit": "8c127d03ecf776e197348d8d6e8258830c070f12",
+  "git_diff_check": "passed",
+  "new_model_or_unit_rerun_after_documentation_only_changes": false,
+  "optional_broad_lint": {
+    "all_affected_files_unchanged_from_phase29_evidence": true,
+    "command": "ruff check src tests scripts",
+    "diagnostics": 197,
+    "exit_code": 1,
+    "files": [
+      {
+        "diagnostics": 36,
+        "path": "scripts/research/phase28/verify_spatial_meshes.py",
+        "sha256": "6e98329d0af831ed0534257ed9a42e6e8926c7db90523abc1acb005bf86cc9cf",
+        "unchanged_from_phase29_evidence": true
+      },
+      {
+        "diagnostics": 109,
+        "path": "scripts/research/phase28/verify_spatial_metrics.py",
+        "sha256": "b2f8f7bd230788c463456872f373665392e723a77acee45e5e23dbad88e74610",
+        "unchanged_from_phase29_evidence": true
+      },
+      {
+        "diagnostics": 52,
+        "path": "scripts/research/phase28/verify_spatial_report.py",
+        "sha256": "f790c2be0afc3551f52da18f3036292a3f8a53eea4e6b062b2d75e68cb9d4933",
+        "unchanged_from_phase29_evidence": true
+      }
+    ],
+    "raw_result_sha256": "0a7819d1ad05701b561306dbb141e3e961d67e4f24dc1a6f1760944006c2595d",
+    "scope": "Historical Phase 2.8 audit-script style diagnostics; no automatic fixes or reconstruction-code changes made."
+  },
+  "phase30_and_application_lint": {
+    "command": "ruff check src tests scripts/research/phase30",
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "private_library_identifiers_and_signed_token_scan": "passed",
+  "production_source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "public_json_files_parsed_before_this_record": 16,
+  "relative_markdown_file_links_checked": 59,
+  "ruff_version": "ruff 0.17.6",
+  "schema_version": "printforge-phase30-final-static-validation-v1"
+}

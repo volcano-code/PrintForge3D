@@ -1,0 +1,506 @@
+{
+  "schema_version": "printforge-object-review-static-validation-v1",
+  "status": "passed_static_checks_browser_not_executed",
+  "static_checks_passed": true,
+  "scope": "The actual retained cloud review.html, task mesh NPZ files and original prepared inputs. No synthetic product image or simulated DOM.",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "Pillow": "12.2.0",
+    "node": "v24.22.3",
+    "node_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
+  },
+  "source": {
+    "git_head": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+    "renderer": {
+      "path": "scripts/research/phase30/render_review.py",
+      "size_bytes": 5533,
+      "sha256": "9599309593e1180a7c0c9e93c0d02e6a1bcf4ac375145730fd91c0e808c1eb2e"
+    },
+    "template": {
+      "path": "scripts/research/phase30/review_template.html",
+      "size_bytes": 9980,
+      "sha256": "324600b97e20dd9c5bce4a151740a9c9321dcdba129a4d547a5f8d394978b96a"
+    }
+  },
+  "cloud_html": {
+    "path": "artifacts/phase30-cloud/object/phase30-study/review.html",
+    "size_bytes": 25693127,
+    "sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+  },
+  "input_manifest": {
+    "path": "artifacts/phase30-cloud/object/phase30-inputs/job.json",
+    "size_bytes": 3214,
+    "sha256": "1180d1a8cbc9477ff49c2c4287fe7f63cb025e1d8b6d42d243aa01194558758c"
+  },
+  "task_report": {
+    "path": "artifacts/phase30-cloud/object/phase30-study/task/report.json",
+    "size_bytes": 917821,
+    "sha256": "ad7d382c4b723897a6c929901a5f22671e304cd62bd99b00cd589ff8ba5a8399"
+  },
+  "object_id": "co3d-toyplane-581_86168_170640",
+  "payload_sha256": "81af79866a420db9cd78ee2852a6dcdef2a4299e3747f891083efbca93e78bc0",
+  "json_payload": {
+    "unique_review_data_element": true,
+    "strict_json_passed": true,
+    "duplicate_keys_rejected": true,
+    "nonfinite_numbers_rejected": true,
+    "object_manifest_engine_and_report_bindings_passed": true,
+    "topology_and_quality_flags_match_report": true
+  },
+  "javascript_syntax": {
+    "executable_script_count": 1,
+    "node_check_passed": true,
+    "scripts": [
+      {
+        "html_script_index": 1,
+        "source": {
+          "path": "artifacts/phase30-local/review_executable_00.js",
+          "size_bytes": 4599,
+          "sha256": "6cc1677e42057308e6f2929baecb521e63614098dd280ec12e354927a5468c2d"
+        },
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+          "--check",
+          "/workspace/scratch/4eec34392659/PrintForge3D/artifacts/phase30-local/review_executable_00.js"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "browser_code_execution_performed": false
+  },
+  "mesh_payload": {
+    "raw": {
+      "npz": {
+        "path": "artifacts/phase30-cloud/object/phase30-study/task/raw_mesh.npz",
+        "size_bytes": 2883991,
+        "sha256": "1a4b66ce8c97302b7058ca7e588a8b62a75e35d6fb5c4f612ffd84a1f8a94dff"
+      },
+      "npz_vertex_dtype": "float64",
+      "npz_face_dtype": "int64",
+      "vertex_shape": [
+        131336,
+        3
+      ],
+      "face_shape": [
+        240454,
+        3
+      ],
+      "vertex_scalar_count": 394008,
+      "face_index_count": 721362,
+      "vertices_exact_equal": true,
+      "faces_exact_equal": true,
+      "float_comparison_tolerance": 0,
+      "float64_le_c_order_vertex_sha256": "fdb30a327d3f50d273645c43618450d48d166fd4267a00ce43446781a4be43bd",
+      "int64_le_c_order_face_sha256": "2f47c7d27120b4273a81839621bb2eb50a871e34a340ff6a7d2a53285be110c7",
+      "embedded_npz_sha_matches": true,
+      "report_npz_sha_and_size_match": true,
+      "face_indices_valid_and_javascript_safe": true
+    },
+    "derived": {
+      "npz": {
+        "path": "artifacts/phase30-cloud/object/phase30-study/task/mesh.npz",
+        "size_bytes": 2885313,
+        "sha256": "c3c404998065b274ed53cf907315c1fdbb0510317e9676d688a6e7118c85e7cc"
+      },
+      "npz_vertex_dtype": "float64",
+      "npz_face_dtype": "int64",
+      "vertex_shape": [
+        131417,
+        3
+      ],
+      "face_shape": [
+        240454,
+        3
+      ],
+      "vertex_scalar_count": 394251,
+      "face_index_count": 721362,
+      "vertices_exact_equal": true,
+      "faces_exact_equal": true,
+      "float_comparison_tolerance": 0,
+      "float64_le_c_order_vertex_sha256": "99f1d90304ae69e1b53d536965b941aa7aea18acc287e75d5a5ed645193f5f24",
+      "int64_le_c_order_face_sha256": "b5e00036078122f7f2465aa677a0a04da3da9ad3aaac3dc09cb6703d50db7b07",
+      "embedded_npz_sha_matches": true,
+      "report_npz_sha_and_size_match": true,
+      "face_indices_valid_and_javascript_safe": true
+    }
+  },
+  "photos": {
+    "count": 8,
+    "png_payload_count": 16,
+    "ordered_ids_match_manifest": true,
+    "all_base64_and_png_payloads_decode": true,
+    "records": [
+      {
+        "image_id": "co3d-581_86168_170640-1",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 172480,
+          "encoded_png_sha256": "7749431a48335425faf098dc8b0a9f38107b61f36e18ea56e4cdec34214829bd",
+          "decoded_pixel_bytes_sha256": "b312de512051b4d308cb5a3acf3687af967e16a1f4ea0b273765de26ef3bf058",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 172112,
+          "encoded_png_sha256": "ed2c0cc5834afc53835d2d56568fd1f6530030adb37832e8ac4a5fa05866a363",
+          "decoded_pixel_bytes_sha256": "bafde3e609a678bb648c51b00b6cfbd2e78ca14d4672add75bb931565fa0c325",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-23",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 158989,
+          "encoded_png_sha256": "9ea0653d2a62c7800fcb7455ab9bc3dc1cc5da914102c2b8188e30b8f860abca",
+          "decoded_pixel_bytes_sha256": "f1977d4789864e9b0bb232ec2586c4aef509a7fce8f9b1fbc1aecd7bfc1dc459",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 158471,
+          "encoded_png_sha256": "c50a3d79bfbccbc9d81c4198a908a8b788879300cea3564256e8e86f6240fe5c",
+          "decoded_pixel_bytes_sha256": "e2eae6c2b976f6f4276c7763638cd527371e6c94806fa78c9d736e5756f2cb05",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-51",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 138871,
+          "encoded_png_sha256": "dcd71a1fd3b56b87a5a80ac9c1624c85142b378694ac930365f95f16a77b68ae",
+          "decoded_pixel_bytes_sha256": "bb3ed28d9ea16c91a31c231f40a573adeeb0ec1a75caa1744cd4799685d02634",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 138475,
+          "encoded_png_sha256": "fc4fb104cbf8a53a5b7a908f273b6133cae05b58c4f735a54e3361ada36c86f3",
+          "decoded_pixel_bytes_sha256": "246cf947cebf3efaf87a537636b3d35b130af1ab106e6afd749d5818ea221ad3",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-74",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 155754,
+          "encoded_png_sha256": "a490d1141a63969164003539354f888830bf706a953a261208098a029ea58157",
+          "decoded_pixel_bytes_sha256": "a3cfb972f258eb960caba629eb744056710c36cee25ec2e26b9e1bceb0b8fb18",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 155414,
+          "encoded_png_sha256": "3ddd97dbcfbcff38d9e3ea41652a3fd15c53bce8443c177975d712402045593d",
+          "decoded_pixel_bytes_sha256": "2c60e6e80179d6e0f390401fc8dad2ed3801f7fb979e0afadf5f6b7179201afc",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-102",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 133376,
+          "encoded_png_sha256": "2a55919d888c57fda784deb091987bc6226961d3a7aaf7b39b7afea6e9fc11bc",
+          "decoded_pixel_bytes_sha256": "99c85ca697d5893c2c2ff7770f96ca8033731213ba1c64411543ce35fbfe325f",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 132882,
+          "encoded_png_sha256": "33811c4ab5ada2b47487296351074ee2df0ad89a16554891d47872789a63f112",
+          "decoded_pixel_bytes_sha256": "a6b7c294820d63c0845e6f1a108c6f4a92c59b5f644a12a890f2a6559dd68048",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-124",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 162087,
+          "encoded_png_sha256": "a64b3fc7b0088dbfe56b4f0dd4ac5c750cd1e122d4640fab26d1df74033e997b",
+          "decoded_pixel_bytes_sha256": "7be25e1122e9713b5a790f60395197e7bee1aaff466b7cf1f94b89f5b6c33216",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 161669,
+          "encoded_png_sha256": "634adce82599bc33103086cdf2f8f96a4281ea3a8fbc35d5cf1bda7d2a280a7e",
+          "decoded_pixel_bytes_sha256": "1def87ba69cce65ba289a034f15bd7dc358d1e39644a426bbffe9ce7f711efe9",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-152",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 149707,
+          "encoded_png_sha256": "3b74b4b9a3c1bacc43d37c92efcb82cf8e0fd5b1c9e33672c75a5393391af0da",
+          "decoded_pixel_bytes_sha256": "e29e3692e3bcbf7140d8fd0a944b9b9f72ace487faa1a88bebc56071955ebb5d",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 149386,
+          "encoded_png_sha256": "feb75dd39910642c09b8a7341051074cdf94da79b64c24048e3ba56a4fd66839",
+          "decoded_pixel_bytes_sha256": "0022691d55b3d901e8f718cd1c7f0014fc1c2370ad1a00654a7efccf23be6800",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      },
+      {
+        "image_id": "co3d-581_86168_170640-175",
+        "original_size_wh": [
+          1284,
+          719
+        ],
+        "rgb": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 156361,
+          "encoded_png_sha256": "dec1226138a19e9bc6566fa60307f910e6bb2855e209c5055bbbdadffd58f7e9",
+          "decoded_pixel_bytes_sha256": "efda4f78b27f4565b69412c12327684cc8ed845f22970b49127276f42b49a367",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        },
+        "overlay": {
+          "mime_type": "image/png",
+          "format": "PNG",
+          "mode": "RGB",
+          "size_wh": [
+            360,
+            202
+          ],
+          "encoded_png_bytes": 155814,
+          "encoded_png_sha256": "b879687a3317d33d4e94e596f73ec57a31711cdde80daed15bc58d56e8882161",
+          "decoded_pixel_bytes_sha256": "96b42f1839e18e11070b0f9a1e7d536a60364f9edd39d6ad6abd9c4a213c1142",
+          "base64_valid": true,
+          "png_verify_passed": true,
+          "full_pixel_decode_passed": true
+        }
+      }
+    ]
+  },
+  "static_network_review": {
+    "scope": "HTML attributes, CSS declarations and lexical inspection of the entire retained executable script; no runtime network observation. Image sources are validated embedded PNG data URLs; OBJ exports use a local Blob URL.",
+    "external_script_sources": [],
+    "declared_auto_loaded_resources": [],
+    "script_pattern_hits": {
+      "fetch": false,
+      "XMLHttpRequest": false,
+      "WebSocket": false,
+      "EventSource": false,
+      "sendBeacon": false,
+      "import_or_importScripts": false,
+      "require": false,
+      "Worker_or_SharedWorker": false,
+      "serviceWorker": false,
+      "eval_or_Function_constructor": false,
+      "http_websocket_literals": false
+    },
+    "css_import_or_url_found": false,
+    "inline_event_handlers": [],
+    "user_clicked_external_navigation_links": [
+      "https://github.com/facebookresearch/co3d"
+    ],
+    "network_request_monitoring_performed": false
+  },
+  "reproduction": {
+    "command": [
+      ".venv/bin/python",
+      "scripts/research/phase30/render_review.py",
+      "--inputs",
+      "artifacts/phase30-cloud/object/phase30-inputs",
+      "--pipeline",
+      "artifacts/phase30-cloud/object/phase30-study/task",
+      "--output",
+      "artifacts/phase30-local/review_reproduced.html"
+    ],
+    "command_exit_code": 0,
+    "output": {
+      "path": "artifacts/phase30-local/review_reproduced.html",
+      "size_bytes": 25693127,
+      "sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca"
+    },
+    "byte_for_byte_equal": true,
+    "cloud_artifact_overwritten": false
+  },
+  "browser_validation": {
+    "execution_performed": false,
+    "status": "blocked_environment",
+    "reason": "No working installed browser executable. Official Playwright Chromium headless-shell download returned HTTP 403 Site Unavailable; installation stopped without mirror/proxy substitution.",
+    "preparation_evidence_path": "/workspace/scratch/4eec34392659/phase30-browsers/environment_check.json",
+    "preparation_evidence_sha256": "d6dccac12009937a27d0b8ca640726dad45df117f4bb056b47a38010e86b28d7",
+    "not_verified": [
+      "Canvas and ResizeObserver execution",
+      "desktop and narrow-screen rendering",
+      "raw/fan switch interaction",
+      "mask toggle interaction",
+      "orbit and zoom gestures",
+      "OBJ browser download",
+      "browser runtime console errors",
+      "observed runtime network requests"
+    ],
+    "static_validation_does_not_replace_browser_interaction_tests": true
+  },
+  "quality_claims": {
+    "physical_scale_verified": false,
+    "whole_object_coverage_verified": false,
+    "surface_accuracy_verified": false,
+    "printability_verified": false
+  },
+  "notes": [
+    "Exact mesh-array equality and page reproduction establish retained-data consistency, not surface accuracy, whole-object completeness, physical scale, printability or interactive usability.",
+    "Only artifact output files were created; production source, docs, template, workflow and cloud evidence were not edited."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "browser_screenshots_retained": false,
+  "browser_validation_run_id": 48015679618,
+  "browser_validation_source_commit": "8c127d03ecf776e197348d8d6e8258830c070f12",
+  "checkpoint_crc_verified": true,
+  "checkpoint_members": 43,
+  "files": [
+    {
+      "file_name": "PrintForge3D_Phase3_0_Evidence_2026-12-08.zip",
+      "local_content_sha256_rechecked": true,
+      "local_identity_metadata_verified": true,
+      "private_retention_status": "succeeded",
+      "returned_size_matches": true,
+      "sha256": "5c6806ae0ac12a3ec1ab86582c819b4ae9fdcc0d1ebaad0aec6f706f4ea19af6",
+      "size_bytes": 70246965,
+      "version": 1
+    },
+    {
+      "file_name": "PrintForge3D_Phase3_0_Review_2026-12-08.html",
+      "local_content_sha256_rechecked": true,
+      "local_identity_metadata_verified": true,
+      "private_retention_status": "succeeded",
+      "returned_size_matches": true,
+      "sha256": "3a2603127288b841c6cac65553397d3762983bc662e092275d138d657eda0fca",
+      "size_bytes": 25693127,
+      "version": 0
+    }
+  ],
+  "full_ci_run_id": 48010167097,
+  "object_artifact_id": 16145535639,
+  "original_four_zip_identities_unchanged": true,
+  "permanent_public_mirror_created": false,
+  "public_actions_retention_extended": false,
+  "retained_browser_evidence": "Actual browser JSON, transport and review records, actual OBJ downloads and visual observations; screenshot identities retained, screenshot binaries omitted",
+  "schema_version": "printforge-phase30-retention-v1",
+  "scope": "Owner-private final object evidence checkpoint and standalone actual review; private access identifiers omitted",
+  "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e",
+  "source_run_id": 48009025244,
+  "total_bytes": 95940092,
+  "unit_artifact_id": 16143643746
+}

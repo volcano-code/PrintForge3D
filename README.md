@@ -12,7 +12,9 @@ PrintForge3D is an eight-week engineering and research project targeting reliabl
 > physical scale and printability remain unverified. See
 > [current status](docs/CLOUD_FIRST_STATUS.md),
 > [object task guide](docs/OBJECT_PIPELINE.md), and
-> [masked object protocol](docs/MASKED_OBJECT_PROTOCOL.md).
+> [Phase 3.0 measured results](docs/research/PHASE_3_0_RESULTS.md).
+> The eight-view run completed and retained an open 240,454-triangle mesh;
+> passing the engineering checks does not certify printable geometry.
 
 ## Goals
 

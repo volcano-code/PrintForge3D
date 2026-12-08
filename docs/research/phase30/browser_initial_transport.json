@@ -1,0 +1,158 @@
+{
+  "schema_version": "printforge-phase30-browser-download-v1",
+  "status": "passed",
+  "run_id": 48014388026,
+  "source_commit": "0abcdec247b2d13e4b2cb8f08ee2c889e53bbc91",
+  "artifact_id": 16146987866,
+  "artifact_name": "phase30-browser-review-0abcdec247b2d13e4b2cb8f08ee2c889e53bbc91",
+  "archive_file": "phase30-browser-review.zip",
+  "archive_size_bytes": 10102655,
+  "archive_sha256": "a39514ee79fb3d5f3cc8ba57db9b1cfb09b2cfaba39d12ba4e7e1cecea60617a",
+  "github_size_and_digest_match": true,
+  "all_zip_members_crc_verified": true,
+  "zip_paths_checked": true,
+  "file_count": 23,
+  "expanded_bytes": 26115061,
+  "extracted_directory": "browser",
+  "github_expires_at": "2027-03-08T07:52:24Z",
+  "files": [
+    {
+      "path": "browser_validation.json",
+      "size_bytes": 26288,
+      "sha256": "de5de43da3348714b525437cbf887981fa260721284d091e4dcd741f96d32247",
+      "zip_crc32": "bd70a66e"
+    },
+    {
+      "path": "desktop-baseline-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-derived-restored-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-download-derived-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-download-raw-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-drag-canvas.png",
+      "size_bytes": 143663,
+      "sha256": "4efdd1347d089443846d4abace88f0764f6895aead24d8ee93cf81e64970ce8b",
+      "zip_crc32": "c31c02ee"
+    },
+    {
+      "path": "desktop-plain-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-raw-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-reset-canvas.png",
+      "size_bytes": 149244,
+      "sha256": "b1973b331a0a728b7dd8b2c636b6a4b69c0abb5c5be72b8b856efe79aeaf8a4d",
+      "zip_crc32": "4ae3be67"
+    },
+    {
+      "path": "desktop-wire-canvas.png",
+      "size_bytes": 152892,
+      "sha256": "149676e71eb163b259677beffc8c3544d1c4da51eff15849a013d6054bb940ae",
+      "zip_crc32": "2f911ef7"
+    },
+    {
+      "path": "desktop-zoom-canvas.png",
+      "size_bytes": 193432,
+      "sha256": "1b374cb26d6cd31a619c2256a5ee556d640d38a6e6aa0e9dfccac7ed6063d078",
+      "zip_crc32": "323e920f"
+    },
+    {
+      "path": "desktop.png",
+      "size_bytes": 1165603,
+      "sha256": "437c0f08236516039591227248d88cefefe8cbb634b20d13fcc481d578db77a5",
+      "zip_crc32": "f86ca04e"
+    },
+    {
+      "path": "narrow-baseline-canvas.png",
+      "size_bytes": 66530,
+      "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+      "zip_crc32": "526ef2fd"
+    },
+    {
+      "path": "narrow-derived-restored-canvas.png",
+      "size_bytes": 66530,
+      "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+      "zip_crc32": "526ef2fd"
+    },
+    {
+      "path": "narrow-drag-canvas.png",
+      "size_bytes": 63939,
+      "sha256": "17acd29a26cec16f6d16d790e3997e6186f232c7f168b1bf5e346eab2e2be36e",
+      "zip_crc32": "9f85051a"
+    },
+    {
+      "path": "narrow-plain-canvas.png",
+      "size_bytes": 66530,
+      "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+      "zip_crc32": "526ef2fd"
+    },
+    {
+      "path": "narrow-raw-canvas.png",
+      "size_bytes": 66530,
+      "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+      "zip_crc32": "526ef2fd"
+    },
+    {
+      "path": "narrow-reset-canvas.png",
+      "size_bytes": 66530,
+      "sha256": "224b3f3cb00f50cea96cb31d095d86db2addce8ffad22b7b3c5108df8789588a",
+      "zip_crc32": "526ef2fd"
+    },
+    {
+      "path": "narrow-wire-canvas.png",
+      "size_bytes": 64643,
+      "sha256": "db9f9136da2c8b3c4bada29179e7c49fd6e56ad1ebf633488400d47e8dcd5a85",
+      "zip_crc32": "4a1a6cbd"
+    },
+    {
+      "path": "narrow-zoom-canvas.png",
+      "size_bytes": 86414,
+      "sha256": "3ba2dcc7b99bfec2423475a7c8ad47686d2b5ac6785409b5d05fbaf6dfefa8d0",
+      "zip_crc32": "0f0cf117"
+    },
+    {
+      "path": "narrow.png",
+      "size_bytes": 431204,
+      "sha256": "b4e35720324c6ec150c0f381460e0b009d44e95f716051821713f20bdb7265fb",
+      "zip_crc32": "d12750b7"
+    },
+    {
+      "path": "printforge-derived.obj",
+      "size_bytes": 11206497,
+      "sha256": "81f73b23286760888b750ebfc649866d4c3cff6ad7d08fd95674434a2cd5532a",
+      "zip_crc32": "9c353016"
+    },
+    {
+      "path": "printforge-raw.obj",
+      "size_bytes": 11203128,
+      "sha256": "92b222490bf15fb0c1d0f308c696cd47a2869551ee6a70195447fea8eddd1699",
+      "zip_crc32": "940eaba6"
+    }
+  ]
+}
