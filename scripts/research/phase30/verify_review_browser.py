@@ -170,6 +170,60 @@ def installed_browser(result):
     raise RuntimeError("No working preinstalled Chrome/Chromium; browser download is forbidden")
 
 
+def font_environment(result):
+    probes = []
+    result["font_environment"] = {"source": "official Ubuntu fonts-noto-cjk package",
+                                  "probes": probes}
+    commands = [
+        ["dpkg-query", "-W", "-f=${Package}\t${Version}\n", "fonts-noto-cjk"],
+        ["fc-match", ":lang=zh-cn"],
+    ]
+    for command in commands:
+        record = {"command": command}
+        probes.append(record)
+        try:
+            process = subprocess.run(command, capture_output=True, text=True,
+                                     timeout=30, check=False)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            record["error"] = str(error)
+            raise RuntimeError("CJK font environment probe failed: " + command[0]) from error
+        record.update(exit_code=process.returncode, stdout=process.stdout, stderr=process.stderr)
+        require(process.returncode == 0, "CJK font probe failed: " + command[0])
+    require(probes[0]["stdout"].startswith("fonts-noto-cjk\t"), "CJK package not recorded")
+    require("Noto Sans CJK" in probes[1]["stdout"], "fontconfig did not select Noto Sans CJK")
+    result["font_environment"]["status"] = "passed"
+
+
+def rendered_cjk_title(context, page, record):
+    title = page.locator("h1").inner_text().strip()
+    chinese_count = sum("\u3400" <= char <= "\u9fff" for char in title)
+    record.update(selector="h1", text=title, chinese_codepoint_count=chinese_count,
+                  method="Chrome CDP CSS.getPlatformFontsForNode", status="running")
+    # This frozen heading contains only Chinese, so its platform glyph usage can
+    # be attributed without confusing Latin/whitespace glyphs with CJK coverage.
+    require(chinese_count > 0 and chinese_count == len(title), "Unexpected title text")
+    session = context.new_cdp_session(page)
+    try:
+        session.send("DOM.enable")
+        session.send("CSS.enable")
+        document = session.send("DOM.getDocument", {"depth": 0})
+        node = session.send("DOM.querySelector", {
+            "nodeId": document["root"]["nodeId"], "selector": "h1"})
+        require(node["nodeId"] != 0, "Chrome did not resolve the title node")
+        fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node["nodeId"]})
+        record["platform_fonts"] = fonts["fonts"]
+        noto = [font for font in fonts["fonts"] if "Noto Sans CJK" in font["familyName"]]
+        noto_glyphs = sum(font["glyphCount"] for font in noto)
+        other_glyphs = sum(font["glyphCount"] for font in fonts["fonts"] if font not in noto)
+        record.update(noto_sans_cjk_glyph_count=noto_glyphs, other_font_glyph_count=other_glyphs)
+        require(noto_glyphs >= chinese_count and other_glyphs == 0
+                and all(not font["isCustomFont"] for font in noto),
+                "Actual rendered title glyphs are not covered by platform Noto Sans CJK")
+        record["status"] = "passed"
+    finally:
+        session.detach()
+
+
 @contextmanager
 def retained_server(html):
     class Handler(BaseHTTPRequestHandler):
@@ -321,6 +375,8 @@ def exercise_page(browser, base_url, payload, meshes, output, result, name, view
         require(response is not None and response.status == 200, "HTML navigation failed")
         baseline = canvas_record(page, output, name + "-baseline-canvas")
         checks["baseline_canvas"] = baseline
+        checks["cjk_title_rendering"] = {}
+        rendered_cjk_title(context, page, checks["cjk_title_rendering"])
         checks["derived_counts"] = counts(page, meshes["derived"])
         checks["initial_photos"] = photos(page, payload["photos"], "overlay")
         layout = page.evaluate("""() => ({viewport:innerWidth,
@@ -425,6 +481,7 @@ def main():
               "validation_run_id": os.getenv("GITHUB_RUN_ID"),
               "limitations": ["One exact retained HTML and two fixed viewports",
                               "Browser checks do not establish geometry quality or printability",
+                              "Actual CJK glyph assertion covers h1; inspect other text visually",
                               "Research OBJ download is separate from pipeline export acceptance"]}
     write_result(args.output, result)
     try:
@@ -432,6 +489,7 @@ def main():
                              **{name: importlib.metadata.version(name)
                                 for name in ("playwright", "numpy", "Pillow")}}
         html, payload, meshes = bind_artifact(args.artifact_root, result)
+        font_environment(result)
         executable = installed_browser(result)
         write_result(args.output, result)
         from playwright.sync_api import sync_playwright
