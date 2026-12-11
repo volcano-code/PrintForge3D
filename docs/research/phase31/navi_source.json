@@ -1,0 +1,584 @@
+{
+  "dataset": {
+    "data_license": {
+      "code_license_separate": "Apache-2.0",
+      "name": "CC-BY",
+      "note": "The project-page License link points to Apache-2.0; the paper explicitly distinguishes CC-BY data from Apache-2.0 accompanying code.",
+      "pdf_page_1based": 16,
+      "section": "A.5 Data license, access details, and intended usage",
+      "source_url": "https://navidataset.github.io/navidataset_files/navi_paper.pdf",
+      "version": "not specified in paper"
+    },
+    "depth_native_units": "millimetres",
+    "mask_rule": "palette_index_nonzero_to_255",
+    "max_archive_members": 256,
+    "max_member_bytes": 8388608,
+    "max_uncompressed_bytes": 67108864,
+    "meters_per_native_unit": 0.001,
+    "name": "navi_v1.0",
+    "object_id": "schleich_african_black_rhino",
+    "physical_scale_certified": false,
+    "prefix": {
+      "archive_size_bytes": 16964463171,
+      "file": "navi_v1.0-prefix-67108864.bin",
+      "generation": "1707128860291425",
+      "sha256": "eb6db653e3fcdee74edc3012aaf4a820f3a610be3943243019fdb793a54c2d9e",
+      "size_bytes": 67108864,
+      "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/navi-dataset%2Fnavi_v1.0.tar.gz?generation=1707128860291425&alt=media"
+    },
+    "scene_members": [
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/annotations.json",
+        "sha256": "e2162373f030d028c85669173210dbad3958e16a78be019c389896800979cd72",
+        "size_bytes": 15272
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/000.png",
+        "sha256": "24ec36333e254c38680039de526b48ea687618a8c776222f1ed54ff00ef18fc6",
+        "size_bytes": 204368
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/001.png",
+        "sha256": "cfaaad6036160f5716df22782b0ba1771bba9e112c936ffb24b927bbdf2732f0",
+        "size_bytes": 140227
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/002.png",
+        "sha256": "d6b961a0b3528927493c7b76b15c0d989bdf734e43048c4c9663598d471cbe2c",
+        "size_bytes": 235648
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/003.png",
+        "sha256": "b3e1dcaa744233e112fd3188de073bac99bc0f737b0d8445a8bd42f2fc82cc4a",
+        "size_bytes": 172664
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/004.png",
+        "sha256": "68e4e7d135c4c7d023d7407f21e42db7b8e9ab6c0003c78aa6aed5e9b38488e9",
+        "size_bytes": 151997
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/005.png",
+        "sha256": "bcad2461971889e03953ce62dec57054a13cdda3146a59f32341c5408a81e199",
+        "size_bytes": 152338
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/006.png",
+        "sha256": "1a35d47156bf36dad7cdd42509180f1b0b42b2319d171a6acf527d62c7639669",
+        "size_bytes": 212067
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/007.png",
+        "sha256": "ebf1142e9d82a84db4de0ae79dffd8b2f655d3ccf8bce73e2c7c5d3bc477357d",
+        "size_bytes": 395820
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/008.png",
+        "sha256": "28c726f1f04aa0a041c8a7fae657f45ca346fa9200d5cc808d1451df44aad2ec",
+        "size_bytes": 235316
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/009.png",
+        "sha256": "67f453d8c16d1a63f4f91efc1fae4b99fccf44739c7393e70f44fec949dabb66",
+        "size_bytes": 174905
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/010.png",
+        "sha256": "77c1b27972bea84340059d66c5b36775eb85fd4f7785979b4e11fa909819f854",
+        "size_bytes": 150608
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/011.png",
+        "sha256": "cf85be33af05abffec593e607c2fe9a53a29cf2fec4c1e3d03c8564d65edb6ad",
+        "size_bytes": 154406
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/012.png",
+        "sha256": "31734c7dd1575314de8c45eb68f56d27ef40150bc20ad837da6540b77ecbad47",
+        "size_bytes": 217808
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/013.png",
+        "sha256": "de1ac8dc2ee8ab2b7d3270ed7651b8c5ad303e53af9b9ec73a4f1e89c8bcb53d",
+        "size_bytes": 212933
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/014.png",
+        "sha256": "2154399d617e9fed27543833b04b9b3ab46830d00359c95c57df4c2fb3f3b053",
+        "size_bytes": 225132
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/015.png",
+        "sha256": "39c54ae85aa9b75fa6efb4173a88341c3f64d7f133c42c62a8d9b5c16c13c4c3",
+        "size_bytes": 124484
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/016.png",
+        "sha256": "198ec46372035ab7e4715e700b18e5336aa8c6002fa3a7cf81398ff4fb3c26b2",
+        "size_bytes": 159937
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/017.png",
+        "sha256": "5f62c0362b48c437df558fd3c96c189483b9a2ecf97e3ea930abbf4da520ed2f",
+        "size_bytes": 153212
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/018.png",
+        "sha256": "81d0238d161bdd53027881eaff8f67bd2933cc57faf674e8fa2419b49faba69e",
+        "size_bytes": 341920
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/019.png",
+        "sha256": "e9bb3624e6fa13d9151b6f5c021051fcd3b0458b7c8bc4568a7706c42988cea4",
+        "size_bytes": 212768
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/020.png",
+        "sha256": "a2102664d6085b2f998a278a92ba1e1c25d5aa8c4e4c76ff83ea8a736af07a16",
+        "size_bytes": 119169
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/021.png",
+        "sha256": "b30e8f1446781c612a9379f7506d18c4c4d26cd2abc23b645ccd1e9e3c285e8e",
+        "size_bytes": 219327
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/022.png",
+        "sha256": "868c1485d8441c05e7b315498ed6af83d407303838b12ee370061142ed688829",
+        "size_bytes": 143380
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/023.png",
+        "sha256": "28dff8a8bd7827ef10e5ca725b567e3455e6de51cdeb4d78007af2a32f816a2a",
+        "size_bytes": 184947
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/024.png",
+        "sha256": "e4d528b3d3d3c6c62344f9e95a8961c9f6768819acb32cd17c5375979f1ccaf9",
+        "size_bytes": 175197
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/025.png",
+        "sha256": "d60377f3aa9fc2a512f6e24486fc342ca77584f015ad19afd25384a0b95e9e28",
+        "size_bytes": 225524
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/026.png",
+        "sha256": "7701630f08fb38233e2b77e08e85aa4f7fa60886e0bce6492e283a3f1857ae60",
+        "size_bytes": 235244
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/027.png",
+        "sha256": "611f0eba0c2493c1d2bc18546626573dee78bc2d38bfaf6071df19931ae20913",
+        "size_bytes": 134751
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/028.png",
+        "sha256": "0420f0399858450dcd46404e4f445f599654f2fffd505c5bfc027c5a810bebb7",
+        "size_bytes": 168834
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/029.png",
+        "sha256": "ca5a5b7055f8578605a20a746563fc11a9b58db2c36a153e2a9719c7962312e1",
+        "size_bytes": 192699
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/030.png",
+        "sha256": "d6677cc77828a7e2216f96348c42fb3feb047c21203fc86779668a6fc6221cf8",
+        "size_bytes": 192508
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/depth/031.png",
+        "sha256": "2f5598326795843ef303769489f48fff731166af50115318f6558f53a6cbe5aa",
+        "size_bytes": 136597
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/000.jpg",
+        "sha256": "7b705440300bd09a61387b3cea33c7d2a6c11a669a27aa358ddcb946df4186cd",
+        "size_bytes": 649088
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/001.jpg",
+        "sha256": "64035751e4bf6b8ba018b5d86e386e7b27e619d571c86199acf1ac75a4b0610b",
+        "size_bytes": 817422
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/002.jpg",
+        "sha256": "0c052675752cc3847a96ee3335e7355e2cd8b8e4c1a0bba75854cac3bc3a2e25",
+        "size_bytes": 873294
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/003.jpg",
+        "sha256": "2af071898e04bf45fb9946e5b7e050a992955f00535c1edac97a5a081a76d931",
+        "size_bytes": 870285
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/004.jpg",
+        "sha256": "406ea0679222a6c1bb7693d8257e905d9dcf36b48f16eceb0325be3a5c86bcb0",
+        "size_bytes": 826108
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/005.jpg",
+        "sha256": "82e4055f856211c76772ac4c3f85ea8670cfd47a72ab61c3320568ea7bb50636",
+        "size_bytes": 834635
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/006.jpg",
+        "sha256": "e6f3e556933365a8ff47b73529f58bbafcc240cf900c52b7e49a247b0cf86896",
+        "size_bytes": 753600
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/007.jpg",
+        "sha256": "1bf8c3a3fb45d9b36a255d1131028af99dbd84f9d5c92cb606c584e4f0669016",
+        "size_bytes": 773492
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/008.jpg",
+        "sha256": "c8c5fc1ce3d8550358683eb463e23da0151463800d4137deb56aec40c89bffb7",
+        "size_bytes": 873977
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/009.jpg",
+        "sha256": "20a8848a9944ab04c51ee17b3c9871bfca479b13f89b48a97aedf2d623a6b2af",
+        "size_bytes": 854211
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/010.jpg",
+        "sha256": "f200d613aae1bea25b31a814b03c600a61f22c521944f202418d3aa32802219e",
+        "size_bytes": 869795
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/011.jpg",
+        "sha256": "9de3d06337912f4747f612d751d5ea62317f90a35682afcea2c7695aaaa71c47",
+        "size_bytes": 848567
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/012.jpg",
+        "sha256": "3670fb60193a886f3e1e7f3937cd616d375eabddf298d2dcc8cff48332836e88",
+        "size_bytes": 764563
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/013.jpg",
+        "sha256": "2909c49a66b27d4bc450fe28ea823c77ce2757f250b8b549976cb29e29afd042",
+        "size_bytes": 1090601
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/014.jpg",
+        "sha256": "dd07249c332d2046d603b459636aa45130aedf079f1331288df3697ee091b226",
+        "size_bytes": 798616
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/015.jpg",
+        "sha256": "5e8899fec8bd18fd6835c5c670e6ac3964f759c79dbb4c48b5466228aaae9347",
+        "size_bytes": 739023
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/016.jpg",
+        "sha256": "8893c641d78399797d806c1f76beb3a5204a864dd07f94373b4d1798b4a2dbc1",
+        "size_bytes": 876226
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/017.jpg",
+        "sha256": "05dedc41f68d17c2cb909be8cdd49ef733ddc7fd8d5912411e24b23ec76ec9a3",
+        "size_bytes": 796497
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/018.jpg",
+        "sha256": "c09d200124a3389e2a39738f6d6f6234ebb1ed6162fec341e9d68fe038dcea60",
+        "size_bytes": 705230
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/019.jpg",
+        "sha256": "6fa23c4c1dad066f6c500089e9bbf57cd6b8671501878201d2ee1fa59db66b6f",
+        "size_bytes": 714739
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/020.jpg",
+        "sha256": "1d38a02f76a4a8e7f25ea4ae22e3ee4f905bd278d323cb7a44e3f049131fc5fa",
+        "size_bytes": 717123
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/021.jpg",
+        "sha256": "2edd89e7ee818d90bf0f4e4c23655b41bcef08c63aa1169473ed83b9b21c31e0",
+        "size_bytes": 777468
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/022.jpg",
+        "sha256": "299ef461488b8357521c50dc28ec00baec94ffbf318d4b3357d3f0b925a16bfe",
+        "size_bytes": 653055
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/023.jpg",
+        "sha256": "602d713c5b3c7ba32aaebdd032ca5c977aba251bca2a20b0d677231d84c5349f",
+        "size_bytes": 697673
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/024.jpg",
+        "sha256": "717051a1604a364aa2a201baa80886870f808f15df10fb05bc9f1b86634e8003",
+        "size_bytes": 827345
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/025.jpg",
+        "sha256": "d80aaa0ba17cc9226e6c5b22b7f0b1a8376d043011bf9019c5a052876de4148a",
+        "size_bytes": 805856
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/026.jpg",
+        "sha256": "0b474e1c4b63bf220d2b890fb517f095e03b87947fad21be7999b352afc29b33",
+        "size_bytes": 760825
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/027.jpg",
+        "sha256": "ba663d60d0fdee31031f20efcfff276ecf57fcc90b237caec44b0de92dd12a6e",
+        "size_bytes": 580590
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/028.jpg",
+        "sha256": "a2897fa502ecbefb67357eccc4e54f3048480ef17256f7f444678eb060ec4434",
+        "size_bytes": 797280
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/029.jpg",
+        "sha256": "911805b7f25eb52206a611bccdff1360138edf6a7c7f2675712d1b14669bb2cd",
+        "size_bytes": 849849
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/030.jpg",
+        "sha256": "da394b39e2195243b0f6a4442764a9b8d04f4eaa02272bd190c848bce05fe8b7",
+        "size_bytes": 608882
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/images/031.jpg",
+        "sha256": "138d9bb1a5fee99ce6e2b51d2ab2faa65f5c57092419a41766127837da82c78d",
+        "size_bytes": 910779
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/000.png",
+        "sha256": "cb50716da7b3f5acfb1dc31fd2579e1070e7f2f5b157c28b7d0fe777481f1b66",
+        "size_bytes": 21704
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/001.png",
+        "sha256": "f1d7ddfcc91bc923b96677a9012faaef5f6160eec8517201bf312ca17b85f72f",
+        "size_bytes": 19740
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/002.png",
+        "sha256": "147c248118f8d3f5ec77f1626ede1e7332149204848ddbf1cc0674d4e556535d",
+        "size_bytes": 22140
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/003.png",
+        "sha256": "341581d79712bb929b24b24c9f597f9f2811249a1a136de299da9842424db978",
+        "size_bytes": 18962
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/004.png",
+        "sha256": "526bba57970d8a3fe5ffa3cc36bd7224bfd571b24c109c9c8dc05429a4f72258",
+        "size_bytes": 19970
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/005.png",
+        "sha256": "d09bee27714bcbf75283c24e30af4b1f8a85227bfd38c1af01e89884209d1ab2",
+        "size_bytes": 20693
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/006.png",
+        "sha256": "72198e0f0a8e3457a95629e6dab983967f1a8ae25869e9169bbd5211db4d4ca0",
+        "size_bytes": 21690
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/007.png",
+        "sha256": "beafce1bbe1cb739d9c4c0dbb0ea21c3291efebfe73fa9bcb4c2edfaa71d4ff5",
+        "size_bytes": 25499
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/008.png",
+        "sha256": "ba8702a66f6c840e18421f187d4f4f09c6eec1d7265b0a64d413c7f768ea3329",
+        "size_bytes": 22994
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/009.png",
+        "sha256": "cb65bb71eb5cba236bb3f49871cf1e022e480a9ba4841bf8b5e5364719bd8892",
+        "size_bytes": 20391
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/010.png",
+        "sha256": "61e04803360badf6d59c02647d527da5a86130c861ae73cd2f9c74f841995a4d",
+        "size_bytes": 18946
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/011.png",
+        "sha256": "d3dcd162ad933e00d66e8423af5b99f343655fa99606198d8dcd46309fe4c2c7",
+        "size_bytes": 20786
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/012.png",
+        "sha256": "49928ab9bbcf0c35cca79f0a2fd95e40ac61c4dd27ab8bc9ce427c747fad9c5d",
+        "size_bytes": 21981
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/013.png",
+        "sha256": "85891b236b340763833285e3701806cd7955f31da23914580febd6aa8d607593",
+        "size_bytes": 20771
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/014.png",
+        "sha256": "a50ee75f239bbac6b90fae6d2c69a164b4de1e7a64d8141b37b6690b4c35c60d",
+        "size_bytes": 21845
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/015.png",
+        "sha256": "dda4f8d79a7f60cc19e215ef5afcc6536cc8777cc64fe54be258304bec615b35",
+        "size_bytes": 18221
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/016.png",
+        "sha256": "66a34ed07eb6068460b3a3dd6a2211ba239458b88ac1da7cc258abf4c9e7837e",
+        "size_bytes": 19121
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/017.png",
+        "sha256": "4704b461c8662c7c273f8472bfe07e2a5c9a1cfa4a64276310673b0d9101133a",
+        "size_bytes": 19878
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/018.png",
+        "sha256": "db25c476cce8d81e518c9f2aea51fd0a896095a90b81dd86223f950ee072b5d6",
+        "size_bytes": 25631
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/019.png",
+        "sha256": "5376dd9075368fa4e11c28a24d1cc21a60e516c43523f8b62c73663f45ccf3d8",
+        "size_bytes": 21011
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/020.png",
+        "sha256": "b4cdb0dc5425fedb56e4211a9a9afd3b6bc3f2f0959d5a933d1eeb88b8ff358a",
+        "size_bytes": 18566
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/021.png",
+        "sha256": "05db8f83fffd3f4e02bae3bc019c11c6113b905f0038a553d169f4ab660ef9a2",
+        "size_bytes": 21579
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/022.png",
+        "sha256": "0c1a9feabbd03bdba4257a93aac8e695c63fca015706a7ed7a7db5a859c4b385",
+        "size_bytes": 19126
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/023.png",
+        "sha256": "802e2c955222177beaf401b3d9b610fc43141387309a0dc155bfe3bfb3cd79c6",
+        "size_bytes": 20177
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/024.png",
+        "sha256": "123864375517f9d4d1cdc33104452c1fff6c64fafcaabccee9510da7d4633fee",
+        "size_bytes": 21818
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/025.png",
+        "sha256": "441913fcbcab31ba4613f16b84379cbcd5f297f07b3e377de762bc3294828f8c",
+        "size_bytes": 21317
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/026.png",
+        "sha256": "01a89c01551ddbb54186101c0e80260c095c0a968e4441aeca854040fae009f8",
+        "size_bytes": 22633
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/027.png",
+        "sha256": "038f61d5e51a8dc9e4b763e485d35379950ab51c7a47f46e7f9e7211751d316c",
+        "size_bytes": 19680
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/028.png",
+        "sha256": "331c74ecee9fc4d484204cd57510f5386c1e7e5e6a73a62f0062b77a2c591bb3",
+        "size_bytes": 21119
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/029.png",
+        "sha256": "f9c7e20b6ed3810cf157bb3e2e1ec7430eecc5d79172d0e0dc6ab54fd96cfa72",
+        "size_bytes": 21127
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/030.png",
+        "sha256": "0ee2e444d0d9f10ea3f44632e4466ae9cb5f03b20aacfff31741bbfb751eed50",
+        "size_bytes": 20450
+      },
+      {
+        "path": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/masks/031.png",
+        "sha256": "0831429b73a36982711c23abc6befbc63f138dce7d7e4d751aa8ebac5e923c07",
+        "size_bytes": 17532
+      }
+    ],
+    "scene_name": "multiview-08-pixel_4xl",
+    "scene_prefix": "navi_v1.0/schleich_african_black_rhino/multiview-08-pixel_4xl/",
+    "selection": {
+      "eligible_filenames": [
+        "000.jpg",
+        "001.jpg",
+        "002.jpg",
+        "003.jpg",
+        "004.jpg",
+        "005.jpg",
+        "006.jpg",
+        "007.jpg",
+        "008.jpg",
+        "009.jpg",
+        "010.jpg",
+        "011.jpg",
+        "012.jpg",
+        "013.jpg",
+        "014.jpg",
+        "015.jpg",
+        "016.jpg",
+        "017.jpg",
+        "018.jpg",
+        "019.jpg",
+        "020.jpg",
+        "021.jpg",
+        "022.jpg",
+        "023.jpg",
+        "024.jpg",
+        "025.jpg",
+        "026.jpg",
+        "027.jpg",
+        "028.jpg",
+        "029.jpg",
+        "030.jpg",
+        "031.jpg"
+      ],
+      "model_filenames": [
+        "000.jpg",
+        "004.jpg",
+        "009.jpg",
+        "013.jpg",
+        "018.jpg",
+        "022.jpg",
+        "027.jpg",
+        "031.jpg"
+      ],
+      "rule": "Eight sorted filenames at round(i*(N-1)/7), i=0..7; exact list frozen before inference; original train/val labels retained, no model fitting."
+    },
+    "source_commit": "3fcfd406aba3dbd43760ad100afb04a6320b7d1c",
+    "source_repository": "https://github.com/google/navi",
+    "stop_at_member": "navi_v1.0/schleich_african_black_rhino/multiview-05-pixel_5",
+    "training_overlap_with_backbone": "unknown",
+    "unit_evidence": {
+      "conversion_declared_by_dataset": true,
+      "pdf_page_1based": 3,
+      "section": "2.1 Scanning the 3D objects; 2.2 annotation translation units",
+      "sha256": "eb6b9ba95c4ed8919834b65ed44ff70602719a369844da3d05cb5a206a6f1111",
+      "url": "https://navidataset.github.io/navidataset_files/navi_paper.pdf"
+    }
+  },
+  "job": {
+    "job_id": "phase31-navi-rhino-8v",
+    "mode": "rgb_only",
+    "object_id": "navi-schleich-african-black-rhino"
+  },
+  "schema_version": "printforge-navi-object-study-v1",
+  "study_id": "phase31-navi-rhino-v1"
+}

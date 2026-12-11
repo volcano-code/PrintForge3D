@@ -1,0 +1,715 @@
+{
+  "conditions": {
+    "full_frame": {
+      "job": {
+        "fingerprint": "cbe00b7b09acbdcfe0ef46c57ee52f705854bcd6518159b6af4137d33364a49b",
+        "job_id": "sample-b3060a47ae43b890-full_frame",
+        "manifest_sha256": "fc1cc8b9b1c290ba7f1a1f440d0eeeec1b6affb03ae0c543ec12312992d43062",
+        "metric_scale_verified": false,
+        "mode": "rgb_only",
+        "object_id": "co3d-banana-610_96665_193716",
+        "physical_scale_verified": false,
+        "provenance_assertion": "declared_by_manifest_not_independently_verified",
+        "scale": null,
+        "schema_version": "printforge-object-job-v1",
+        "views": [
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/000.jpg",
+              "sha256": "83c6c20c1128a93c1284f3f777e460e56c1c474f9a714f432876d8102a3d116a",
+              "size_bytes": 112016,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-1",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1567.7431107759476,
+              "fy": 1568.1565815210342,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/000.png",
+              "sha256": "f39a2c9bbca95286224c0398faf951d57a376682930b66c06fe6cb369045d9da",
+              "size_bytes": 3902,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/001.jpg",
+              "sha256": "2c19f99ab2a41cbb901c235d055ddd9d5e6226f1c4f0253c7bcd4f01d055fe8e",
+              "size_bytes": 100179,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-23",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.999999998312,
+              "distortion": [],
+              "fx": 1561.2316015958786,
+              "fy": 1560.8009684085846,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/001.png",
+              "sha256": "9759395215cd63f4842c515cebcc3f32a535bba0fc890f88261c5fb89d06dd5a",
+              "size_bytes": 3995,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/002.jpg",
+              "sha256": "75599eaf775d17b6270b81de59db7514236feae2da64b49a865516f327495b74",
+              "size_bytes": 111321,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-51",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1571.4693259000778,
+              "fy": 1572.0624127388,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/002.png",
+              "sha256": "7fe8ce577fcf1e6798a76465d249838babf9369720a84ce5b0cb82ce4f72214d",
+              "size_bytes": 4147,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/003.jpg",
+              "sha256": "186a82312993e0de0a391aca81082815d91200173108da696d44bb1e7788e1aa",
+              "size_bytes": 90841,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-74",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1553.447189450264,
+              "fy": 1553.5837029218674,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/003.png",
+              "sha256": "454691058d03d5c9228fac74d4bae633ca68253e4fc25516b6f4f543e56548e4",
+              "size_bytes": 4584,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/004.jpg",
+              "sha256": "0d205e4e03ce40d91f17ca550b2fa9d75370873a21780551c4c02d3abdae4c94",
+              "size_bytes": 122759,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-102",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1612.5543783903122,
+              "fy": 1612.7907222509384,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/004.png",
+              "sha256": "f2d5de9ffc87bfcc87486b651f9f4e1b16c435beb76bb9c942acdad5c0c4494a",
+              "size_bytes": 3991,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/005.jpg",
+              "sha256": "e2006412faa29023302f4dc5318eedce89447f52de50c5199cb62c65e13155d2",
+              "size_bytes": 92129,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-124",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1666.7504886388779,
+              "fy": 1666.8991861343384,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/005.png",
+              "sha256": "4021929b02a916bb74e7a4b9719f46dc7fb462547fe4d4853be133e32c3c2a21",
+              "size_bytes": 4001,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/006.jpg",
+              "sha256": "34cbc1024b46bf2169ab2154777bc8a89ae57ed3246407a6cebc629b8b694ad8",
+              "size_bytes": 90870,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-152",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1610.0836417675018,
+              "fy": 1610.5230526924133,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/006.png",
+              "sha256": "4310002ae910233313b448618d0f43e2fe7146d1637ce20e2c1cf8d46cddcf76",
+              "size_bytes": 4143,
+              "width": 2000
+            }
+          },
+          {
+            "image": {
+              "height": 1099,
+              "path": "images/007.jpg",
+              "sha256": "f1e42d262468b73e5a4254f4a6e16ce8fc8137558abf865cd5930edcc6c595d1",
+              "size_bytes": 85482,
+              "width": 2000
+            },
+            "image_id": "co3d-610_96665_193716-175",
+            "intrinsics": {
+              "cx": 1000.0,
+              "cy": 549.5,
+              "distortion": [],
+              "fx": 1535.29299390316,
+              "fy": 1535.749567270279,
+              "height": 1099,
+              "model": "PINHOLE",
+              "width": 2000
+            },
+            "mask": {
+              "height": 1099,
+              "path": "masks/007.png",
+              "sha256": "96d219ec07094e04925e1f5871910110fea5e58f266dda4da540dec21b81dace",
+              "size_bytes": 3900,
+              "width": 2000
+            }
+          }
+        ]
+      },
+      "sampling_file": {
+        "sha256": "cf56945bdc2a193c644e922df10abb38803fc1c4315b38976ca9d65359dd1a83",
+        "size_bytes": 34821
+      },
+      "sampling_record_sha256": "1a221cc9aafa6af185432b58fe90de1fee68a36daa70fc7ba51d2b9c7ec62057"
+    },
+    "mask_roi": {
+      "job": {
+        "fingerprint": "45ff543fc9d2f07354767df284e3aeb47f15e9f59959d61e8e80b8aadd141710",
+        "job_id": "sample-b3060a47ae43b890-mask_roi",
+        "manifest_sha256": "af71e83acd9291360360c89db06616720e037b139d96a4382778192289d8c197",
+        "metric_scale_verified": false,
+        "mode": "rgb_only",
+        "object_id": "co3d-banana-610_96665_193716",
+        "physical_scale_verified": false,
+        "provenance_assertion": "declared_by_manifest_not_independently_verified",
+        "scale": null,
+        "schema_version": "printforge-object-job-v1",
+        "views": [
+          {
+            "image": {
+              "height": 623,
+              "path": "images/000.png",
+              "sha256": "49dcaa70c8a633a36e1c6b21d1b966e92d0b0e01a1a920c5f6c48d5edfca3f29",
+              "size_bytes": 400287,
+              "width": 1153
+            },
+            "image_id": "co3d-610_96665_193716-1",
+            "intrinsics": {
+              "cx": 524.0,
+              "cy": 313.5,
+              "distortion": [],
+              "fx": 1567.7431107759476,
+              "fy": 1568.1565815210342,
+              "height": 623,
+              "model": "PINHOLE",
+              "width": 1153
+            },
+            "mask": {
+              "height": 623,
+              "path": "masks/000.png",
+              "sha256": "67ea00526468ecd01a7071f334f9f4bc15b0cbfa7a5f04772410df8dec1f3bec",
+              "size_bytes": 3598,
+              "width": 1153
+            }
+          },
+          {
+            "image": {
+              "height": 682,
+              "path": "images/001.png",
+              "sha256": "3a720ecb8628cfd8233482a0077f1ed83700331b468faa3b771b1a2c8bde3806",
+              "size_bytes": 431932,
+              "width": 1260
+            },
+            "image_id": "co3d-610_96665_193716-23",
+            "intrinsics": {
+              "cx": 530.0,
+              "cy": 309.999999998312,
+              "distortion": [],
+              "fx": 1561.2316015958786,
+              "fy": 1560.8009684085846,
+              "height": 682,
+              "model": "PINHOLE",
+              "width": 1260
+            },
+            "mask": {
+              "height": 682,
+              "path": "masks/001.png",
+              "sha256": "db7459b89b10b3669e71c03c4eb8018527728d5eb40426865ef0b6744c28f5f1",
+              "size_bytes": 3785,
+              "width": 1260
+            }
+          },
+          {
+            "image": {
+              "height": 894,
+              "path": "images/002.png",
+              "sha256": "2db0f00b45eb3831158bec902f2e99bc78e2b8f2babc5cfb1ddea3a55ee29c73",
+              "size_bytes": 781882,
+              "width": 1654
+            },
+            "image_id": "co3d-610_96665_193716-51",
+            "intrinsics": {
+              "cx": 793.0,
+              "cy": 344.5,
+              "distortion": [],
+              "fx": 1571.4693259000778,
+              "fy": 1572.0624127388,
+              "height": 894,
+              "model": "PINHOLE",
+              "width": 1654
+            },
+            "mask": {
+              "height": 894,
+              "path": "masks/002.png",
+              "sha256": "e6f5afc75f85a553c9992fd0e41c9c73db6beb25fab18483a956baee2ef68a6a",
+              "size_bytes": 4638,
+              "width": 1654
+            }
+          },
+          {
+            "image": {
+              "height": 972,
+              "path": "images/003.png",
+              "sha256": "f33d5c202dac61bbf35701ab53800c42831f2da4535eb13e616de894a24bf53e",
+              "size_bytes": 690729,
+              "width": 1799
+            },
+            "image_id": "co3d-610_96665_193716-74",
+            "intrinsics": {
+              "cx": 799.0,
+              "cy": 422.5,
+              "distortion": [],
+              "fx": 1553.447189450264,
+              "fy": 1553.5837029218674,
+              "height": 972,
+              "model": "PINHOLE",
+              "width": 1799
+            },
+            "mask": {
+              "height": 972,
+              "path": "masks/003.png",
+              "sha256": "6fabcdbe544171bb4ffd309f6a72c07d474af109bc83cc0069ea0c31e8f72311",
+              "size_bytes": 5371,
+              "width": 1799
+            }
+          },
+          {
+            "image": {
+              "height": 634,
+              "path": "images/004.png",
+              "sha256": "88bf88f9f4bef88cec10ad34c46361e02209b6ec7d3eab5e351d9cdb262c6328",
+              "size_bytes": 566323,
+              "width": 1173
+            },
+            "image_id": "co3d-610_96665_193716-102",
+            "intrinsics": {
+              "cx": 375.0,
+              "cy": 158.5,
+              "distortion": [],
+              "fx": 1612.5543783903122,
+              "fy": 1612.7907222509384,
+              "height": 634,
+              "model": "PINHOLE",
+              "width": 1173
+            },
+            "mask": {
+              "height": 634,
+              "path": "masks/004.png",
+              "sha256": "dd1e0ab2cf895128ec405d842d96e47d5cb171dc426dd711936267ded80ea444",
+              "size_bytes": 3693,
+              "width": 1173
+            }
+          },
+          {
+            "image": {
+              "height": 618,
+              "path": "images/005.png",
+              "sha256": "95d6ca41f8f1f7f48782bc71a6e010b72c53d2df989804e4d93d019ac39c6ce1",
+              "size_bytes": 386329,
+              "width": 1144
+            },
+            "image_id": "co3d-610_96665_193716-124",
+            "intrinsics": {
+              "cx": 340.0,
+              "cy": 105.5,
+              "distortion": [],
+              "fx": 1666.7504886388779,
+              "fy": 1666.8991861343384,
+              "height": 618,
+              "model": "PINHOLE",
+              "width": 1144
+            },
+            "mask": {
+              "height": 618,
+              "path": "masks/005.png",
+              "sha256": "779f8b638f62aa3ec9d140b527311ae590fe45a04cd6f428cc2d4cb0861bc153",
+              "size_bytes": 3662,
+              "width": 1144
+            }
+          },
+          {
+            "image": {
+              "height": 750,
+              "path": "images/006.png",
+              "sha256": "646ad7ff67f85c6cbf70c03f2fe467b7fd05634b837511193c91a6d32f35f4d7",
+              "size_bytes": 475275,
+              "width": 1388
+            },
+            "image_id": "co3d-610_96665_193716-152",
+            "intrinsics": {
+              "cx": 438.0,
+              "cy": 202.5,
+              "distortion": [],
+              "fx": 1610.0836417675018,
+              "fy": 1610.5230526924133,
+              "height": 750,
+              "model": "PINHOLE",
+              "width": 1388
+            },
+            "mask": {
+              "height": 750,
+              "path": "masks/006.png",
+              "sha256": "6d932d821ff13f28ba2ebf329491b557aeca580200e2c80b03bce704cfde8e1f",
+              "size_bytes": 4017,
+              "width": 1388
+            }
+          },
+          {
+            "image": {
+              "height": 714,
+              "path": "images/007.png",
+              "sha256": "d6f8bc96cf4a7c5725184ec54d0a98c4f0ee69792577925c95781fa2376de948",
+              "size_bytes": 386568,
+              "width": 1321
+            },
+            "image_id": "co3d-610_96665_193716-175",
+            "intrinsics": {
+              "cx": 509.0,
+              "cy": 170.5,
+              "distortion": [],
+              "fx": 1535.29299390316,
+              "fy": 1535.749567270279,
+              "height": 714,
+              "model": "PINHOLE",
+              "width": 1321
+            },
+            "mask": {
+              "height": 714,
+              "path": "masks/007.png",
+              "sha256": "df806ada3c0650b95ea0a3a1a7d9820ffd604c89fe312c325af71a47abf07357",
+              "size_bytes": 3468,
+              "width": 1321
+            }
+          }
+        ]
+      },
+      "sampling_file": {
+        "sha256": "d28a431634e2db210200de8585de9b5daabf66f867689ab390d5a34b824e9671",
+        "size_bytes": 34772
+      },
+      "sampling_record_sha256": "b48de10bcc57ad1b001a6ed08ad3428ead78ebf0ebdfa089e02e46c3a7d21847"
+    }
+  },
+  "model_output_size_wh": [
+    518,
+    280
+  ],
+  "plan_sha256": "23eb17d31f93aed9b97e351a5e64e4b78b8da7acd46f80860c8f0630e2b0262f",
+  "schema_version": "printforge-paired-input-plan-v1",
+  "source_job": {
+    "fingerprint": "b3060a47ae43b890d129edec9223939d6f1aae975dc87c4a6f88acde433b28b2",
+    "job_id": "phase31-co3d-banana-8v",
+    "manifest_sha256": "406caa666b171435510b72b6a90a208648a99f56fd67b92bf33e745679b66f3f",
+    "metric_scale_verified": false,
+    "mode": "rgb_only",
+    "object_id": "co3d-banana-610_96665_193716",
+    "physical_scale_verified": false,
+    "provenance_assertion": "declared_by_manifest_not_independently_verified",
+    "scale": null,
+    "schema_version": "printforge-object-job-v1",
+    "views": [
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_00.jpg",
+          "sha256": "83c6c20c1128a93c1284f3f777e460e56c1c474f9a714f432876d8102a3d116a",
+          "size_bytes": 112016,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-1",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1567.7431107759476,
+          "fy": 1568.1565815210342,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_00.png",
+          "sha256": "f39a2c9bbca95286224c0398faf951d57a376682930b66c06fe6cb369045d9da",
+          "size_bytes": 3902,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_01.jpg",
+          "sha256": "2c19f99ab2a41cbb901c235d055ddd9d5e6226f1c4f0253c7bcd4f01d055fe8e",
+          "size_bytes": 100179,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-23",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.999999998312,
+          "distortion": [],
+          "fx": 1561.2316015958786,
+          "fy": 1560.8009684085846,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_01.png",
+          "sha256": "9759395215cd63f4842c515cebcc3f32a535bba0fc890f88261c5fb89d06dd5a",
+          "size_bytes": 3995,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_02.jpg",
+          "sha256": "75599eaf775d17b6270b81de59db7514236feae2da64b49a865516f327495b74",
+          "size_bytes": 111321,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-51",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1571.4693259000778,
+          "fy": 1572.0624127388,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_02.png",
+          "sha256": "7fe8ce577fcf1e6798a76465d249838babf9369720a84ce5b0cb82ce4f72214d",
+          "size_bytes": 4147,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_03.jpg",
+          "sha256": "186a82312993e0de0a391aca81082815d91200173108da696d44bb1e7788e1aa",
+          "size_bytes": 90841,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-74",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1553.447189450264,
+          "fy": 1553.5837029218674,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_03.png",
+          "sha256": "454691058d03d5c9228fac74d4bae633ca68253e4fc25516b6f4f543e56548e4",
+          "size_bytes": 4584,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_04.jpg",
+          "sha256": "0d205e4e03ce40d91f17ca550b2fa9d75370873a21780551c4c02d3abdae4c94",
+          "size_bytes": 122759,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-102",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1612.5543783903122,
+          "fy": 1612.7907222509384,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_04.png",
+          "sha256": "f2d5de9ffc87bfcc87486b651f9f4e1b16c435beb76bb9c942acdad5c0c4494a",
+          "size_bytes": 3991,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_05.jpg",
+          "sha256": "e2006412faa29023302f4dc5318eedce89447f52de50c5199cb62c65e13155d2",
+          "size_bytes": 92129,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-124",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1666.7504886388779,
+          "fy": 1666.8991861343384,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_05.png",
+          "sha256": "4021929b02a916bb74e7a4b9719f46dc7fb462547fe4d4853be133e32c3c2a21",
+          "size_bytes": 4001,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_06.jpg",
+          "sha256": "34cbc1024b46bf2169ab2154777bc8a89ae57ed3246407a6cebc629b8b694ad8",
+          "size_bytes": 90870,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-152",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1610.0836417675018,
+          "fy": 1610.5230526924133,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_06.png",
+          "sha256": "4310002ae910233313b448618d0f43e2fe7146d1637ce20e2c1cf8d46cddcf76",
+          "size_bytes": 4143,
+          "width": 2000
+        }
+      },
+      {
+        "image": {
+          "height": 1099,
+          "path": "images/view_07.jpg",
+          "sha256": "f1e42d262468b73e5a4254f4a6e16ce8fc8137558abf865cd5930edcc6c595d1",
+          "size_bytes": 85482,
+          "width": 2000
+        },
+        "image_id": "co3d-610_96665_193716-175",
+        "intrinsics": {
+          "cx": 1000.0,
+          "cy": 549.5,
+          "distortion": [],
+          "fx": 1535.29299390316,
+          "fy": 1535.749567270279,
+          "height": 1099,
+          "model": "PINHOLE",
+          "width": 2000
+        },
+        "mask": {
+          "height": 1099,
+          "path": "masks/view_07.png",
+          "sha256": "96d219ec07094e04925e1f5871910110fea5e58f266dda4da540dec21b81dace",
+          "size_bytes": 3900,
+          "width": 2000
+        }
+      }
+    ]
+  },
+  "source_protocol_sha256": "883fd77737b76a45f8914c114af62f4e4b704266c33a1a35eabd38f79c8ee204"
+}

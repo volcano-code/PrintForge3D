@@ -1,0 +1,275 @@
+{
+  "banana": {
+    "archive_integrity": {
+      "all_archive_size_sha256_verified": true,
+      "archive_entries": 822,
+      "declared_expanded_bytes": 18703253,
+      "payload_members": 813,
+      "selected_member_crc_verified": true,
+      "unselected_member_crc_recomputed": false,
+      "unselected_payloads_extracted": false
+    },
+    "archives": [
+      {
+        "file": "banana_000_singlesequence.zip",
+        "sha256": "c35bcb1ca6b66d37ca55b88e26f818386d0d90ad8462176d8c86f2ad0b6484a5",
+        "size_bytes": 45931,
+        "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/banana_000_singlesequence.zip"
+      },
+      {
+        "file": "banana_001_singlesequence.zip",
+        "sha256": "ce88245c73b90a759d798c19b3d6b67d37e6278957652fd42f866a11296e8102",
+        "size_bytes": 13583179,
+        "url": "https://dl.fbaipublicfiles.com/co3dv2_231130/banana_001_singlesequence.zip"
+      }
+    ],
+    "case_scope": "New category support-only case; no independent depth/surface/physical-scale reference. Estimated SfM intrinsics are declared conditioning information. Metadata reservations do not establish a heldout geometric benchmark.",
+    "data_license": "CC-BY-NC-4.0; exact dataset LICENSE is retained",
+    "declared_model_output_size_wh": [
+      518,
+      280
+    ],
+    "eligible_known_rows": 102,
+    "grid_note": "Both conditions use the same fixed fourteen-pixel grid. Grid aspect differs from source by+1.6575%; actual upstream isotropic resize/centre crop and its K/pixel mapping are separately verified.",
+    "hidden_annotations_excluded": 100,
+    "model_frame_numbers": [
+      1,
+      23,
+      51,
+      74,
+      102,
+      124,
+      152,
+      175
+    ],
+    "model_pixels_per_view": 145040,
+    "official_raw_source_indexes": {
+      "checksum_namespace": "singlesequence; official checksum keys omit _singlesequence",
+      "co3d_sha256.json_sha256": "09de118b3c0b58fa3f878cf7e529c6f0e2ab9055ba6fcb87922e99380067a9c8",
+      "links.json_sha256": "3ed4997dc39ac01a20eb97eef03bc15fe49cd9895b8e1b0cad8aa4f7de9ccf97"
+    },
+    "original_size_hw": [
+      1099,
+      2000
+    ],
+    "prepared_job_sha256": "406caa666b171435510b72b6a90a208648a99f56fd67b92bf33e745679b66f3f",
+    "reserved_metadata_frame_numbers": [
+      12,
+      35,
+      62,
+      85,
+      113,
+      141,
+      163,
+      191
+    ],
+    "selection_rule": "Sort official train/test_known entries by frame_number; model indices floor(i*N/8); reserved indices floor((2*i+1)*N/16), i=0..7. Filename suffixes are not identities.",
+    "sequence_name": "610_96665_193716",
+    "source_commit": "eb51d7583c56ff23dc918d9deafee50f4d8178c3",
+    "source_nonfinite_constants_as_unknown": {
+      "NaN": 1
+    },
+    "source_protocol": {
+      "path": "docs/research/phase31/banana_source.json",
+      "sha256": "883fd77737b76a45f8914c114af62f4e4b704266c33a1a35eabd38f79c8ee204",
+      "size_bytes": 4842
+    },
+    "source_repository": "https://github.com/facebookresearch/co3d",
+    "source_rows": 202,
+    "total_download_bytes": 13629110
+  },
+  "model_inference_executed": false,
+  "navi": {
+    "attribution": "Jampani et al. NAVI: Category-Agnostic Image Collections with High-Quality 3D Shape and Pose Annotations. NeurIPS2023. Google. https://navidataset.github.io/ . The paper states CC-BY for data in Appendix A.5 without specifying its version; accompanying code is separately Apache-2.0.",
+    "camera_contract": {
+      "camera_from_object": "translation @ rotation",
+      "intrinsics_original_pixels": {
+        "cx": 2016,
+        "cy": 1512,
+        "fx": 3024,
+        "fy": 3024
+      },
+      "pixel_axes": "x right, y down; ordinary positive-Z pinhole projection",
+      "quaternion_order": "w,x,y,z",
+      "translation_unit": "millimetre",
+      "world_from_camera": "inverse(camera_from_object); object frame is the reference world"
+    },
+    "changes": "Fixed view subset, original source copies, derived binary masks and PrintForge3D input/reference manifests. No reference depth/pose enters model inference.",
+    "coordinate_preflight": {
+      "diagnostic_selection": "000.jpg source; three other source views nearest by rotation, using source cameras only. Every 50th foreground pixel in row-major order.",
+      "limitation": "This is internal reference coherence, not independent measurement accuracy or a model quality score. Large extrema near occlusion and boundaries remain.",
+      "no_occlusion_filter": true,
+      "pairs": [
+        {
+          "in_target_mask": 13257,
+          "relative_rotation_degrees": 14.979289819293736,
+          "samples": 13286,
+          "signed_error_quantiles_mm": {
+            "max": 23.91363979877829,
+            "min": -21.694026681716167,
+            "p10": -0.05494584362680823,
+            "p25": -0.027014970990052234,
+            "p50": 0.0027560173255096743,
+            "p75": 0.03268681806713403,
+            "p90": 0.06224750820921371
+          },
+          "source": "000.jpg",
+          "target": "008.jpg"
+        },
+        {
+          "in_target_mask": 13261,
+          "relative_rotation_degrees": 16.783399545728933,
+          "samples": 13286,
+          "signed_error_quantiles_mm": {
+            "max": 58.57338255048319,
+            "min": -35.04698058889235,
+            "p10": -0.0653192253996906,
+            "p25": -0.03193629218688443,
+            "p50": 0.0058161016936537635,
+            "p75": 0.05297253483004738,
+            "p90": 0.3242235313697108
+          },
+          "source": "000.jpg",
+          "target": "030.jpg"
+        },
+        {
+          "in_target_mask": 13244,
+          "relative_rotation_degrees": 28.738953124172493,
+          "samples": 13286,
+          "signed_error_quantiles_mm": {
+            "max": 37.8725230385528,
+            "min": -22.626340962570765,
+            "p10": -0.0678651505342799,
+            "p25": -0.041143508736354306,
+            "p50": -0.009765854553265285,
+            "p75": 0.025777052183357796,
+            "p90": 0.10656320813563137
+          },
+          "source": "000.jpg",
+          "target": "026.jpg"
+        }
+      ],
+      "projection": "x=(u-cx)*z/fx, y=(v-cy)*z/fy, positive z; camera_b_from_camera_a=T_b @ inv(T_a); target nearest-pixel sampling.",
+      "purpose": "Check source camera conventions without changing fixed model views or acceptance thresholds.",
+      "residual_quantity": "Signed transformed camera-Z minus target encoded-depth decode, native millimetres."
+    },
+    "data_license": {
+      "code_license_separate": "Apache-2.0",
+      "name": "CC-BY",
+      "note": "The project-page License link points to Apache-2.0; the paper explicitly distinguishes CC-BY data from Apache-2.0 accompanying code.",
+      "pdf_page_1based": 16,
+      "section": "A.5 Data license, access details, and intended usage",
+      "source_url": "https://navidataset.github.io/navidataset_files/navi_paper.pdf",
+      "version": "not specified in paper"
+    },
+    "declared_model_output_size_wh": [
+      448,
+      336
+    ],
+    "depth_encoding": {
+      "camera_depth_quantity": "positive camera Z",
+      "decode": "d=encoded.astype(float32)/(65535*10.0); d[d==0]=inf; depth=1/d",
+      "invalid_encoded_value": 0,
+      "meters_per_native_unit": 0.001,
+      "native_unit": "millimetre",
+      "storage_dtype": "uint16"
+    },
+    "download_scope": "One normal public HTTP206 range at the pinned GCS generation. Prefix is 64 MiB of the 16964463171-byte archive; no whole-archive download.",
+    "image_alignment": "All selected RGB EXIF orientations are1. Official EXIF transposition changes no selected pixels; original JPEG bytes are retained. RGB/mask/depth are on the same original grid.",
+    "integrity": {
+      "all_97_scene_member_sizes_and_sha256": true,
+      "complete_selected_scene_observed": true,
+      "prefix_size_and_sha256": true,
+      "unread_archive_members_verified": false,
+      "whole_archive_md5_verified": false,
+      "whole_gzip_crc_verified": false
+    },
+    "limitations": [
+      "Reference depth comes from structured-light scans and manual2D-3D alignment; source measurement and alignment error remain.",
+      "NAVI source labels define foreground masks. ROI uses this extra information before inference.",
+      "Native units enable errors relative to this scan-derived reference, not a certificate of real deployment physical dimensions.",
+      "No complete scan mesh is retained in the bounded first-scene prefix; no whole-object surface or printability claim.",
+      "Source train/val labels are retained. Backbone training overlap remains unknown."
+    ],
+    "model_filenames": [
+      "000.jpg",
+      "004.jpg",
+      "009.jpg",
+      "013.jpg",
+      "018.jpg",
+      "022.jpg",
+      "027.jpg",
+      "031.jpg"
+    ],
+    "object_id": "schleich_african_black_rhino",
+    "original_size_hw": [
+      3024,
+      4032
+    ],
+    "prefix": {
+      "archive_size_bytes": 16964463171,
+      "file": "navi_v1.0-prefix-67108864.bin",
+      "generation": "1707128860291425",
+      "sha256": "eb6db653e3fcdee74edc3012aaf4a820f3a610be3943243019fdb793a54c2d9e",
+      "size_bytes": 67108864,
+      "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/navi-dataset%2Fnavi_v1.0.tar.gz?generation=1707128860291425&alt=media"
+    },
+    "prepared_job_sha256": "51313469cbc4df5f42dd97befd9e25e678410dd909f51379fbc8ba384540d2f9",
+    "reference_loader": {
+      "api": "printforge.datasets.navi_object.load_navi_reference_views(output_dir)",
+      "depth_and_pose_translation_units": "native millimetres; no scale fitting or metre conversion inside loader",
+      "depth_dtype": "float32",
+      "depth_sha256": "original encoded reference PNG bytes",
+      "reference_array_bytes": 487710720,
+      "returns": "tuple of8 ObjectReferenceView values",
+      "source_image_sha256": "actual job JPEG bytes",
+      "source_mask_sha256": "actual job normalized binary PNG bytes",
+      "valid_mask_dtype": "bool"
+    },
+    "reference_manifest_sha256": "85f021a7f7fef01655db1791ca22499806274b523aae3a81b833dc3e34c12471",
+    "scene_boundary_observed": "navi_v1.0/schleich_african_black_rhino/multiview-05-pixel_5",
+    "scene_name": "multiview-08-pixel_4xl",
+    "selection_rule": "Eight sorted filenames at round(i*(N-1)/7), i=0..7; exact list frozen before inference; original train/val labels retained, no model fitting.",
+    "source_commit": "3fcfd406aba3dbd43760ad100afb04a6320b7d1c",
+    "source_masks": "Original P-mode palette values are 0/1. Prepared L-mode PNG maps nonzero to255; the job and reference adapter bind the same normalized PNG bytes.",
+    "source_protocol": {
+      "path": "docs/research/phase31/navi_source.json",
+      "sha256": "54ab081dec4eaa4acb9f4c453f9e87eb4f99a994f00ff9f205338aeb9b0af3ca",
+      "size_bytes": 25289
+    },
+    "source_repository": "https://github.com/google/navi",
+    "unit_evidence": {
+      "conversion_declared_by_dataset": true,
+      "pdf_page_1based": 3,
+      "section": "2.1 Scanning the 3D objects; 2.2 annotation translation units",
+      "sha256": "eb6b9ba95c4ed8919834b65ed44ff70602719a369844da3d05cb5a206a6f1111",
+      "url": "https://navidataset.github.io/navidataset_files/navi_paper.pdf"
+    },
+    "verified_scene_members": 97,
+    "verified_scene_payload_bytes": 32155799
+  },
+  "physical_scale_certified": false,
+  "printability_verified": false,
+  "recorded_date": "2026-12-11",
+  "schema_version": "printforge-phase31-source-preflight-v1",
+  "scope": "Fixed public source feasibility, byte identities and source decoding/coordinate contracts before new model inference. This record is not an algorithm outcome or independent physical-accuracy certification.",
+  "status": "passed",
+  "validation": {
+    "actual_public_banana_preparation": "passed",
+    "actual_public_navi_preparation_and_reference_loading": "passed",
+    "navi_and_reference_adapter_unit_tests_passed": 60,
+    "navi_lint": "passed",
+    "navi_loader_unit_tests_passed": 34,
+    "production_module": {
+      "path": "src/printforge/datasets/navi_object.py",
+      "sha256": "c105223e647e8b65eb036698fb1eecfa2087867ec9a8561d3f6d312335a27bd3",
+      "size_bytes": 34499
+    },
+    "test_module": {
+      "path": "tests/unit/test_navi_object.py",
+      "sha256": "e4961c6e9ef68ff433fe8e33f1e5351b8f49799ad74f134061018e1329f065b6",
+      "size_bytes": 16871
+    },
+    "unit_sets_overlap": true
+  }
+}

@@ -1,0 +1,719 @@
+{
+  "conditions": {
+    "full_frame": {
+      "job": {
+        "fingerprint": "584731b4d794c0c4ff2ae487ad07b8267014a0c216aa9f7ec7b47a2f58073376",
+        "job_id": "sample-72ce905e03fc97ac-full_frame",
+        "manifest_sha256": "6e5c08368ed666d099e8c2ad8a763da88a641b511884286ef2c0384fc7e12213",
+        "metric_scale_verified": false,
+        "mode": "rgb_only",
+        "object_id": "navi-schleich-african-black-rhino",
+        "physical_scale_verified": false,
+        "provenance_assertion": "declared_by_manifest_not_independently_verified",
+        "scale": null,
+        "schema_version": "printforge-object-job-v1",
+        "views": [
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/000.jpg",
+              "sha256": "7b705440300bd09a61387b3cea33c7d2a6c11a669a27aa358ddcb946df4186cd",
+              "size_bytes": 649088,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-000",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/000.png",
+              "sha256": "897bff22bfcba51e2f35afe59f98371f5ab413e94bfefd395bfc2cbc076f10f9",
+              "size_bytes": 17560,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/001.jpg",
+              "sha256": "406ea0679222a6c1bb7693d8257e905d9dcf36b48f16eceb0325be3a5c86bcb0",
+              "size_bytes": 826108,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-004",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/001.png",
+              "sha256": "3f6adc5358efe2f03b668f0ac3b22c0ebf85166e38185265668de46b9586006e",
+              "size_bytes": 16358,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/002.jpg",
+              "sha256": "20a8848a9944ab04c51ee17b3c9871bfca479b13f89b48a97aedf2d623a6b2af",
+              "size_bytes": 854211,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-009",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/002.png",
+              "sha256": "c9d4dc37bcf5a8a36b7d230537d3513c17395af77384f5e292b64d165ac86cc6",
+              "size_bytes": 17187,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/003.jpg",
+              "sha256": "2909c49a66b27d4bc450fe28ea823c77ce2757f250b8b549976cb29e29afd042",
+              "size_bytes": 1090601,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-013",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/003.png",
+              "sha256": "b40ef4e1ec0b1f98ce764d1744d634b6398a056aba6f7ecbafbdae58d88fcaae",
+              "size_bytes": 17214,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/004.jpg",
+              "sha256": "c09d200124a3389e2a39738f6d6f6234ebb1ed6162fec341e9d68fe038dcea60",
+              "size_bytes": 705230,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-018",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/004.png",
+              "sha256": "e2442ad8348774a164469a250d0d1b17e4bc2165d6b8b827de9147ad311127c7",
+              "size_bytes": 20229,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/005.jpg",
+              "sha256": "299ef461488b8357521c50dc28ec00baec94ffbf318d4b3357d3f0b925a16bfe",
+              "size_bytes": 653055,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-022",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/005.png",
+              "sha256": "5705c7fe112502445a2e0dfb54ba4f2ae8f20370800dcb5d1a4635e7e9c11ef4",
+              "size_bytes": 16397,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/006.jpg",
+              "sha256": "ba663d60d0fdee31031f20efcfff276ecf57fcc90b237caec44b0de92dd12a6e",
+              "size_bytes": 580590,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-027",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/006.png",
+              "sha256": "693d3798ed86ecce00d707ffd834738f42bc6df35198937c5a283b0597c79551",
+              "size_bytes": 16315,
+              "width": 4032
+            }
+          },
+          {
+            "image": {
+              "height": 3024,
+              "path": "images/007.jpg",
+              "sha256": "138d9bb1a5fee99ce6e2b51d2ab2faa65f5c57092419a41766127837da82c78d",
+              "size_bytes": 910779,
+              "width": 4032
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-031",
+            "intrinsics": {
+              "cx": 2016.0,
+              "cy": 1512.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 3024,
+              "model": "PINHOLE",
+              "width": 4032
+            },
+            "mask": {
+              "height": 3024,
+              "path": "masks/007.png",
+              "sha256": "3ad337db9395e7b74e6bd24606eb44c016749fcd5bae85b936fc6926a4080751",
+              "size_bytes": 15747,
+              "width": 4032
+            }
+          }
+        ]
+      },
+      "sampling_file": {
+        "sha256": "ebacea9b1dbfd8ec74af98bb6047a37f2575a08cfae18cb956f82060c993bc44",
+        "size_bytes": 35582
+      },
+      "sampling_record_sha256": "a3f92b3e11522bbec53e3b772ba0ebf478d75c63a1987be64c244f59aa5cfb7f"
+    },
+    "mask_roi": {
+      "job": {
+        "fingerprint": "93bfe24acbfac5c21745b0524967e51ac3dba5271c2628153cbda624098e2900",
+        "job_id": "sample-72ce905e03fc97ac-mask_roi",
+        "manifest_sha256": "d98b5c157283ca473ae72ae4419397176592830739b215519f884547d51eab9c",
+        "metric_scale_verified": false,
+        "mode": "rgb_only",
+        "object_id": "navi-schleich-african-black-rhino",
+        "physical_scale_verified": false,
+        "provenance_assertion": "declared_by_manifest_not_independently_verified",
+        "scale": null,
+        "schema_version": "printforge-object-job-v1",
+        "views": [
+          {
+            "image": {
+              "height": 1687,
+              "path": "images/000.png",
+              "sha256": "089336cfaaea8353eedfae9de9fe0fbeafd6137d60c67b56c807f613989033cd",
+              "size_bytes": 1907063,
+              "width": 2249
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-000",
+            "intrinsics": {
+              "cx": 875.0,
+              "cy": 1155.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1687,
+              "model": "PINHOLE",
+              "width": 2249
+            },
+            "mask": {
+              "height": 1687,
+              "path": "masks/000.png",
+              "sha256": "2d4f62fc0b0fbf18fe34e8dc200515e5aadaa0882dc91fd1b124de5fc1321206",
+              "size_bytes": 11551,
+              "width": 2249
+            }
+          },
+          {
+            "image": {
+              "height": 1434,
+              "path": "images/001.png",
+              "sha256": "f57708d61627563f932b871a723da2a2d558de2548414e53f3de86f87b26b93a",
+              "size_bytes": 1627811,
+              "width": 1912
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-004",
+            "intrinsics": {
+              "cx": 975.0,
+              "cy": 760.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1434,
+              "model": "PINHOLE",
+              "width": 1912
+            },
+            "mask": {
+              "height": 1434,
+              "path": "masks/001.png",
+              "sha256": "be946083bf5e4e085e3b4d6e3ab6093deecc51f3f5c136787557be0b5f0738e6",
+              "size_bytes": 8708,
+              "width": 1912
+            }
+          },
+          {
+            "image": {
+              "height": 1472,
+              "path": "images/002.png",
+              "sha256": "5a910a40e0da441a3d6080fe4352ebc4414b57f615dd07209d438b4ca2757047",
+              "size_bytes": 1896189,
+              "width": 1962
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-009",
+            "intrinsics": {
+              "cx": 1129.0,
+              "cy": 744.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1472,
+              "model": "PINHOLE",
+              "width": 1962
+            },
+            "mask": {
+              "height": 1472,
+              "path": "masks/002.png",
+              "sha256": "c869d9ea42e3ab110b441b1eaec0b56510f7e18dc43936b7b3f7962aaa3e9669",
+              "size_bytes": 10063,
+              "width": 1962
+            }
+          },
+          {
+            "image": {
+              "height": 1465,
+              "path": "images/003.png",
+              "sha256": "804164ab539547c8b2cd6a22fe81507669670be52c84f0d470cb299fa1e9295b",
+              "size_bytes": 1937591,
+              "width": 1953
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-013",
+            "intrinsics": {
+              "cx": 1110.0,
+              "cy": 1071.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1465,
+              "model": "PINHOLE",
+              "width": 1953
+            },
+            "mask": {
+              "height": 1465,
+              "path": "masks/003.png",
+              "sha256": "456681e80fe10b67d49e7f1e7fc8f9ddd0a70a63722309f61eff77c7d2987840",
+              "size_bytes": 10130,
+              "width": 1953
+            }
+          },
+          {
+            "image": {
+              "height": 2273,
+              "path": "images/004.png",
+              "sha256": "e628a8f3f85cc82214424a295c4c88df999512b47ddb8b7e8c8ee4e8851f324c",
+              "size_bytes": 3640224,
+              "width": 3030
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-018",
+            "intrinsics": {
+              "cx": 1122.0,
+              "cy": 1510.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 2273,
+              "model": "PINHOLE",
+              "width": 3030
+            },
+            "mask": {
+              "height": 2273,
+              "path": "masks/004.png",
+              "sha256": "e7f01db891a194a3d8e37dc49267ff79b4c64503ab5695557cd783ec2b19a307",
+              "size_bytes": 18691,
+              "width": 3030
+            }
+          },
+          {
+            "image": {
+              "height": 1325,
+              "path": "images/005.png",
+              "sha256": "3893ac2f980a5862752eb44bca2c3273b24224ab0f51b99e54cb17eef52e628f",
+              "size_bytes": 1131040,
+              "width": 1767
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-022",
+            "intrinsics": {
+              "cx": 577.0,
+              "cy": 707.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1325,
+              "model": "PINHOLE",
+              "width": 1767
+            },
+            "mask": {
+              "height": 1325,
+              "path": "masks/005.png",
+              "sha256": "6044234748bade0be05ba362d51ad9b492cbcbd6253b132ba8a2cae80623e881",
+              "size_bytes": 8452,
+              "width": 1767
+            }
+          },
+          {
+            "image": {
+              "height": 1563,
+              "path": "images/006.png",
+              "sha256": "7e93f51fb866fd8bade432f922ac85e1ec9d77dc1820bce3deade53846e35a76",
+              "size_bytes": 1204177,
+              "width": 2084
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-027",
+            "intrinsics": {
+              "cx": 917.0,
+              "cy": 750.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1563,
+              "model": "PINHOLE",
+              "width": 2084
+            },
+            "mask": {
+              "height": 1563,
+              "path": "masks/006.png",
+              "sha256": "a8be6b7e170884d589b01f87d2a124054340e14436a99ba51c686c1c79784f0b",
+              "size_bytes": 9518,
+              "width": 2084
+            }
+          },
+          {
+            "image": {
+              "height": 1443,
+              "path": "images/007.png",
+              "sha256": "7cffcdcbfd902a948d1660190a7586c87f5fc358d259a8fd7b1b03f3b78c4f60",
+              "size_bytes": 1791332,
+              "width": 1923
+            },
+            "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-031",
+            "intrinsics": {
+              "cx": 1186.0,
+              "cy": 846.0,
+              "distortion": [],
+              "fx": 3024.0,
+              "fy": 3024.0,
+              "height": 1443,
+              "model": "PINHOLE",
+              "width": 1923
+            },
+            "mask": {
+              "height": 1443,
+              "path": "masks/007.png",
+              "sha256": "54bb0370e5ea85417c8f64edf4d955b21aa14a64d1fd19e2f52188b4c28395de",
+              "size_bytes": 8058,
+              "width": 1923
+            }
+          }
+        ]
+      },
+      "sampling_file": {
+        "sha256": "0f61920b01b8eaa3bd6c4c60beb97c28699858d3e95ed0f076f66714808dacca",
+        "size_bytes": 35600
+      },
+      "sampling_record_sha256": "08e6fe5ac8cab3044c0a80304cb61f453974008f79d8f42c87ecd1d773692529"
+    }
+  },
+  "model_output_size_wh": [
+    448,
+    336
+  ],
+  "plan_sha256": "f78cf68d6d87b639fd5bcf0163d0e8ef21502c9274fd1a898058098efd732732",
+  "reference_manifest": {
+    "sha256": "85f021a7f7fef01655db1791ca22499806274b523aae3a81b833dc3e34c12471",
+    "size_bytes": 16578
+  },
+  "schema_version": "printforge-paired-input-plan-v1",
+  "source_job": {
+    "fingerprint": "72ce905e03fc97ac9791e469dd19bd5be2680ee5222a86cee627db0db0086188",
+    "job_id": "phase31-navi-rhino-8v",
+    "manifest_sha256": "51313469cbc4df5f42dd97befd9e25e678410dd909f51379fbc8ba384540d2f9",
+    "metric_scale_verified": false,
+    "mode": "rgb_only",
+    "object_id": "navi-schleich-african-black-rhino",
+    "physical_scale_verified": false,
+    "provenance_assertion": "declared_by_manifest_not_independently_verified",
+    "scale": null,
+    "schema_version": "printforge-object-job-v1",
+    "views": [
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_00.jpg",
+          "sha256": "7b705440300bd09a61387b3cea33c7d2a6c11a669a27aa358ddcb946df4186cd",
+          "size_bytes": 649088,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-000",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_00.png",
+          "sha256": "897bff22bfcba51e2f35afe59f98371f5ab413e94bfefd395bfc2cbc076f10f9",
+          "size_bytes": 17560,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_01.jpg",
+          "sha256": "406ea0679222a6c1bb7693d8257e905d9dcf36b48f16eceb0325be3a5c86bcb0",
+          "size_bytes": 826108,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-004",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_01.png",
+          "sha256": "3f6adc5358efe2f03b668f0ac3b22c0ebf85166e38185265668de46b9586006e",
+          "size_bytes": 16358,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_02.jpg",
+          "sha256": "20a8848a9944ab04c51ee17b3c9871bfca479b13f89b48a97aedf2d623a6b2af",
+          "size_bytes": 854211,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-009",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_02.png",
+          "sha256": "c9d4dc37bcf5a8a36b7d230537d3513c17395af77384f5e292b64d165ac86cc6",
+          "size_bytes": 17187,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_03.jpg",
+          "sha256": "2909c49a66b27d4bc450fe28ea823c77ce2757f250b8b549976cb29e29afd042",
+          "size_bytes": 1090601,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-013",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_03.png",
+          "sha256": "b40ef4e1ec0b1f98ce764d1744d634b6398a056aba6f7ecbafbdae58d88fcaae",
+          "size_bytes": 17214,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_04.jpg",
+          "sha256": "c09d200124a3389e2a39738f6d6f6234ebb1ed6162fec341e9d68fe038dcea60",
+          "size_bytes": 705230,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-018",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_04.png",
+          "sha256": "e2442ad8348774a164469a250d0d1b17e4bc2165d6b8b827de9147ad311127c7",
+          "size_bytes": 20229,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_05.jpg",
+          "sha256": "299ef461488b8357521c50dc28ec00baec94ffbf318d4b3357d3f0b925a16bfe",
+          "size_bytes": 653055,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-022",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_05.png",
+          "sha256": "5705c7fe112502445a2e0dfb54ba4f2ae8f20370800dcb5d1a4635e7e9c11ef4",
+          "size_bytes": 16397,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_06.jpg",
+          "sha256": "ba663d60d0fdee31031f20efcfff276ecf57fcc90b237caec44b0de92dd12a6e",
+          "size_bytes": 580590,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-027",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_06.png",
+          "sha256": "693d3798ed86ecce00d707ffd834738f42bc6df35198937c5a283b0597c79551",
+          "size_bytes": 16315,
+          "width": 4032
+        }
+      },
+      {
+        "image": {
+          "height": 3024,
+          "path": "images/view_07.jpg",
+          "sha256": "138d9bb1a5fee99ce6e2b51d2ab2faa65f5c57092419a41766127837da82c78d",
+          "size_bytes": 910779,
+          "width": 4032
+        },
+        "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-031",
+        "intrinsics": {
+          "cx": 2016.0,
+          "cy": 1512.0,
+          "distortion": [],
+          "fx": 3024.0,
+          "fy": 3024.0,
+          "height": 3024,
+          "model": "PINHOLE",
+          "width": 4032
+        },
+        "mask": {
+          "height": 3024,
+          "path": "masks/view_07.png",
+          "sha256": "3ad337db9395e7b74e6bd24606eb44c016749fcd5bae85b936fc6926a4080751",
+          "size_bytes": 15747,
+          "width": 4032
+        }
+      }
+    ]
+  },
+  "source_protocol_sha256": "54ab081dec4eaa4acb9f4c453f9e87eb4f99a994f00ff9f205338aeb9b0af3ca"
+}

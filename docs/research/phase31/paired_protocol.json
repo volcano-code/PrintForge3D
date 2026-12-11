@@ -1,0 +1,145 @@
+{
+  "base_evidence_commit": "7b88e69359159c847d8aea7433f13bc69dd56648",
+  "cases": {
+    "banana": {
+      "dataset": "co3d",
+      "independent_reference_accuracy_available": false,
+      "model_output_size_wh": [
+        518,
+        280
+      ],
+      "prepared_plan_file_sha256": "25be02fd059537ef379e17cab81a8d79a37421f1aac2bbac43a84c181045305b",
+      "prepared_plan_path": "docs/research/phase31/inputs/banana_plan.json",
+      "prepared_plan_sha256": "23eb17d31f93aed9b97e351a5e64e4b78b8da7acd46f80860c8f0630e2b0262f",
+      "role": "new category; support and software evidence only",
+      "source_protocol_path": "docs/research/phase31/banana_source.json",
+      "source_protocol_sha256": "883fd77737b76a45f8914c114af62f4e4b704266c33a1a35eabd38f79c8ee204"
+    },
+    "navi_rhino": {
+      "dataset": "navi",
+      "independent_reference_accuracy_available": true,
+      "model_output_size_wh": [
+        448,
+        336
+      ],
+      "prepared_plan_file_sha256": "207bfb9f7268a423ccab83f11e66256ff59ec14876b4e0a5a0b9eeb8c00097d2",
+      "prepared_plan_path": "docs/research/phase31/inputs/navi_rhino_plan.json",
+      "prepared_plan_sha256": "f78cf68d6d87b639fd5bcf0163d0e8ef21502c9274fd1a898058098efd732732",
+      "role": "new real object with scan-derived depth and aligned reference cameras",
+      "source_protocol_path": "docs/research/phase31/navi_source.json",
+      "source_protocol_sha256": "54ab081dec4eaa4acb9f4c453f9e87eb4f99a994f00ff9f205338aeb9b0af3ca"
+    },
+    "toyplane": {
+      "dataset": "co3d",
+      "independent_reference_accuracy_available": false,
+      "model_output_size_wh": [
+        518,
+        294
+      ],
+      "prepared_plan_file_sha256": "49285a769526890033396c4c8a06ce1d92aabf8ee0fd8cbb5bd3b062f5aaf59a",
+      "prepared_plan_path": "docs/research/phase31/inputs/toyplane_plan.json",
+      "prepared_plan_sha256": "3b375a459b6b75cd25a9caa37a86ec42d5c7e0f8f470893b31e97515d6551f3a",
+      "role": "known Phase 3.0 regression; support and software evidence only",
+      "source_protocol_path": "docs/research/phase30/object_protocol.json",
+      "source_protocol_sha256": "17f3dccc396ed68090ded719afee6fae4f41baf58d64ae495b1a0181cd181c53"
+    }
+  },
+  "conditions": [
+    "full_frame",
+    "mask_roi"
+  ],
+  "evaluation": {
+    "aggregation": "No accuracy average across cases with missing references. NAVI is one object/scene; its many pixels and eight views are correlated, not independent object trials.",
+    "aligned_diagnostic": "One evaluation-only scale per condition: exp(median across views of each view's median log(reference_z/prediction_z))) on the same joint-valid shared FIT IDs. Require at least 16 fit samples in every one of eight views. Otherwise report unavailable. Multiply depth and camera-0-relative translations by this single scale; no rotation or translation fit and no prediction/mesh modification.",
+    "anchor_frames": "Normalize predicted poses to their own first camera and reference poses to their own first camera. Compare anchor-frame XYZ without fitting extrinsics.",
+    "boundary_midpoint_tolerance_voxels": 1e-07,
+    "deduplication": "Choose the first row-major model-grid representative for each original pixel ID before any model-validity filtering. Upsampled duplicates are not extra reference samples.",
+    "domains_reported": [
+      "each condition's own reference domain",
+      "shared original-pixel reference domain before prediction validity, with each condition's coverage",
+      "joint-valid shared evaluation pixels with identical reference IDs"
+    ],
+    "fit_block_size_px": 32,
+    "mesh_preservation": "Retain raw and vertex-fan-split meshes, independently recompute topology and require ordered triangle coordinates to be unchanged by fan splitting. No hole filling or surface completion is introduced.",
+    "minimum_joint_fit_samples_per_view": 16,
+    "native_metrics": "No fitted parameters. Report camera-Z MAE/RMSE/AbsRel and AbsRel p90, normalized depth RMSE, camera-space XYZ and camera-0-anchor XYZ mean distance/RMSE/p90, per view, pooled and equal-view macro.",
+    "navi_unit_evidence": "NAVI official paper https://navidataset.github.io/navidataset_files/navi_paper.pdf section 2.1 (PDF page 3): scans are centred, not normalized, and retain metric dimensions in millimetres; paper SHA256 eb6b9ba95c4ed8919834b65ed44ff70602719a369844da3d05cb5a206a6f1111. Official loader commit 3fcfd406aba3dbd43760ad100afb04a6320b7d1c decodes uint16 inverse depth as float32(encoded)/655350, zero->infinity, then reciprocal. Metres per native unit = 0.001. Scan/manual alignment uncertainty remains unquantified.",
+    "partition": "Fit iff ((original_x//32)+(original_y//32)+view_index)%2 == 0; evaluate on opposite blocks. The split is fixed independently of predictions, and fit/evaluation original-pixel IDs cannot overlap.",
+    "physical_scale_certified": false,
+    "primary_comparison": "Native camera-0-anchor XYZ RMSE, equal-view macro on joint-valid shared evaluation pixels, accompanied by per-view outcomes, shared reference denominators and each method's coverage. If no samples exist, report unavailable; do not hide it with own-domain scores.",
+    "printability_verified": false,
+    "quality_decision": "Descriptive paired experiment only. No default promotion from this small inventory, irrespective of metric direction. Geometric regression, open surfaces, weak shared support and resource failures are valid reportable outcomes.",
+    "reference_domain": "Visible source-mask pixels with finite positive scan-derived camera-Z reference depth. Integer original-pixel IDs; no reference depth interpolation and no whole-mesh or unobserved-surface claim.",
+    "support_diagnostics": "Mask support, model validity, stride support, finite/positive depth and fixed maximum-depth exclusions; complete eight-corner voxel cells; raw boundary-edge midpoint incidence to complete/incomplete cells; indexed face components. Uniform TSDF weights are not independent-view counts and boundary incidence is not proof of defect causality."
+  },
+  "execution": {
+    "device": "cpu",
+    "failure_policy": "Retain every fixed case and condition, logs, exit status, resource exhaustion, empty mesh and insufficient reference support. Continue the other condition when the first condition fails. No result-dependent case replacement, parameter tuning, threshold relaxation or repeated successful model trials.",
+    "fresh_timeout_seconds": 1200,
+    "local_user_gpu_allowed": false,
+    "max_model_views": 8,
+    "model_condition_order": [
+      "full_frame",
+      "mask_roi"
+    ],
+    "recovery": "Each condition executes a new model invocation, an exact resume with deliberately absent model-runtime paths, then deletion of raw_mesh.npz followed by mesh/report-only recovery. All retained final artifacts must match fresh-run bytes.",
+    "resume_timeout_seconds": 300,
+    "runtime_measurement": "Fresh CLI wall time and Linux child-process peak RSS include runtime preparation/loading, model inference, fusion, extraction and report. They are not isolated neural-forward benchmarks.",
+    "software_bug_policy": "A demonstrated implementation failure may be fixed and rerun under a new source commit, preserving original failure records and the numerical protocol. A scientific protocol change requires a separately labelled new experiment.",
+    "workflow_job_timeout_minutes": 75
+  },
+  "model": {
+    "backend": "mapanything",
+    "checkpoint": "facebook/map-anything-apache",
+    "checkpoint_revision": "00f9c245bbcb60522d1ed7f9e9d88462c6e3f38a",
+    "encoder_source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "input_modalities": [
+      "rgb",
+      "intrinsics"
+    ],
+    "mask_edges": true,
+    "norm_type": "dinov2",
+    "pointmap_consumed_by_fusion_or_evaluation": false,
+    "resize_mode": "fixed_size",
+    "resolution": 518,
+    "source_revision": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9",
+    "training_overlap": "unknown; these are fixed public cases, not certified unseen cases"
+  },
+  "pipeline": {
+    "fusion_stride": 4,
+    "max_depth_m": 5.0,
+    "max_voxels": 2000000,
+    "method": "uniform",
+    "split_vertex_fans": true,
+    "truncation_m": 0.03,
+    "voxel_size_m": 0.01
+  },
+  "previous_toyplane_regression": {
+    "archive_sha256": "a1e1363afbe9438ad12525da96bbfbca5f23498b0f49205fc4a11ac918a2896d",
+    "archive_size_bytes": 47172743,
+    "artifact_id": 16145535639,
+    "comparison": "Descriptive exact-array identities and maximum absolute differences against the archived Phase 3.0 full-frame output. No cross-run score substitutes for this experiment paired full-frame control. Provenance/configuration byte differences are expected and separate from numeric arrays.",
+    "run_id": 48009025244,
+    "source_commit": "baa8c21df262c3b31af6d0ceb8198f51df6bbb7e"
+  },
+  "protocol_date": "2026-12-11",
+  "sampling": {
+    "min_side": 32,
+    "padding_fraction": 0.25
+  },
+  "sampling_contract": {
+    "calibration": "Translate principal point by integer crop origin; retain focal lengths before the actual upstream fixed_size transform.",
+    "extra_information": "Both conditions use source masks for post-inference foreground fusion. mask_roi additionally uses mask-derived crop bounds before inference. NAVI masks derive from scanned reference geometry. Source preparer statements about post-inference masks describe the original full-frame job only.",
+    "grid_selection": "Fourteen-pixel multiples near or below 152292 pixels per view; toyplane retains its previously verified 518x294 grid; banana uses 518x280 from its 2000x1099 source; NAVI uses 448x336 preserving its 4:3 source aspect.",
+    "model_views_per_case": 8,
+    "opencv_nearest_boundary_convention": "Pinned OpenCV 4.10.0 computes double destination/source scale, then its reciprocal and floor; this can differ from exact rational integer floor at boundaries. Actual upstream traced source IDs remain authoritative, and the independent formula reproduces those floating operations.",
+    "pixel_identity": "Compose the retained actual upstream nearest source-pixel axes with the integer crop origin. Preserve hashes of original and prepared RGB, original mask, sampling record, upstream mapping and chained IDs.",
+    "reference_modalities_to_model": "No reference depth, reference poses, pointcloud, object size or fitted scale is passed to the model. Supplied intrinsics and any mask-derived ROI remain declared additional input information.",
+    "roi": "Integer crop only: binary-mask bounding box, ceil(0.25*box size) padding on each side, expand to target aspect and minimum side, floor centre, shift whole rectangle inside image. If the desired rectangle cannot fit, retain the full image and an explicit fallback reason. No ROI resampling.",
+    "same_order_and_tensor_grid_within_pair": true,
+    "selection_time": "source metadata and images only, before any Phase 3.1 model outputs"
+  },
+  "schema_version": "printforge-paired-object-study-v1",
+  "status": "frozen_before_model_inference",
+  "study_id": "phase31-paired-object-sampling-v1"
+}
