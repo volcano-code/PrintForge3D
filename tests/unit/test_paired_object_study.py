@@ -6,6 +6,9 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("numpy")
+pytest.importorskip("PIL.Image")
+
 
 @pytest.fixture
 def driver():
@@ -71,13 +74,17 @@ def test_unlisted_cases_cannot_create_outputs(driver, tmp_path, monkeypatch, nam
     assert not output.exists()
 
 
-def test_failed_first_condition_preserves_second_and_failed_case(driver, tmp_path, monkeypatch):
+@pytest.mark.parametrize("distortion", [[], ()], ids=["json-list", "snapshot-tuple"])
+def test_failed_first_condition_preserves_second_and_failed_case(
+        driver, tmp_path, monkeypatch, distortion):
     path = _protocol(tmp_path)
     monkeypatch.setattr(driver, "ROOT", tmp_path)
     monkeypatch.setattr(driver, "FROZEN_PROTOCOL_SHA256", driver.OBS.digest(path))
     root = tmp_path / "inputs"
     root.mkdir()
-    plan = {"plan_sha256": "bound-plan"}
+    plan = {"plan_sha256": "bound-plan", "source_job": {
+        "views": [{"intrinsics": {"distortion": distortion}}],
+    }}
     (root / "preparation_plan.json").write_text(json.dumps(plan))
     monkeypatch.setattr(driver, "preparation_plan", lambda *_: plan)
     monkeypatch.setattr(driver, "research_sources", lambda: {})

@@ -4,17 +4,19 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import importlib
 import io
 import json
 import tarfile
 from unittest.mock import MagicMock, Mock
 
-import numpy as np
 import pytest
-from PIL import Image
 
-from printforge.datasets import navi_object as loader
 from printforge.object_pipeline.contracts import load_object_job
+
+np = pytest.importorskip("numpy")
+Image = pytest.importorskip("PIL.Image")
+loader = importlib.import_module("printforge.datasets.navi_object")
 
 
 def json_bytes(value):

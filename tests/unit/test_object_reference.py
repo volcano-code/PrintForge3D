@@ -6,7 +6,6 @@ import json
 from dataclasses import replace
 from hashlib import sha256
 
-import numpy as np
 import pytest
 
 from printforge.evaluation.object_reference import (
@@ -21,6 +20,8 @@ from printforge.foundation_models.contracts import (
     ReconstructionBatch,
     ViewPrediction,
 )
+
+np = pytest.importorskip("numpy")
 
 
 def seal(record):

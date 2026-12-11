@@ -334,7 +334,10 @@ def run_case(protocol_path, case_id, inputs, source_dir, torch_home, hf_home):
     root = Path(inputs).resolve(strict=True)
     OBS.require(not (root / "case_summary.json").exists(), "a prior study must not be overwritten")
     plan = preparation_plan(root, protocol, case)
-    OBS.require(plan == read_json(root / "preparation_plan.json")
+    # ObjectJob snapshots contain tuples (for example camera distortion).
+    # JSON round-trips them as lists; compare the same canonical bytes used
+    # by the frozen identity rather than Python container implementations.
+    OBS.require(canonical(plan) == canonical(read_json(root / "preparation_plan.json"))
                 and plan["plan_sha256"] == case["prepared_plan_sha256"],
                 "input plan differs from its pre-inference frozen identity")
     source = OBS.execution_source()

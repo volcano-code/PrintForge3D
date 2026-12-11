@@ -6,8 +6,10 @@ import importlib.util
 import json
 from pathlib import Path
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
+pytest.importorskip("PIL.Image")
 
 
 def load_module(name, path):

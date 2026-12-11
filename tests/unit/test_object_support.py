@@ -1,9 +1,12 @@
+import importlib
 from itertools import product
 
-import numpy as np
 import pytest
 
-from printforge.evaluation.object_support import diagnose_object_support
+np = pytest.importorskip("numpy")
+diagnose_object_support = importlib.import_module(
+    "printforge.evaluation.object_support"
+).diagnose_object_support
 
 
 def _cube():
