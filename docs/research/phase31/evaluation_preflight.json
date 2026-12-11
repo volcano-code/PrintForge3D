@@ -18,7 +18,7 @@
         1.0
       ]
     ],
-    "description": "Three4x4 cameras with nontrivial rotations/translations. Both predictions have factor-two depth/relative-translation scale errors and different world gauges. Full-frame uses metres, ROI uses millimetres. Third-view validity reduces its evaluation count to4, other views have8 each.",
+    "description": "Three 4x4 cameras with nontrivial rotations/translations. Both predictions have factor-two depth/relative-translation scale errors and different world gauges. Full-frame uses metres, ROI uses millimetres. Third-view validity reduces its evaluation count to 4, other views have 8 each.",
     "expected": {
       "anchor_xyz_equal_view_macro_rmse_m": 1.3177084154478405,
       "anchor_xyz_pooled_rmse_m": 1.2892281395523022,
@@ -37,7 +37,7 @@
       4,
       4
     ],
-    "independent_formula": "Use inv(T0)@Ti through a complete4x4 inverse, convert relative translation mm to m, and apply to true camera points. Factor-two prediction error makes native deltas equal the true point itself; global scale0.5 removes it. Compute pooled sqrt(mean(norm^2)) and arithmetic mean of per-view RMSE separately.",
+    "independent_formula": "Use inv(T0)@Ti through a complete 4x4 inverse, convert relative translation mm to m, and apply to true camera points. Factor-two prediction error makes native deltas equal the true point itself; global scale 0.5 removes it. Compute pooled sqrt(mean(norm^2)) and arithmetic mean of per-view RMSE separately.",
     "mapping_axes": {
       "source_x": [
         0,
@@ -811,8 +811,8 @@
   "recorded_date": "2026-12-11",
   "reproducer": {
     "path": "/workspace/scratch/4eec34392659/PrintForge3D/artifacts/phase31-source-discovery/evaluation_analytic_probe.py",
-    "sha256": "b7f853c4ba086a30f107bf135dd91ca32700a85c54b1d4aad2af50ca74bf291c",
-    "size_bytes": 11233
+    "sha256": "43e0a2867dbbb146a61ecf0b4b25357f5e609b9f7503478e5414ed43d558848d",
+    "size_bytes": 11407
   },
   "reviewed_source": {
     "path": "src/printforge/evaluation/object_reference.py",
