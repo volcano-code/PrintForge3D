@@ -1,0 +1,825 @@
+{
+  "analytic_case": {
+    "block_size_px": 2,
+    "camera_intrinsics": [
+      [
+        4.0,
+        0.0,
+        1.5
+      ],
+      [
+        0.0,
+        5.0,
+        1.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "description": "Three4x4 cameras with nontrivial rotations/translations. Both predictions have factor-two depth/relative-translation scale errors and different world gauges. Full-frame uses metres, ROI uses millimetres. Third-view validity reduces its evaluation count to4, other views have8 each.",
+    "expected": {
+      "anchor_xyz_equal_view_macro_rmse_m": 1.3177084154478405,
+      "anchor_xyz_pooled_rmse_m": 1.2892281395523022,
+      "camera_xyz_equal_view_macro_rmse_m": 1.3656849376150302,
+      "camera_xyz_pooled_rmse_m": 1.3298303298729504,
+      "depth_equal_view_macro_rmse_m": 1.2856346117398656,
+      "depth_pooled_rmse_m": 1.2519145338240947,
+      "evaluation_only_scale": 0.5,
+      "per_view_eval_counts": [
+        8,
+        8,
+        4
+      ]
+    },
+    "grid_size_wh": [
+      4,
+      4
+    ],
+    "independent_formula": "Use inv(T0)@Ti through a complete4x4 inverse, convert relative translation mm to m, and apply to true camera points. Factor-two prediction error makes native deltas equal the true point itself; global scale0.5 removes it. Compute pooled sqrt(mean(norm^2)) and arithmetic mean of per-view RMSE separately.",
+    "mapping_axes": {
+      "source_x": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_y": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "meters_per_reference_unit": 0.001,
+    "minimum_fit_per_view": 4,
+    "numerical_check_tolerances": {
+      "aligned_zero_absolute": 1e-13,
+      "native_metric_absolute": 1e-12,
+      "scale_absolute": 1e-14
+    },
+    "predictions": {
+      "full_frame": [
+        {
+          "image_id": "v0",
+          "prediction_depth": [
+            [
+              2.0,
+              2.02,
+              2.04,
+              2.06
+            ],
+            [
+              2.08,
+              2.1,
+              2.12,
+              2.14
+            ],
+            [
+              2.16,
+              2.18,
+              2.2,
+              2.22
+            ],
+            [
+              2.24,
+              2.2600000000000002,
+              2.2800000000000002,
+              2.3000000000000003
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.7101049859940777,
+              -0.4749541281548535,
+              0.5197783037170883,
+              7.589064464617464
+            ],
+            [
+              0.6155682305982588,
+              0.777145961456971,
+              -0.1308430665692652,
+              -3.100732096073664
+            ],
+            [
+              -0.34179915497917734,
+              0.4128713246760827,
+              0.8442218943593782,
+              4.282941869198509
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "image_id": "v1",
+          "prediction_depth": [
+            [
+              2.4,
+              2.42,
+              2.44,
+              2.46
+            ],
+            [
+              2.48,
+              2.5,
+              2.52,
+              2.54
+            ],
+            [
+              2.56,
+              2.58,
+              2.6,
+              2.62
+            ],
+            [
+              2.64,
+              2.66,
+              2.68,
+              2.7
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.45578534303851126,
+              -0.6256825983719214,
+              0.6330726713149347,
+              7.632673860446229
+            ],
+            [
+              0.8279014053747025,
+              0.5591929034707468,
+              -0.043388474120997035,
+              -3.009693087126372
+            ],
+            [
+              -0.3268623319531619,
+              0.5438975848471078,
+              0.7728754318437248,
+              4.139031760292481
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "image_id": "v2",
+          "prediction_depth": [
+            [
+              2.8000000000000003,
+              2.82,
+              2.84,
+              2.86
+            ],
+            [
+              2.88,
+              2.9,
+              2.92,
+              2.94
+            ],
+            [
+              2.96,
+              2.98,
+              3.0,
+              3.02
+            ],
+            [
+              3.04,
+              3.06,
+              3.08,
+              3.1
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.15087010926948877,
+              -0.721732360937903,
+              0.6755298729915747,
+              7.676283256274994
+            ],
+            [
+              0.9510660184500521,
+              0.29237170472273677,
+              0.09996106655636447,
+              -2.9186540781790797
+            ],
+            [
+              -0.26965095712527637,
+              0.6273923696161131,
+              0.7305252739425933,
+              3.995121651386452
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ],
+      "mask_roi": [
+        {
+          "image_id": "v0",
+          "prediction_depth": [
+            [
+              2000.0,
+              2020.0,
+              2040.0,
+              2060.0
+            ],
+            [
+              2080.0,
+              2100.0,
+              2120.0,
+              2140.0
+            ],
+            [
+              2160.0,
+              2180.0,
+              2200.0,
+              2220.0
+            ],
+            [
+              2240.0,
+              2260.0,
+              2280.0,
+              2300.0
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.29143212960534515,
+              -0.378734465709714,
+              -0.8784233138511699,
+              6676.656303114564
+            ],
+            [
+              0.6155682305982588,
+              0.777145961456971,
+              -0.1308430665692652,
+              -3100.732096073664
+            ],
+            [
+              0.7322179097180173,
+              -0.5025976114892486,
+              0.45962220748510413,
+              4567.8925061180735
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "image_id": "v1",
+          "prediction_depth": [
+            [
+              2400.0,
+              2420.0,
+              2440.0,
+              2460.0
+            ],
+            [
+              2480.0,
+              2500.0,
+              2520.0,
+              2540.0
+            ],
+            [
+              2560.0,
+              2580.0,
+              2600.0,
+              2620.0
+            ],
+            [
+              2640.0,
+              2660.0,
+              2680.0,
+              2700.0
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.29427213342594427,
+              -0.49892726592113035,
+              -0.8151536633110403,
+              6817.173816553068
+            ],
+            [
+              0.8279014053747025,
+              0.5591929034707468,
+              -0.043388474120997035,
+              -3009.693087126372
+            ],
+            [
+              0.477475836527395,
+              -0.6620988446058652,
+              0.5776174733368467,
+              4621.434333383817
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "image_id": "v2",
+          "prediction_depth": [
+            [
+              2800.0,
+              2820.0,
+              2840.0,
+              2860.0
+            ],
+            [
+              2880.0,
+              2900.0,
+              2920.0,
+              2940.0
+            ],
+            [
+              2960.0,
+              2980.0,
+              3000.0,
+              3020.0
+            ],
+            [
+              3040.0,
+              3060.0,
+              3080.0,
+              3100.0
+            ]
+          ],
+          "prediction_valid_mask": [
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false,
+              false
+            ]
+          ],
+          "prediction_world_from_camera": [
+            [
+              0.2584699341302985,
+              -0.5755185688503082,
+              -0.77586833294005,
+              6957.691329991572
+            ],
+            [
+              0.9510660184500521,
+              0.29237170472273677,
+              0.09996106655636447,
+              -2918.65407817908
+            ],
+            [
+              0.16931249717680108,
+              -0.7637389365391908,
+              0.6229254490817836,
+              4674.976160649561
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    "recomputed": {
+      "full_frame": {
+        "aligned_anchor_xyz_pooled_rmse_m": 2.063081476116683e-16,
+        "aligned_camera_xyz_pooled_rmse_m": 0.0,
+        "aligned_depth_pooled_rmse_m": 0.0,
+        "anchor_xyz_equal_view_macro_rmse_m": 1.3177084154478405,
+        "anchor_xyz_pooled_rmse_m": 1.2892281395523022,
+        "camera_xyz_equal_view_macro_rmse_m": 1.3656849376150302,
+        "camera_xyz_pooled_rmse_m": 1.3298303298729504,
+        "depth_equal_view_macro_rmse_m": 1.2856346117398656,
+        "depth_pooled_rmse_m": 1.2519145338240947,
+        "evaluation_only_scale": 0.5,
+        "per_view_eval_counts": [
+          8,
+          8,
+          4
+        ],
+        "prediction_unit": "meter"
+      },
+      "mask_roi": {
+        "aligned_anchor_xyz_pooled_rmse_m": 2.8143181938601944e-16,
+        "aligned_camera_xyz_pooled_rmse_m": 0.0,
+        "aligned_depth_pooled_rmse_m": 0.0,
+        "anchor_xyz_equal_view_macro_rmse_m": 1.3177084154478405,
+        "anchor_xyz_pooled_rmse_m": 1.2892281395523022,
+        "camera_xyz_equal_view_macro_rmse_m": 1.3656849376150302,
+        "camera_xyz_pooled_rmse_m": 1.3298303298729504,
+        "depth_equal_view_macro_rmse_m": 1.2856346117398656,
+        "depth_pooled_rmse_m": 1.2519145338240947,
+        "evaluation_only_scale": 0.5,
+        "per_view_eval_counts": [
+          8,
+          8,
+          4
+        ],
+        "prediction_unit": "millimeter"
+      }
+    },
+    "reference_depth_and_pose_translation_unit": "millimetre",
+    "reference_valid_masks": "all true",
+    "references": [
+      {
+        "image_id": "v0",
+        "reference_depth_mm": [
+          [
+            1000,
+            1010,
+            1020,
+            1030
+          ],
+          [
+            1040,
+            1050,
+            1060,
+            1070
+          ],
+          [
+            1080,
+            1090,
+            1100,
+            1110
+          ],
+          [
+            1120,
+            1130,
+            1140,
+            1150
+          ]
+        ],
+        "reference_world_from_camera_mm": [
+          [
+            0.847100670886274,
+            -0.49999999999999994,
+            -0.18005680599195542,
+            120.0
+          ],
+          [
+            0.4890738003669028,
+            0.8660254037844387,
+            -0.10395584540887966,
+            -70.0
+          ],
+          [
+            0.20791169081775934,
+            0.0,
+            0.9781476007338057,
+            300.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "image_id": "v1",
+        "reference_depth_mm": [
+          [
+            1200,
+            1210,
+            1220,
+            1230
+          ],
+          [
+            1240,
+            1250,
+            1260,
+            1270
+          ],
+          [
+            1280,
+            1290,
+            1300,
+            1310
+          ],
+          [
+            1320,
+            1330,
+            1340,
+            1350
+          ]
+        ],
+        "reference_world_from_camera_mm": [
+          [
+            0.6810637050125952,
+            -0.7313537016191705,
+            -0.03569303632999037,
+            190.0
+          ],
+          [
+            0.7303514067889876,
+            0.6819983600624985,
+            -0.03827609532605591,
+            -35.0
+          ],
+          [
+            0.052335956242943835,
+            0.0,
+            0.9986295347545738,
+            260.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "image_id": "v2",
+        "reference_depth_mm": [
+          [
+            1400,
+            1410,
+            1420,
+            1430
+          ],
+          [
+            1440,
+            1450,
+            1460,
+            1470
+          ],
+          [
+            1480,
+            1490,
+            1500,
+            1510
+          ],
+          [
+            1520,
+            1530,
+            1540,
+            1550
+          ]
+        ],
+        "reference_world_from_camera_mm": [
+          [
+            0.4359697037794369,
+            -0.898794046299167,
+            0.04582226231474121,
+            260.0
+          ],
+          [
+            0.8938703584711671,
+            0.43837114678907746,
+            0.09394956045376811,
+            0.0
+          ],
+          [
+            -0.10452846326765347,
+            0.0,
+            0.9945218953682733,
+            220.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "shared_evaluation_original_ids": [
+      [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        10,
+        11,
+        14,
+        15
+      ],
+      [
+        8,
+        9,
+        12,
+        13
+      ]
+    ]
+  },
+  "blocking_errors_identified": [],
+  "limitations": [
+    "Own, shared and joint-valid domains differ and must not be conflated.",
+    "Joint-valid scores can improve by omitting difficult pixels; report each method's coverage and shared reference denominators with them.",
+    "Equal-view macro averages only views with samples; disclose views_with_samples and total_views. Pooled and macro weighting differ.",
+    "A domain outer status can be evaluated while pooled.status is unavailable; consumers must inspect pooled status and counts.",
+    "Nearest original pixel IDs are not identical continuous rays; fixed subpixel quantization contributes to XYZ differences, especially at depth boundaries.",
+    "Scale alignment is evaluation-only and cannot certify native metric performance or physical scale. Correlated pixels/views are not independent object trials.",
+    "This toy analytic probe does not independently validate source scan accuracy, input byte provenance or every retained real experiment result."
+  ],
+  "model_inference_executed": false,
+  "physical_scale_certified": false,
+  "printability_verified": false,
+  "read_only_source_checks": [
+    "Reference depth and relative pose translations each convert mm to m exactly once.",
+    "Camera-Z unprojects through each camera K; camera0 normalization is R0^T Ri and R0^T(ti-t0). Scaling anchor XYZ scales both depth and relative translation.",
+    "First row-major representative is chosen by unique IDs before model validity.",
+    "Shared source IDs intersect before prediction-valid filtering. Original-coordinate checkerboard fit/evaluation blocks are disjoint and fixed for both conditions.",
+    "Both scales use the same joint-valid FIT IDs; per-view median log ratios precede the across-view median. Any insufficient view disables global scale fitting.",
+    "Native and aligned metrics reuse identical evaluation indices. Shared coverage denominators precede model validity; joint-valid counts match between conditions."
+  ],
+  "recorded_date": "2026-12-11",
+  "reproducer": {
+    "path": "/workspace/scratch/4eec34392659/PrintForge3D/artifacts/phase31-source-discovery/evaluation_analytic_probe.py",
+    "sha256": "b7f853c4ba086a30f107bf135dd91ca32700a85c54b1d4aad2af50ca74bf291c",
+    "size_bytes": 11233
+  },
+  "reviewed_source": {
+    "path": "src/printforge/evaluation/object_reference.py",
+    "sha256": "03013f3a447e3f272df820158bfa73c2547030f01603a816e3fbf35cafbfe55d",
+    "size_bytes": 28757
+  },
+  "schema_version": "printforge-phase31-evaluation-preflight-v1",
+  "scope": "Independent read-only scientific review and an exact analytic toy construction. No NAVI/model quality result and no new or retuned scientific acceptance threshold.",
+  "status": "passed"
+}

@@ -1,0 +1,1585 @@
+{
+  "NN_formula": "floor((output_index + crop_offset) * (1.0 / (resized_size / input_size))) + ROI_offset; double arithmetic",
+  "NN_source": "OpenCV 4.10.0 modules/imgproc/src/resize.cpp: resize dsize scale computation, resizeNN reciprocal, floor in row/column",
+  "cases": {
+    "banana": {
+      "conditions": {
+        "full_frame": {
+          "job_fingerprint": "cbe00b7b09acbdcfe0ef46c57ee52f705854bcd6518159b6af4137d33364a49b",
+          "job_manifest_sha256": "fc1cc8b9b1c290ba7f1a1f440d0eeeec1b6affb03ae0c543ec12312992d43062",
+          "mapped_foreground_pixels_total": 54363,
+          "model_grid_pixels_total": 1160320,
+          "sampling_file": {
+            "sha256": "cf56945bdc2a193c644e922df10abb38803fc1c4315b38976ca9d65359dd1a83",
+            "size_bytes": 34821
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 54363,
+          "views": [
+            {
+              "chain_sha256": "04762f598eaa2b7a3d7ba0c58a8787a3a78460db12bab7d01e9ea6179328383f",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-1",
+              "mapped_foreground_pixels": 6203,
+              "maximum_K_absolute_difference": 2.0340582864264434e-05,
+              "maximum_continuous_ray_difference_xy": [
+                7.274914659571863e-08,
+                1.8159439230114316e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 6203,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "f946f2733c57e0fc032eec247b242087555103615e5578fab9163e653c2b9531",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-23",
+              "mapped_foreground_pixels": 6638,
+              "maximum_K_absolute_difference": 2.2154164184939873e-05,
+              "maximum_continuous_ray_difference_xy": [
+                7.608696439564966e-08,
+                3.1652615917199256e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 6638,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "b4669570d38fe349f92f2c2a9c58a8521eb25f00865801b71124db589bc6c050",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-51",
+              "mapped_foreground_pixels": 7145,
+              "maximum_K_absolute_difference": 1.847679595812224e-05,
+              "maximum_continuous_ray_difference_xy": [
+                6.959435927544888e-08,
+                6.606566127498326e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 7145,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "d9d3448688051049e148b5cb45e88bf79d1238313fb758e80d1290d4a998f15f",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-74",
+              "mapped_foreground_pixels": 7377,
+              "maximum_K_absolute_difference": 1.6596562488757627e-05,
+              "maximum_continuous_ray_difference_xy": [
+                4.624958738208562e-08,
+                1.1720131865011751e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 7377,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "bfe8cafc9c7541574d73a0223a9ef55b5ec0855f1c35f2e4db897d438316aad4",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-102",
+              "mapped_foreground_pixels": 7574,
+              "maximum_K_absolute_difference": 1.9318087765896053e-05,
+              "maximum_continuous_ray_difference_xy": [
+                6.838051547219948e-08,
+                1.6301403282792393e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 7574,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "7e5b13a0722eeddd123040bcb591cf7e6ecbe415679acb548a157ddebdf18537",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-124",
+              "mapped_foreground_pixels": 8360,
+              "maximum_K_absolute_difference": 1.6596562488757627e-05,
+              "maximum_continuous_ray_difference_xy": [
+                4.984704138344398e-08,
+                8.85531431515929e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 8360,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "64e9c4fdc05276a1faf6eaad69701af728d6064475374ea0b2712f050ae65cd2",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-152",
+              "mapped_foreground_pixels": 6269,
+              "maximum_K_absolute_difference": 1.6596562488757627e-05,
+              "maximum_continuous_ray_difference_xy": [
+                5.3042499281730215e-08,
+                4.4316146863288e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 6269,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "481586fe1441c6b1b445dfca98c0321367c6ed32f308e88f0e834dd4cceaf334",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-175",
+              "mapped_foreground_pixels": 4797,
+              "maximum_K_absolute_difference": 2.8524638537419378e-05,
+              "maximum_continuous_ray_difference_xy": [
+                4.356239269309725e-08,
+                2.8537551821639084e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "5f13425123da9c83837bc7520bf69a1d8c9a929659925ef80eda1a1861a3dedf",
+              "prepared_size_wh": [
+                2000,
+                1099
+              ],
+              "unique_mapped_foreground_ids": 4797,
+              "used_full_frame_fallback": false
+            }
+          ]
+        },
+        "mask_roi": {
+          "job_fingerprint": "45ff543fc9d2f07354767df284e3aeb47f15e9f59959d61e8e80b8aadd141710",
+          "job_manifest_sha256": "af71e83acd9291360360c89db06616720e037b139d96a4382778192289d8c197",
+          "mapped_foreground_pixels_total": 126846,
+          "model_grid_pixels_total": 1160320,
+          "sampling_file": {
+            "sha256": "d28a431634e2db210200de8585de9b5daabf66f867689ab390d5a34b824e9671",
+            "size_bytes": 34772
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 126846,
+          "views": [
+            {
+              "chain_sha256": "7eb4ab46696fd4775938e64641fd19c5e09a2ac7536a87ba91037c7e86aa39f0",
+              "crop_bounds_xyxy": [
+                476,
+                236,
+                1629,
+                859
+              ],
+              "image_id": "co3d-610_96665_193716-1",
+              "mapped_foreground_pixels": 18700,
+              "maximum_K_absolute_difference": 3.776047697101603e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.0065457073670245e-08,
+                1.1573630109840138e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "e2bece30fd0de845307cb11f46f8fe4195e58ef61ed7afd9a1e22ae7efed4864",
+              "prepared_size_wh": [
+                1153,
+                623
+              ],
+              "unique_mapped_foreground_ids": 18700,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "187dd435b976b123b8a997481b9e835cac49fb791c912c089fab24326580624e",
+              "crop_bounds_xyxy": [
+                470,
+                240,
+                1730,
+                922
+              ],
+              "image_id": "co3d-610_96665_193716-23",
+              "mapped_foreground_pixels": 16746,
+              "maximum_K_absolute_difference": 2.2737645167580922e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.0251531007708934e-08,
+                1.1779138359147012e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                1
+              ],
+              "original_pixel_ids_sha256": "d61c9375353fd0689c771b3becc6e117514d914fb3da63204cbacce6839692b4",
+              "prepared_size_wh": [
+                1260,
+                682
+              ],
+              "unique_mapped_foreground_ids": 16746,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "79ff4829486017a0c417b81cd62b693124f50f26f82ca7d64cbd24fe7c927fa7",
+              "crop_bounds_xyxy": [
+                207,
+                205,
+                1861,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-51",
+              "mapped_foreground_pixels": 10484,
+              "maximum_K_absolute_difference": 4.167859060544288e-06,
+              "maximum_continuous_ray_difference_xy": [
+                6.1117575445024386e-09,
+                6.329170298968734e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                1
+              ],
+              "original_pixel_ids_sha256": "54a9ad5ab170ecde61dd9e3d7bf2083001d33ca908dbf20cd405e6205417caf4",
+              "prepared_size_wh": [
+                1654,
+                894
+              ],
+              "unique_mapped_foreground_ids": 10484,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "6bf6a735bce4d3ce62b3bf6ff0f066d83a835a43f0ac9fd1378f1f11217000f5",
+              "crop_bounds_xyxy": [
+                201,
+                127,
+                2000,
+                1099
+              ],
+              "image_id": "co3d-610_96665_193716-74",
+              "mapped_foreground_pixels": 9153,
+              "maximum_K_absolute_difference": 8.273643004486075e-06,
+              "maximum_continuous_ray_difference_xy": [
+                1.7504230509501895e-08,
+                1.939003024808983e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                3
+              ],
+              "original_pixel_ids_sha256": "3d2b4bd5e8233bc5da16179094c61b740dbd8e7800a2124d7b06213d97c61a3b",
+              "prepared_size_wh": [
+                1799,
+                972
+              ],
+              "unique_mapped_foreground_ids": 9153,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "6869e71b1fe32cbf21a88cd9b14aee0338bddb7797db26da9529d90481ce66d4",
+              "crop_bounds_xyxy": [
+                625,
+                391,
+                1798,
+                1025
+              ],
+              "image_id": "co3d-610_96665_193716-102",
+              "mapped_foreground_pixels": 22044,
+              "maximum_K_absolute_difference": 3.834735366581299e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.6211243958341726e-08,
+                2.5065092057463545e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "0c66c882d1529e5c06de216ca1c4c2daa6233fd5297fd47e63aa3986c7abeab0",
+              "prepared_size_wh": [
+                1173,
+                634
+              ],
+              "unique_mapped_foreground_ids": 22044,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "d0593c69a27a4d272b85c4ca24480857397f0da4e55a63d5f6f04fb11c90abba",
+              "crop_bounds_xyxy": [
+                660,
+                444,
+                1804,
+                1062
+              ],
+              "image_id": "co3d-610_96665_193716-124",
+              "mapped_foreground_pixels": 25654,
+              "maximum_K_absolute_difference": 9.762292393133976e-06,
+              "maximum_continuous_ray_difference_xy": [
+                1.684293648995805e-09,
+                2.6698178806627837e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "3dd0ffea9e8191c3d9909c7c0961c644ba93cb4ab6c5f64a8e8f08657e6baf6c",
+              "prepared_size_wh": [
+                1144,
+                618
+              ],
+              "unique_mapped_foreground_ids": 25654,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "580713812ccf337dc88c9237bbfe94dab18b997c7dd4003b840398a7387a2395",
+              "crop_bounds_xyxy": [
+                562,
+                347,
+                1950,
+                1097
+              ],
+              "image_id": "co3d-610_96665_193716-152",
+              "mapped_foreground_pixels": 13059,
+              "maximum_K_absolute_difference": 8.636745405965485e-06,
+              "maximum_continuous_ray_difference_xy": [
+                1.47009501239026e-08,
+                7.207495877903369e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                2
+              ],
+              "original_pixel_ids_sha256": "672a6241231a9eb3f5baa54d6bffc1999a65c4e78fdee1f5d52382821c0603bb",
+              "prepared_size_wh": [
+                1388,
+                750
+              ],
+              "unique_mapped_foreground_ids": 13059,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "300053bca67938daeec1a43dbe3ac399fa0dfe0c866c472e4ddc3fa8d6acb53b",
+              "crop_bounds_xyxy": [
+                491,
+                379,
+                1812,
+                1093
+              ],
+              "image_id": "co3d-610_96665_193716-175",
+              "mapped_foreground_pixels": 11006,
+              "maximum_K_absolute_difference": 4.791331889464345e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.6573992178692265e-08,
+                2.646499275282821e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                3
+              ],
+              "original_pixel_ids_sha256": "23d19aee16ae93a235c0e7bbb2f9ae495b5eb4a7d86bbc2084463a2b0ac96f10",
+              "prepared_size_wh": [
+                1321,
+                714
+              ],
+              "unique_mapped_foreground_ids": 11006,
+              "used_full_frame_fallback": false
+            }
+          ]
+        }
+      },
+      "equal_paired_grid_budget": true,
+      "model_grid_pixels_pair_total": 2320640,
+      "model_grid_pixels_per_condition": 1160320,
+      "original_job_fingerprint": "b3060a47ae43b890d129edec9223939d6f1aae975dc87c4a6f88acde433b28b2",
+      "output_size_wh": [
+        518,
+        280
+      ],
+      "plan_sha256": "23eb17d31f93aed9b97e351a5e64e4b78b8da7acd46f80860c8f0630e2b0262f",
+      "preparation_plan": {
+        "sha256": "25be02fd059537ef379e17cab81a8d79a37421f1aac2bbac43a84c181045305b",
+        "size_bytes": 23474
+      },
+      "preprocessing_options": {
+        "norm_type": "dinov2",
+        "patch_size": 14,
+        "resize_mode": "fixed_size",
+        "resolution_set": 518,
+        "size": [
+          518,
+          280
+        ]
+      },
+      "status": "passed",
+      "views_checked": 16
+    },
+    "navi_rhino": {
+      "conditions": {
+        "full_frame": {
+          "job_fingerprint": "584731b4d794c0c4ff2ae487ad07b8267014a0c216aa9f7ec7b47a2f58073376",
+          "job_manifest_sha256": "6e5c08368ed666d099e8c2ad8a763da88a641b511884286ef2c0384fc7e12213",
+          "mapped_foreground_pixels_total": 56069,
+          "model_grid_pixels_total": 1204224,
+          "sampling_file": {
+            "sha256": "ebacea9b1dbfd8ec74af98bb6047a37f2575a08cfae18cb956f82060c993bc44",
+            "size_bytes": 35582
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 56069,
+          "views": [
+            {
+              "chain_sha256": "4f50f3215b5067e83f1a78fd0b23ffc245d552e2726fa8e3e652a41f544ce26d",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-000",
+              "mapped_foreground_pixels": 8201,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 8201,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "6eaac0368439b534cbc630929b1e1a960035f1ad0b86ef22fb0a7384deb20921",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-004",
+              "mapped_foreground_pixels": 4507,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 4507,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "1c35bc521123ace9bba21ea5e3b83e90328221ab7d7ee634aefc17e7b513bcf2",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-009",
+              "mapped_foreground_pixels": 6363,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 6363,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "038083e376e81cb8112b4715d596f9bccf58a3488f51f6b5ad789de5ccbcfddc",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-013",
+              "mapped_foreground_pixels": 7602,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 7602,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "7713825ef73d8dace2be1720632a778bb52af2ad3b37325849ecf5bdda2ea6f6",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-018",
+              "mapped_foreground_pixels": 15614,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 15614,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "629be4c9e16a85d6a177dab0e84e51d0d5dfa1243bb913a7d4da9894d76747b6",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-022",
+              "mapped_foreground_pixels": 4578,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 4578,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "88d2aef32d299c8559c164da602fc4e4b289d4c090d81588fe7097f6ef6c4150",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-027",
+              "mapped_foreground_pixels": 4251,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 4251,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "02b4506adfb59f07bd11e3d790ad02d6d573cfa872c96234d9eb15f52843eb2d",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                4032,
+                3024
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-031",
+              "mapped_foreground_pixels": 4953,
+              "maximum_K_absolute_difference": 1.6904210156098998e-06,
+              "maximum_continuous_ray_difference_xy": [
+                5.580398698690203e-09,
+                5.442711004111089e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "d3e04b9d96d2587e3104c41de2a595e078b51a37a6f3cb56eca81628b15d29fe",
+              "prepared_size_wh": [
+                4032,
+                3024
+              ],
+              "unique_mapped_foreground_ids": 4953,
+              "used_full_frame_fallback": false
+            }
+          ]
+        },
+        "mask_roi": {
+          "job_fingerprint": "93bfe24acbfac5c21745b0524967e51ac3dba5271c2628153cbda624098e2900",
+          "job_manifest_sha256": "d98b5c157283ca473ae72ae4419397176592830739b215519f884547d51eab9c",
+          "mapped_foreground_pixels_total": 194774,
+          "model_grid_pixels_total": 1204224,
+          "sampling_file": {
+            "sha256": "0f61920b01b8eaa3bd6c4c60beb97c28699858d3e95ed0f076f66714808dacca",
+            "size_bytes": 35600
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 194774,
+          "views": [
+            {
+              "chain_sha256": "b16897647f9bf502699c4fbe63842aaab9adb37ba972a1885abaa832481f0399",
+              "crop_bounds_xyxy": [
+                1141,
+                357,
+                3390,
+                2044
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-000",
+              "mapped_foreground_pixels": 26345,
+              "maximum_K_absolute_difference": 9.349300512440095e-06,
+              "maximum_continuous_ray_difference_xy": [
+                1.848246694580169e-08,
+                1.3306865470630314e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "47fdf28c2b515340774894cbebb4cd2260c794f930a017c858d1246ed006598d",
+              "prepared_size_wh": [
+                2249,
+                1687
+              ],
+              "unique_mapped_foreground_ids": 26345,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "d861d15c829539be9498821f7106298c8e8d2fd6782166284fa8806c6586dd94",
+              "crop_bounds_xyxy": [
+                1041,
+                752,
+                2953,
+                2186
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-004",
+              "mapped_foreground_pixels": 20041,
+              "maximum_K_absolute_difference": 2.4366323827962333e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.06321768558837e-08,
+                1.6119675427805902e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "32a9b1d63c11f5130adc66e91bfc822e700e7e15d70fd8eeeec8b48dcd6683ab",
+              "prepared_size_wh": [
+                1912,
+                1434
+              ],
+              "unique_mapped_foreground_ids": 20041,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "8784d5182b84aac934d3f00d9b2223b95225fc251bec9720324f9a8066bdf3bd",
+              "crop_bounds_xyxy": [
+                887,
+                768,
+                2849,
+                2240
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-009",
+              "mapped_foreground_pixels": 26898,
+              "maximum_K_absolute_difference": 2.0720755401271163e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.957850281897322e-08,
+                1.3783258034916201e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "cd3cab423fbfa107ce0c6c84e830441f4c07bea7a26db64d36fc1f01a011e5fc",
+              "prepared_size_wh": [
+                1962,
+                1472
+              ],
+              "unique_mapped_foreground_ids": 26898,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "0ba733e1971d209846d63a5dcff60d34e9eda9c3202eb288353339d31c7f914d",
+              "crop_bounds_xyxy": [
+                906,
+                441,
+                2859,
+                1906
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-013",
+              "mapped_foreground_pixels": 32401,
+              "maximum_K_absolute_difference": 2.0395619912960683e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.3032224127916834e-08,
+                8.583565525022152e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "dd6d2a8943335c897316b1e14254b16df6364e6cd592d918d94389770cc8ec7e",
+              "prepared_size_wh": [
+                1953,
+                1465
+              ],
+              "unique_mapped_foreground_ids": 32401,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "fce0bde722e94eb690e8f7533bdab30fb0042fd0574a879df19745854f7e6398",
+              "crop_bounds_xyxy": [
+                894,
+                2,
+                3924,
+                2275
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-018",
+              "mapped_foreground_pixels": 27624,
+              "maximum_K_absolute_difference": 1.3511933786958252e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.4541071175221418e-08,
+                1.9808043039137857e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "6bedb2bb44bddac46fb41e28779560ceefca904e8dea71b8619964d18e4ec9a1",
+              "prepared_size_wh": [
+                3030,
+                2273
+              ],
+              "unique_mapped_foreground_ids": 27624,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "e8052b97f937b1fedcebc4aaaa3b49435ae0e97d424fed1491266268de6e2c58",
+              "crop_bounds_xyxy": [
+                1439,
+                805,
+                3206,
+                2130
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-022",
+              "mapped_foreground_pixels": 23844,
+              "maximum_K_absolute_difference": 2.567963724686706e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.402405014339081e-08,
+                2.081702973888433e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "1d72a407f0106310365272c914b94053cab0e9abf0d4dfa31683f73a1664b0d5",
+              "prepared_size_wh": [
+                1767,
+                1325
+              ],
+              "unique_mapped_foreground_ids": 23844,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "169e117958d530e690d0e1b9c994cb68843f22964b22bba1b4ff1e7d08727634",
+              "crop_bounds_xyxy": [
+                1099,
+                762,
+                3183,
+                2325
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-027",
+              "mapped_foreground_pixels": 15891,
+              "maximum_K_absolute_difference": 2.9888549988754676e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.6505901867525097e-08,
+                1.305752661551196e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "64f5fd31b108e9a1f0edbb2dff20b9270982bd6ea52b5ab01f86fc88f432034d",
+              "prepared_size_wh": [
+                2084,
+                1563
+              ],
+              "unique_mapped_foreground_ids": 15891,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "55fef1393c63d1249b90e59dcee04cf785eae6736b6f60b17b5d70b575edf435",
+              "crop_bounds_xyxy": [
+                830,
+                666,
+                2753,
+                2109
+              ],
+              "image_id": "navi-schleich_african_black_rhino-multiview-08-pixel_4xl-031",
+              "mapped_foreground_pixels": 21730,
+              "maximum_K_absolute_difference": 2.2364021674547985e-05,
+              "maximum_continuous_ray_difference_xy": [
+                3.773179363397716e-08,
+                1.0445804332626096e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                2
+              ],
+              "original_pixel_ids_sha256": "9f5e6ca3e9152bd3c0950b2d5795f9ce668c80e098e76d1322675e15a4729ebc",
+              "prepared_size_wh": [
+                1923,
+                1443
+              ],
+              "unique_mapped_foreground_ids": 21730,
+              "used_full_frame_fallback": false
+            }
+          ]
+        }
+      },
+      "equal_paired_grid_budget": true,
+      "model_grid_pixels_pair_total": 2408448,
+      "model_grid_pixels_per_condition": 1204224,
+      "original_job_fingerprint": "72ce905e03fc97ac9791e469dd19bd5be2680ee5222a86cee627db0db0086188",
+      "output_size_wh": [
+        448,
+        336
+      ],
+      "plan_sha256": "f78cf68d6d87b639fd5bcf0163d0e8ef21502c9274fd1a898058098efd732732",
+      "preparation_plan": {
+        "sha256": "207bfb9f7268a423ccab83f11e66256ff59ec14876b4e0a5a0b9eeb8c00097d2",
+        "size_bytes": 23977
+      },
+      "preprocessing_options": {
+        "norm_type": "dinov2",
+        "patch_size": 14,
+        "resize_mode": "fixed_size",
+        "resolution_set": 518,
+        "size": [
+          448,
+          336
+        ]
+      },
+      "status": "passed",
+      "views_checked": 16
+    },
+    "toyplane": {
+      "conditions": {
+        "full_frame": {
+          "historical_fixed_mapping_continuity": {
+            "K_tensor_exact_equal": true,
+            "NN_axes_and_pixel_ids_exact_equal": true,
+            "RGB_tensor_exact_equal": true,
+            "actual_views_checked": 8,
+            "mapping_record_hash_expected_equal": false,
+            "normalized_RGB_hash_exact_equal": true,
+            "reason": "The options records intentionally identify different resize modes."
+          },
+          "job_fingerprint": "74cf964c42957784d807f86edbc99e377b94c6167b161e226224b1bacddadcdb",
+          "job_manifest_sha256": "4ce61605b07f443b0a65910f6b79f7262e65868b4d81062221764c510d56cddb",
+          "mapped_foreground_pixels_total": 38062,
+          "model_grid_pixels_total": 1218336,
+          "sampling_file": {
+            "sha256": "55caea7458ab53f2850997e8cb9aed0378cca7bce67ef73ae00d8403f75edeb1",
+            "size_bytes": 34944
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 38062,
+          "views": [
+            {
+              "chain_sha256": "da8047baada37ae2f0604275bc75d46d0a8412340ac9432fcebdcc4e913b119d",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-1",
+              "mapped_foreground_pixels": 5055,
+              "maximum_K_absolute_difference": 2.1129547292275674e-05,
+              "maximum_continuous_ray_difference_xy": [
+                3.643170509715077e-08,
+                2.0054355232002052e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 5055,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "5404dd553be7f2241ca21451fe4f694e02f05b769a23c1deae8ac8d7586abc38",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-23",
+              "mapped_foreground_pixels": 4816,
+              "maximum_K_absolute_difference": 2.1661615221546526e-05,
+              "maximum_continuous_ray_difference_xy": [
+                5.9265185980983404e-08,
+                2.0640588294096318e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 4816,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "6bb47de142346bbd33a40c09903a7a47a05f080644cf5f0793c95fbfa3ea66ad",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-51",
+              "mapped_foreground_pixels": 4053,
+              "maximum_K_absolute_difference": 1.5475405461984337e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.074727556422573e-08,
+                1.6000947289374068e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 4053,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "b5e2510a057316b2851d3bd7dcac99b26f0191432b46bcfa60d12948a6cafb62",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-74",
+              "mapped_foreground_pixels": 3471,
+              "maximum_K_absolute_difference": 1.8837791628811829e-06,
+              "maximum_continuous_ray_difference_xy": [
+                2.4994571967695833e-09,
+                5.740925901331906e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 3471,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "31b5059dbc959ee059fc751e6c19143fa5cd8c281845b66c86d3ceac45c82ea2",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-102",
+              "mapped_foreground_pixels": 4903,
+              "maximum_K_absolute_difference": 1.2635498421786906e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.7007749653075166e-08,
+                1.3897111628136116e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 4903,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "133f2e9198de654ec5a507be92bed55de6e26da319c05d95638435561fe8daf0",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-124",
+              "mapped_foreground_pixels": 4556,
+              "maximum_K_absolute_difference": 1.3375009871197108e-05,
+              "maximum_continuous_ray_difference_xy": [
+                4.187221958051879e-08,
+                1.079961331473811e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 4556,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "bce020ecf9ff6cb10bf028c7d9ab0679700f3609024e1d4febf74bac3e5c7e86",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-152",
+              "mapped_foreground_pixels": 4580,
+              "maximum_K_absolute_difference": 6.114411235103034e-06,
+              "maximum_continuous_ray_difference_xy": [
+                8.106207483038474e-09,
+                8.835853160249485e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 4580,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "7978822ab76d71584ab33140315764f088ba6eab60e931156867fb6f2f63007f",
+              "crop_bounds_xyxy": [
+                0,
+                0,
+                1284,
+                719
+              ],
+              "image_id": "co3d-581_86168_170640-175",
+              "mapped_foreground_pixels": 6628,
+              "maximum_K_absolute_difference": 1.7557474734530842e-05,
+              "maximum_continuous_ray_difference_xy": [
+                3.137715820500375e-08,
+                1.7243426964075326e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ca3f25bb1e1bb107ff430a80c4019acec9320f9f18598f12ce02b053bc5e0dcd",
+              "prepared_size_wh": [
+                1284,
+                719
+              ],
+              "unique_mapped_foreground_ids": 6628,
+              "used_full_frame_fallback": false
+            }
+          ]
+        },
+        "mask_roi": {
+          "job_fingerprint": "c5c651acd43bcf00c7c3d6668d77ca8c1f73d0cec41c012c25f30ddcd46cf55d",
+          "job_manifest_sha256": "d1cc1295e4d367a827a2a2ee36d605dffd1024505104d7b7a0bd0cafd08a0f26",
+          "mapped_foreground_pixels_total": 194497,
+          "model_grid_pixels_total": 1218336,
+          "sampling_file": {
+            "sha256": "b17bea965f79b0c0fc997cf99c9b3ccf60c16d28831f8265b6821e9293eb144c",
+            "size_bytes": 34894
+          },
+          "status": "passed",
+          "unique_mapped_foreground_ids_total": 188228,
+          "views": [
+            {
+              "chain_sha256": "8e5612e86db632cf193260bdd92f1c0ac0eb2b044d365304b9d9001781c168e3",
+              "crop_bounds_xyxy": [
+                368,
+                111,
+                872,
+                397
+              ],
+              "image_id": "co3d-581_86168_170640-1",
+              "mapped_foreground_pixels": 32053,
+              "maximum_K_absolute_difference": 6.608395392504463e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.576862789815948e-08,
+                8.17448500556317e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "1dc33218148383c097d166b897336fb74a03767e615f5fb6853ff45e25ce8b08",
+              "prepared_size_wh": [
+                504,
+                286
+              ],
+              "unique_mapped_foreground_ids": 30310,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "9c32cdd93fb57fd760a2ba045bafe932889d2b71c21d5d0a045d8210a941c79e",
+              "crop_bounds_xyxy": [
+                392,
+                104,
+                1002,
+                450
+              ],
+              "image_id": "co3d-581_86168_170640-23",
+              "mapped_foreground_pixels": 20800,
+              "maximum_K_absolute_difference": 1.895494415293797e-05,
+              "maximum_continuous_ray_difference_xy": [
+                6.056737167359216e-09,
+                5.9254682410747606e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "b3896a38f146624be04bad05e23af7653e7be59c75b2fcd3aef92392ddad1a06",
+              "prepared_size_wh": [
+                610,
+                346
+              ],
+              "unique_mapped_foreground_ids": 20800,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "fda0bfcf08e78b6f7a1c0808fed82443ceadbc161f0ed2fe48a0a1c3a35d5268",
+              "crop_bounds_xyxy": [
+                250,
+                92,
+                1033,
+                536
+              ],
+              "image_id": "co3d-581_86168_170640-51",
+              "mapped_foreground_pixels": 10649,
+              "maximum_K_absolute_difference": 3.9417141351805185e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.5873447828672624e-08,
+                1.730733481530855e-08
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                1
+              ],
+              "original_pixel_ids_sha256": "073f883d7655a0b53b9d0e37f66a728866e4fef7d75a1b1903d825529c5895d8",
+              "prepared_size_wh": [
+                783,
+                444
+              ],
+              "unique_mapped_foreground_ids": 10649,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "34b574280ed6b98bad2f833461eb47f1720a6560ae59d8452758eac974344175",
+              "crop_bounds_xyxy": [
+                365,
+                165,
+                848,
+                439
+              ],
+              "image_id": "co3d-581_86168_170640-74",
+              "mapped_foreground_pixels": 23943,
+              "maximum_K_absolute_difference": 6.33455152865281e-06,
+              "maximum_continuous_ray_difference_xy": [
+                6.849760036953256e-09,
+                4.700468736462682e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                3,
+                0
+              ],
+              "original_pixel_ids_sha256": "4a2816aa9ad6171870be5f0ab722ef8a71205f75a02e154e7c10e8b40b3476c5",
+              "prepared_size_wh": [
+                483,
+                274
+              ],
+              "unique_mapped_foreground_ids": 20807,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "4f7fddc04833557fb98abc85c1971b75d5d7a3630a233c04a03ee45132950585",
+              "crop_bounds_xyxy": [
+                355,
+                197,
+                861,
+                484
+              ],
+              "image_id": "co3d-581_86168_170640-102",
+              "mapped_foreground_pixels": 30700,
+              "maximum_K_absolute_difference": 1.4475733280505665e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.5560540245207477e-08,
+                6.948449982058236e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                1,
+                0
+              ],
+              "original_pixel_ids_sha256": "f874b90a25803b411b09c6b3c637c2ffa00efb02ca5ce93cf790efea27aa6afd",
+              "prepared_size_wh": [
+                506,
+                287
+              ],
+              "unique_mapped_foreground_ids": 29310,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "0dc1d6a2c9074ac8104d64d2f9ad7739ef217ddb88b6aa44eb5c54a553e0c991",
+              "crop_bounds_xyxy": [
+                374,
+                167,
+                931,
+                483
+              ],
+              "image_id": "co3d-581_86168_170640-124",
+              "mapped_foreground_pixels": 23510,
+              "maximum_K_absolute_difference": 1.2649879181481083e-05,
+              "maximum_continuous_ray_difference_xy": [
+                8.28389368212612e-09,
+                4.218660309973643e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "ba1c1f09ebacea91c4603727ac698f0d6482f0798678b8362762cb5f54345e96",
+              "prepared_size_wh": [
+                557,
+                316
+              ],
+              "unique_mapped_foreground_ids": 23510,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "d965a96675b6bef2ca74886667de9c3c4cb76f5ead976bd294706e7df07c20df",
+              "crop_bounds_xyxy": [
+                394,
+                204,
+                986,
+                540
+              ],
+              "image_id": "co3d-581_86168_170640-152",
+              "mapped_foreground_pixels": 20974,
+              "maximum_K_absolute_difference": 3.50375649986745e-05,
+              "maximum_continuous_ray_difference_xy": [
+                1.2274256222521984e-08,
+                6.271522440259858e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "87c00757156d63a39034eecd56197cf987b51eca9cc813e7633004276c6ecb27",
+              "prepared_size_wh": [
+                592,
+                336
+              ],
+              "unique_mapped_foreground_ids": 20974,
+              "used_full_frame_fallback": false
+            },
+            {
+              "chain_sha256": "67d510e6eda0480e4ae1c7753ed589535369d25de5847e1416df5b0207028ac0",
+              "crop_bounds_xyxy": [
+                330,
+                190,
+                908,
+                518
+              ],
+              "image_id": "co3d-581_86168_170640-175",
+              "mapped_foreground_pixels": 31868,
+              "maximum_K_absolute_difference": 2.030510358963511e-05,
+              "maximum_continuous_ray_difference_xy": [
+                2.4388073172065816e-08,
+                6.232542010264908e-09
+              ],
+              "opencv_vs_exact_rational_axis_difference_counts_xy": [
+                0,
+                0
+              ],
+              "original_pixel_ids_sha256": "de19450077f9effe02cdabc3c0919410d1d31d330b8d3c2cde48fd0bf2d9ef2c",
+              "prepared_size_wh": [
+                578,
+                328
+              ],
+              "unique_mapped_foreground_ids": 31868,
+              "used_full_frame_fallback": false
+            }
+          ]
+        }
+      },
+      "equal_paired_grid_budget": true,
+      "model_grid_pixels_pair_total": 2436672,
+      "model_grid_pixels_per_condition": 1218336,
+      "original_job_fingerprint": "6aa37902486366157049f1f605b18fb5ea9c7d12782a065bae7726d102e36f04",
+      "output_size_wh": [
+        518,
+        294
+      ],
+      "plan_sha256": "3b375a459b6b75cd25a9caa37a86ec42d5c7e0f8f470893b31e97515d6551f3a",
+      "preparation_plan": {
+        "sha256": "49285a769526890033396c4c8a06ce1d92aabf8ee0fd8cbb5bd3b062f5aaf59a",
+        "size_bytes": 23612
+      },
+      "preprocessing_options": {
+        "norm_type": "dinov2",
+        "patch_size": 14,
+        "resize_mode": "fixed_size",
+        "resolution_set": 518,
+        "size": [
+          518,
+          294
+        ]
+      },
+      "status": "passed",
+      "views_checked": 16
+    }
+  },
+  "freezing_changes": "Status, published plan file paths/hashes, descriptive prior-regression evidence and explicit OpenCV convention only; no input, crop, grid, model, fusion or metric-rule changes.",
+  "frozen_protocol": {
+    "sha256": "0e10e89cdeb0a58cdf5c32986958361056661c43c74ba2199089492e5795f5c0",
+    "size_bytes": 11088
+  },
+  "full_reports": {
+    "paired_protocol_tested_preflight.json": {
+      "sha256": "c43e99ecc69c2e33de125dab9c8c4b9487e8801e3a820ba87750fd742104b50b",
+      "size_bytes": 9600
+    },
+    "prepared-input-transforms-v2.json": {
+      "sha256": "596d9b8f0eccbd97a8bb22ff2281aa6883d33783ac3bd0af10779bf08dd6a806",
+      "size_bytes": 197121
+    },
+    "prepared-input-transforms.json": {
+      "sha256": "910e4b3e5ba0623c41cfffcad81ae37044067ef32c2ce1170fbc3ea19b6ee6b5",
+      "size_bytes": 105942
+    },
+    "verify_prepared_inputs_failed_v1.py": {
+      "sha256": "1fdcf445364bd9f878319f784cd98ca633fc8639f76412113349616677d25c59",
+      "size_bytes": 19256
+    }
+  },
+  "initial_failure_summary": {
+    "banana": {
+      "error": {
+        "message": "\nArrays are not equal\n\nMismatched elements: 1 / 280 (0.357%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00172117\n ACTUAL: array([240, 242, 244, 247, 249, 252, 254, 257, 259, 261, 264, 266, 269,\n       271, 274, 276, 278, 281, 283, 286, 288, 291, 293, 296, 298, 300,\n       303, 305, 308, 310, 313, 315, 317, 320, 322, 325, 327, 330, 332,...\n DESIRED: array([240, 242, 244, 247, 249, 252, 254, 257, 259, 261, 264, 266, 269,\n       271, 274, 276, 278, 281, 283, 286, 288, 291, 293, 296, 298, 300,\n       303, 305, 308, 310, 313, 315, 317, 320, 322, 325, 327, 330, 332,...",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 330, in main\n    verify_case(args.prepared_root / case_id, case_id, protocol, item)\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 235, in verify_case\n    views = [verify_view(*items, target) for items in zip(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 115, in verify_view\n    np.testing.assert_array_equal(chain[\"source_y\"], ys)\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/_utils/__init__.py\", line 86, in wrapper\n    return fun(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 1057, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 921, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 1 / 280 (0.357%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00172117\n ACTUAL: array([240, 242, 244, 247, 249, 252, 254, 257, 259, 261, 264, 266, 269,\n       271, 274, 276, 278, 281, 283, 286, 288, 291, 293, 296, 298, 300,\n       303, 305, 308, 310, 313, 315, 317, 320, 322, 325, 327, 330, 332,...\n DESIRED: array([240, 242, 244, 247, 249, 252, 254, 257, 259, 261, 264, 266, 269,\n       271, 274, 276, 278, 281, 283, 286, 288, 291, 293, 296, 298, 300,\n       303, 305, 308, 310, 313, 315, 317, 320, 322, 325, 327, 330, 332,...\n",
+        "type": "AssertionError"
+      },
+      "status": "failed"
+    },
+    "navi_rhino": {
+      "error": {
+        "message": "\nArrays are not equal\n\nMismatched elements: 2 / 336 (0.595%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00087184\n ACTUAL: array([ 666,  670,  674,  678,  683,  687,  691,  696,  700,  704,  708,\n        713,  717,  721,  726,  730,  734,  739,  743,  747,  751,  756,\n        760,  764,  769,  773,  777,  781,  786,  790,  794,  799,  803,...\n DESIRED: array([ 666,  670,  674,  678,  683,  687,  691,  696,  700,  704,  708,\n        713,  717,  721,  726,  730,  734,  739,  743,  747,  751,  756,\n        760,  764,  769,  773,  777,  781,  786,  790,  794,  799,  803,...",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 330, in main\n    verify_case(args.prepared_root / case_id, case_id, protocol, item)\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 235, in verify_case\n    views = [verify_view(*items, target) for items in zip(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 115, in verify_view\n    np.testing.assert_array_equal(chain[\"source_y\"], ys)\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/_utils/__init__.py\", line 86, in wrapper\n    return fun(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 1057, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 921, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 336 (0.595%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00087184\n ACTUAL: array([ 666,  670,  674,  678,  683,  687,  691,  696,  700,  704,  708,\n        713,  717,  721,  726,  730,  734,  739,  743,  747,  751,  756,\n        760,  764,  769,  773,  777,  781,  786,  790,  794,  799,  803,...\n DESIRED: array([ 666,  670,  674,  678,  683,  687,  691,  696,  700,  704,  708,\n        713,  717,  721,  726,  730,  734,  739,  743,  747,  751,  756,\n        760,  764,  769,  773,  777,  781,  786,  790,  794,  799,  803,...\n",
+        "type": "AssertionError"
+      },
+      "status": "failed"
+    },
+    "toyplane": {
+      "error": {
+        "message": "\nArrays are not equal\n\nMismatched elements: 1 / 294 (0.34%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00318471\n ACTUAL: array([ 92,  93,  95,  96,  98,  99, 101, 102, 104, 105, 107, 108, 110,\n       111, 113, 114, 116, 117, 119, 120, 122, 123, 125, 126, 128, 129,\n       131, 132, 134, 135, 137, 138, 140, 141, 143, 144, 146, 147, 149,...\n DESIRED: array([ 92,  93,  95,  96,  98,  99, 101, 102, 104, 105, 107, 108, 110,\n       111, 113, 114, 116, 117, 119, 120, 122, 123, 125, 126, 128, 129,\n       131, 132, 134, 135, 137, 138, 140, 141, 143, 144, 146, 147, 149,...",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 330, in main\n    verify_case(args.prepared_root / case_id, case_id, protocol, item)\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 235, in verify_case\n    views = [verify_view(*items, target) for items in zip(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/PrintForge3D/scripts/research/phase31/verify_prepared_inputs.py\", line 115, in verify_view\n    np.testing.assert_array_equal(chain[\"source_y\"], ys)\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/_utils/__init__.py\", line 86, in wrapper\n    return fun(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 1057, in assert_array_equal\n    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,\n  File \"/workspace/scratch/4eec34392659/phase31-model-venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py\", line 921, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 1 / 294 (0.34%)\nMax absolute difference among violations: 1\nMax relative difference among violations: 0.00318471\n ACTUAL: array([ 92,  93,  95,  96,  98,  99, 101, 102, 104, 105, 107, 108, 110,\n       111, 113, 114, 116, 117, 119, 120, 122, 123, 125, 126, 128, 129,\n       131, 132, 134, 135, 137, 138, 140, 141, 143, 144, 146, 147, 149,...\n DESIRED: array([ 92,  93,  95,  96,  98,  99, 101, 102, 104, 105, 107, 108, 110,\n       111, 113, 114, 116, 117, 119, 120, 122, 123, 125, 126, 128, 129,\n       131, 132, 134, 135, 137, 138, 140, 141, 143, 144, 146, 147, 149,...\n",
+        "type": "AssertionError"
+      },
+      "status": "failed"
+    }
+  },
+  "model_inference_executed": false,
+  "model_weights_loaded": false,
+  "prepared_inputs_modified": false,
+  "prepared_views_checked": 48,
+  "runtime": {
+    "Pillow": "12.2.0",
+    "numpy": "2.2.6",
+    "opencv": "4.10.0",
+    "python": "3.12.16",
+    "torch": "2.9.1+cpu",
+    "torch_cpu_threads": 1
+  },
+  "schema_version": "printforge-phase31-prepared-transforms-v1",
+  "scope": [
+    "Actual pinned upstream preprocess_inputs and its nearest-ID/RGB/K trace, no model",
+    "Independent arithmetic check of integer source axes and continuous pinhole transforms",
+    "Nearest mask samples and continuous rays are distinct coordinate conventions",
+    "Equal grids establish tensor pixel budgets, not equal runtime or input information",
+    "Support counts are not model accuracy or independent physical calibration",
+    "Checksums bind bytes; they are not signatures or independent source authentication"
+  ],
+  "script": {
+    "sha256": "4ade8e40a3972443df0d8598d1bb6f16219e09b49f51a713938085e49fd4daee",
+    "size_bytes": 20520
+  },
+  "status": "passed",
+  "tested_preflight_protocol": {
+    "sha256": "c43e99ecc69c2e33de125dab9c8c4b9487e8801e3a820ba87750fd742104b50b",
+    "size_bytes": 9600
+  },
+  "tolerances": {
+    "K_atol": 0.0001,
+    "K_rtol": 2e-07,
+    "ray_atol": 1e-06,
+    "ray_rtol": 2e-06
+  },
+  "upstream": {
+    "files": {
+      "mapanything/utils/cropping.py": {
+        "sha256": "7a605054a478d7d7ddf56fa0f03344ada835309e6cb618a0abdb958e80ce12a2",
+        "size_bytes": 16824
+      },
+      "mapanything/utils/geometry.py": {
+        "sha256": "11550bd2ee6e78b6e4b05508ff188cd0af8c8f49efc825c2c119ac3a9fd826a1",
+        "size_bytes": 74755
+      },
+      "mapanything/utils/image.py": {
+        "sha256": "594f60e7fb868b85736a3c71b16e2b2cdc0503285ccd109a35ab5ac4ad898724",
+        "size_bytes": 27466
+      }
+    },
+    "git_head": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9"
+  },
+  "verification_revision_note": "The first verifier used exact rational integer floor. Its failing report is retained separately; this verifier matches pinned OpenCV floating operations. No input, crop, upstream mapping or numerical protocol was changed."
+}
